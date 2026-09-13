@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# OSS 凭据（本地私有，切勿入库）
+oss-credentials.local.json

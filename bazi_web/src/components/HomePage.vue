@@ -11,22 +11,25 @@
 
             <div class="product-description">
               <h3 class="description-title">易德——专业级八字排盘软件，让古老智慧，在指尖重生</h3>
-              <h3 class="description-title1">七大功能</h3>
-              <p>1. 安全可靠的云存储系统，随时回溯命例分析</p>
-              <p>2. 默认启用真太阳时，确保排盘科学准确</p>
-              <p>3. 内嵌专业知识提示系统，辅助深度解盘</p>
-              <p>4. 吉凶事件日志记录，构建个人命运数据库</p>
-              <p>5. 集成权威命理古籍原文，边排盘边参详</p>
-              <p>6. 支持流日、流时动态查看，精细追踪运势波动</p>
-              <p>7. 创新涂鸦黑板模式，释放思维推演空间</p>
-            </div>
+              <!-- 七大功能列表 + 产品截图：暂时隐藏，改 showFeatures 为 true 即恢复 -->
+              <template v-if="showFeatures">
+                <h3 class="description-title1">七大功能</h3>
+                <p>1. 安全可靠的云存储系统，随时回溯命例分析</p>
+                <p>2. 默认启用真太阳时，确保排盘科学准确</p>
+                <p>3. 内嵌专业知识提示系统，辅助深度解盘</p>
+                <p>4. 吉凶事件日志记录，构建个人命运数据库</p>
+                <p>5. 集成权威命理古籍原文，边排盘边参详</p>
+                <p>6. 支持流日、流时动态查看，精细追踪运势波动</p>
+                <p>7. 创新涂鸦黑板模式，释放思维推演空间</p>
 
-            <div class="product-image-container">
-              <img src="/icons/product1.png" alt="易德产品界面展示" class="product-image" />
-              <img src="/icons/product2.png" alt="易德产品界面展示" class="product-image" />
-              <img src="/icons/product3.png" alt="易德产品界面展示" class="product-image" />
-              <img src="/icons/product4.png" alt="易德产品界面展示" class="product-image" />
-              <img src="/icons/product5.png" alt="易德产品界面展示" class="product-image" />
+                <div class="product-image-container">
+                  <img src="/icons/product1.png" alt="易德产品界面展示" class="product-image" />
+                  <img src="/icons/product2.png" alt="易德产品界面展示" class="product-image" />
+                  <img src="/icons/product3.png" alt="易德产品界面展示" class="product-image" />
+                  <img src="/icons/product4.png" alt="易德产品界面展示" class="product-image" />
+                  <img src="/icons/product5.png" alt="易德产品界面展示" class="product-image" />
+                </div>
+              </template>
             </div>
     </div>
 
@@ -51,6 +54,9 @@ import type { Platform } from '../types'
 import PlatformButtons from './PlatformButtons.vue'
 import CompanyIntro from './CompanyIntro.vue'
 import CompanyInfo from './CompanyInfo.vue'
+
+/** 七大功能列表 + 产品截图是否显示（暂时隐藏，改 true 恢复） */
+const showFeatures = false
 
 // Props: 接收来自 App.vue 的平台数据和回调函数，透传给子组件
 defineProps<{
