@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>易德八字 · 专业八字排盘软件</title>
+<meta name="description" content="易德八字——为专业命理师与研究者打造的八字排盘软件。真太阳时校正，四柱藏干、大运流年、命例古籍，收于一处。">
+<style>
+@font-face{
+  font-family:'Yide Serif';
+  src:url('assets/serif-600.woff2') format('woff2');
+  font-weight:600;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:'Yide Serif';
+  src:url('assets/serif-400.woff2') format('woff2');
+  font-weight:400;font-style:normal;font-display:swap;
+}
+:root{
+  --cream:#FBF7EE;
+  --cream-2:#F4EEE0;
+  --card:#FFFFFF;
+  --ink:#2C2822;
+  --muted:#746C5E;
+  --faint:#A39A88;
+  --line:#EAE2D0;
+  --jade:#2E7D5B;
+  --jade-deep:#226147;
+  --jade-tint:#E9F2EC;
+  --apricot:#D9A45B;
+  --wood:#4C9166;--fire:#C9605A;--earth:#B08A52;--metal:#D3B06A;--water:#5D84A8;
+  --serif:'Yide Serif','Noto Serif SC','Songti SC','STSong','SimSun',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'PingFang SC','HarmonyOS Sans SC','Microsoft YaHei',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.9;-webkit-font-smoothing:antialiased}
+::selection{background:rgba(46,125,91,.16)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1040px;margin:0 auto;padding:0 32px}
+
+/* ---------- 顶栏 ---------- */
+header{position:sticky;top:0;z-index:10;background:rgba(251,247,238,.92);backdrop-filter:blur(8px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:36px;height:36px;border-radius:10px}
+.brand .name{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:2px}
+.nav nav{display:flex;gap:8px;font-size:13.5px;color:var(--muted)}
+.nav nav a{padding:7px 14px;border-radius:999px;transition:.2s}
+.nav nav a:hover{background:var(--jade-tint);color:var(--jade)}
+.nav .cta{font-size:13px;color:#fff;background:var(--jade);padding:9px 22px;border-radius:999px;transition:.2s}
+.nav .cta:hover{background:var(--jade-deep)}
+
+/* ---------- 首屏 ---------- */
+.hero{padding:88px 0 76px;text-align:center}
+.hero .app-icon{width:76px;height:76px;border-radius:20px;margin:0 auto 30px;box-shadow:0 14px 34px rgba(46,125,91,.22)}
+.hero .eyebrow{font-size:13px;letter-spacing:4px;color:var(--jade);margin-bottom:24px}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:52px;line-height:1.5;letter-spacing:3px}
+.hero .lede{max-width:540px;margin:26px auto 0;color:var(--muted);font-size:15.5px}
+.hero .actions{margin-top:38px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:15px;padding:14px 34px;border-radius:999px;transition:.2s;letter-spacing:1px}
+.btn.jade{background:var(--jade);color:#fff;box-shadow:0 10px 24px rgba(46,125,91,.22)}
+.btn.jade:hover{background:var(--jade-deep)}
+.btn.soft{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.soft:hover{border-color:var(--jade);color:var(--jade)}
+.hero .meta{margin-top:24px;font-size:12.5px;color:var(--faint);letter-spacing:.5px}
+.hero .meta b{color:var(--muted);font-weight:500}
+.hero .elements{margin-top:40px;display:flex;justify-content:center;gap:12px}
+.hero .elements span{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 15px}
+.hero .elements i{font-style:normal;width:8px;height:8px;border-radius:50%}
+
+/* ---------- 命盘卡 ---------- */
+.chart-section{padding:6px 0 90px}
+.chart-card{max-width:720px;margin:0 auto;background:var(--card);border-radius:22px;padding:40px 44px 32px;box-shadow:0 18px 50px rgba(44,40,34,.07)}
+.chart-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:6px}
+.chart-head h2{font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:2px}
+.chart-head .tag{font-size:11.5px;color:var(--jade);background:var(--jade-tint);border-radius:999px;padding:4px 13px;letter-spacing:1px}
+.chart-sub{font-size:12.5px;color:var(--faint);padding:8px 0 22px}
+.chart-sub em{font-style:normal;color:var(--jade)}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pillar{background:var(--cream);border-radius:16px;padding:20px 8px 16px;text-align:center}
+.pillar.day{background:var(--jade-tint)}
+.pillar .p-label{font-size:11.5px;color:var(--faint);letter-spacing:2px}
+.pillar .p-god{font-size:12px;color:var(--jade);margin-top:4px;letter-spacing:1px}
+.pillar .p-chars{font-family:var(--serif);font-weight:600;font-size:42px;line-height:1.3;margin:10px 0 8px}
+.pillar .p-chars span{display:block}
+.pillar .p-hidden{font-size:11.5px;color:var(--muted)}
+.pillar .p-nayin{font-size:11.5px;color:var(--faint);margin-top:5px;letter-spacing:1px}
+.e-wood{color:var(--wood)}.e-fire{color:var(--fire)}.e-earth{color:var(--earth)}.e-metal{color:var(--metal)}.e-water{color:var(--water)}
+.chart-foot{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line);display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
+.wx{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+.wx .bar{width:44px;height:5px;background:var(--cream-2);border-radius:99px;overflow:hidden}
+.wx .bar i{display:block;height:100%;border-radius:99px}
+.chart-note{max-width:720px;margin:14px auto 0;text-align:center;font-size:11.5px;color:var(--faint)}
+
+/* ---------- 章节 ---------- */
+section{padding:84px 0}
+.sec-head{text-align:center;margin-bottom:54px}
+.sec-head .no{display:inline-block;font-size:12px;letter-spacing:3px;color:var(--jade);background:var(--jade-tint);border-radius:999px;padding:5px 16px;margin-bottom:18px}
+.sec-head h2{font-family:var(--serif);font-weight:600;font-size:33px;letter-spacing:2px;line-height:1.5}
+.sec-head .desc{margin:16px auto 0;color:var(--muted);max-width:520px;font-size:14.5px}
+
+/* ---------- 功能卡 ---------- */
+.f-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.f-card{background:var(--card);border-radius:20px;padding:30px 28px;box-shadow:0 8px 26px rgba(44,40,34,.05);transition:.25s}
+.f-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(44,40,34,.09)}
+.f-card .no{font-family:var(--serif);font-size:15px;color:var(--apricot);letter-spacing:2px}
+.f-card h3{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:1.5px;margin:12px 0 8px}
+.f-card p{font-size:13px;color:var(--muted);line-height:1.85}
+
+/* ---------- 界面 ---------- */
+.screens{background:var(--cream-2)}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;max-width:900px;margin:0 auto}
+.shot .frame{background:#fff;border-radius:24px;padding:10px;box-shadow:0 14px 36px rgba(44,40,34,.09)}
+.crop{position:relative;overflow:hidden;aspect-ratio:780/1580;background:#0C3B32;border-radius:16px}
+.crop img{position:absolute;width:138.46%;max-width:none;left:-19.23%;top:-21.52%;height:auto}
+.shot figcaption{text-align:center;margin-top:18px;font-family:var(--serif);font-size:15.5px;letter-spacing:2px}
+.shot figcaption small{display:block;font-family:var(--sans);font-size:11.5px;color:var(--faint);letter-spacing:.5px;margin-top:4px}
+
+/* ---------- 下载 ---------- */
+.dl-card{background:var(--card);border-radius:26px;box-shadow:0 18px 50px rgba(44,40,34,.08);display:grid;grid-template-columns:1fr 300px;overflow:hidden}
+.dl-main{padding:44px 46px}
+.dl-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 0;border-bottom:1px dashed var(--line)}
+.dl-row:first-child{padding-top:0}
+.dl-row .p-name{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:1.5px}
+.dl-row .p-meta{font-size:12px;color:var(--faint);margin-top:4px}
+.dl-row .btn{padding:11px 26px;font-size:13.5px;white-space:nowrap}
+.dl-soon{margin-top:22px;font-size:12.5px;color:var(--faint)}
+.dl-soon b{color:var(--muted);font-weight:500}
+.dl-terms{margin-top:12px;font-size:12px;color:var(--faint)}
+.dl-terms a{color:var(--muted);border-bottom:1px solid var(--line)}
+.dl-terms a:hover{color:var(--jade)}
+.dl-qr{background:var(--jade-tint);padding:44px 30px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.dl-qr img{width:150px;height:150px;margin:0 auto;background:#fff;border-radius:16px;padding:9px;box-shadow:0 10px 26px rgba(46,125,91,.16)}
+.dl-qr .q-title{font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:2px;margin-top:20px;color:var(--jade-deep)}
+.dl-qr .q-sub{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.9}
+.dl-qr .q-mail{font-size:11.5px;color:var(--faint);margin-top:14px}
+
+/* ---------- 问答 ---------- */
+.faq-list{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.faq-item{background:var(--card);border-radius:16px;box-shadow:0 6px 18px rgba(44,40,34,.04);overflow:hidden}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 26px;font-family:var(--serif);font-weight:600;font-size:16px;letter-spacing:1px;transition:.2s}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:hover{color:var(--jade)}
+.faq-item summary .ic{font-family:var(--sans);font-weight:300;font-size:19px;color:var(--faint);transition:.25s;line-height:1}
+.faq-item[open] summary .ic{transform:rotate(45deg);color:var(--jade)}
+.faq-item p{padding:0 26px 22px;font-size:13.5px;color:var(--muted)}
+
+/* ---------- 关于 ---------- */
+.about{text-align:center}
+.about .co{font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:3px}
+.about .co-sub{font-size:12.5px;color:var(--faint);letter-spacing:2px;margin-top:10px}
+.about p{max-width:600px;margin:24px auto 0;color:var(--muted);font-size:14.5px}
+.about .contact{margin-top:32px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.about .contact span{font-size:12.5px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 18px}
+
+/* ---------- 页脚 ---------- */
+footer{border-top:1px solid var(--line);padding:40px 0 46px;text-align:center}
+.f-brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:600;font-size:16px;letter-spacing:2px}
+.f-brand img{width:28px;height:28px;border-radius:8px}
+.f-links{margin-top:18px;display:flex;justify-content:center;gap:24px;font-size:12.5px;color:var(--muted)}
+.f-links a:hover{color:var(--jade)}
+.f-legal{margin-top:20px;font-size:11.5px;color:var(--faint)}
+.f-legal a{color:inherit}
+.f-legal a:hover{color:var(--jade)}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:900px){
+  .hero h1{font-size:40px}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .dl-card{grid-template-columns:1fr}
+  .dl-qr{padding:36px 30px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .nav nav{display:none}
+  .hero{padding:60px 0 56px}
+  .hero h1{font-size:30px;letter-spacing:2px}
+  .hero .actions .btn{width:100%;justify-content:center}
+  .hero .elements{gap:8px}
+  .hero .elements span{padding:5px 11px;font-size:11.5px}
+  section{padding:60px 0}
+  .sec-head h2{font-size:25px}
+  .chart-card{padding:26px 18px 22px}
+  .pillars{gap:8px}
+  .pillar .p-chars{font-size:28px}
+  .pillar .p-hidden{font-size:10px}
+  .f-grid{grid-template-columns:1fr}
+  .shots{grid-template-columns:1fr;max-width:280px}
+  .dl-main{padding:30px 24px}
+  .dl-row{flex-direction:column;align-items:flex-start;gap:12px}
+  .dl-row .btn{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <img src="assets/icon.png" alt="易德八字">
+      <span class="name">易德八字</span>
+    </a>
+    <nav>
+      <a href="#features">功能</a>
+      <a href="#screens">界面</a>
+      <a href="#download">下载</a>
+      <a href="#faq">问答</a>
+      <a href="#about">关于</a>
+    </nav>
+    <a class="cta" href="#download">下载</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <div class="hero wrap">
+    <img class="app-icon" src="assets/icon.png" alt="易德八字">
+    <div class="eyebrow">专业八字排盘软件</div>
+    <h1>让古老智慧，<br>在指尖重生。</h1>
+    <p class="lede">真太阳时校正，四柱藏干、大运流年、命例与古籍，收进同一张工作台。为专业命理师与研究者打造。</p>
+    <div class="actions">
+      <a class="btn jade" href="https://oss.ydzz.cc/package/Android/official/Release/1.1.0/eight_char.apk">下载 Android 版</a>
+      <a class="btn soft" href="https://oss.ydzz.cc/package/Windows/official/Release/1.1.0/eight_char.exe">下载 Windows 版</a>
+    </div>
+    <div class="meta">当前版本 <b>v1.1.0</b> · 2026.07.14 更新 · Android 109 MB / Windows 72 MB</div>
+    <div class="elements">
+      <span><i style="background:var(--wood)"></i>木</span>
+      <span><i style="background:var(--fire)"></i>火</span>
+      <span><i style="background:var(--earth)"></i>土</span>
+      <span><i style="background:var(--metal)"></i>金</span>
+      <span><i style="background:var(--water)"></i>水</span>
+    </div>
+  </div>
+
+  <!-- 示例命盘 -->
+  <div class="chart-section wrap">
+    <div class="chart-card">
+      <div class="chart-head"><h2>示例命盘</h2><span class="tag">乾造 · 四柱</span></div>
+      <div class="chart-sub">公历 1990.05.18 09:30 · 北京 · <em>真太阳时 09:19</em></div>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="p-label">年柱</div><div class="p-god">正印</div>
+          <div class="p-chars"><span class="e-metal">庚</span><span class="e-fire">午</span></div>
+          <div class="p-hidden">藏 <span class="e-fire">丁</span> <span class="e-earth">己</span></div>
+          <div class="p-nayin">路旁土</div>
+        </div>
+        <div class="pillar">
+          <div class="p-label">月柱</div><div class="p-god">偏印</div>
+          <div class="p-chars"><span class="e-metal">辛</span><span class="e-fire">巳</span></div>
+          <div class="p-hidden">藏 <span class="e-fire">丙</span> <span class="e-metal">庚</span> <span class="e-earth">戊</span></div>
+          <div class="p-nayin">白蜡金</div>
+        </div>
+        <div class="pillar day">
+          <div class="p-label">日柱</div><div class="p-god">日主</div>
+          <div class="p-chars"><span class="e-water">癸</span><span class="e-earth">未</span></div>
+          <div class="p-hidden">藏 <span class="e-earth">己</span> <span class="e-fire">丁</span> <span class="e-wood">乙</span></div>
+          <div class="p-nayin">杨柳木</div>
+        </div>
+        <div class="pillar">
+          <div class="p-label">时柱</div><div class="p-god">偏财</div>
+          <div class="p-chars"><span class="e-fire">丁</span><span class="e-fire">巳</span></div>
+          <div class="p-hidden">藏 <span class="e-fire">丙</span> <span class="e-metal">庚</span> <span class="e-earth">戊</span></div>
+          <div class="p-nayin">沙中土</div>
+        </div>
+      </div>
+      <div class="chart-foot">
+        <span class="wx"><span class="e-wood">木</span> 6 <span class="bar"><i style="width:6%;background:var(--wood)"></i></span></span>
+        <span class="wx"><span class="e-fire">火</span> 39 <span class="bar"><i style="width:39%;background:var(--fire)"></i></span></span>
+        <span class="wx"><span class="e-earth">土</span> 28 <span class="bar"><i style="width:28%;background:var(--earth)"></i></span></span>
+        <span class="wx"><span class="e-metal">金</span> 21 <span class="bar"><i style="width:21%;background:var(--metal)"></i></span></span>
+        <span class="wx"><span class="e-water">水</span> 6 <span class="bar"><i style="width:6%;background:var(--water)"></i></span></span>
+      </div>
+    </div>
+    <div class="chart-note">界面示意 · 实际以客户端为准</div>
+  </div>
+
+  <!-- 功能 -->
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="no">功能</span>
+        <h2>日常所用，不过六事。</h2>
+        <p class="desc">不追求功能堆叠，只把每天都要用的那几件事做顺。</p>
+      </div>
+      <div class="f-grid">
+        <div class="f-card"><span class="no">一</span><h3>真太阳时排盘</h3><p>依据出生地经度与均时差校正，节气定月，时间更贴近真实天象。</p></div>
+        <div class="f-card"><span class="no">二</span><h3>四柱与藏干</h3><p>年、月、日、时同屏展开，藏干、十神、纳音逐层查看。</p></div>
+        <div class="f-card"><span class="no">三</span><h3>大运与流年</h3><p>起运时间、大运走势与流年、流月、流日、流时联动推演。</p></div>
+        <div class="f-card"><span class="no">四</span><h3>命例管理</h3><p>命例与推演结果云端保存，长期积累的案例随时可查。</p></div>
+        <div class="f-card"><span class="no">五</span><h3>命理古籍</h3><p>滴天髓、穷通宝鉴、三命通会等常用典籍随盘查阅。</p></div>
+        <div class="f-card"><span class="no">六</span><h3>提示与笔记</h3><p>干支留意内嵌提示，断事笔记记录吉凶，涂鸦黑板随手推演。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 界面 -->
+  <section class="screens" id="screens">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="no">界面</span>
+        <h2>把命盘摊开，细节一目了然。</h2>
+        <p class="desc">排、推、查，三块工作区各就其位。</p>
+      </div>
+      <div class="shots">
+        <div class="shot"><figure><div class="frame"><div class="crop"><img src="assets/shot-1.png" alt="基本排盘界面"></div></div><figcaption>基本排盘<small>四柱 · 藏干 · 十神 · 神煞</small></figcaption></figure></div>
+        <div class="shot"><figure><div class="frame"><div class="crop"><img src="assets/shot-2.png" alt="专业排盘界面"></div></div><figcaption>专业排盘<small>大运 · 流年 · 流月联动</small></figcaption></figure></div>
+        <div class="shot"><figure><div class="frame"><div class="crop"><img src="assets/shot-5.png" alt="断事笔记界面"></div></div><figcaption>断事笔记<small>吉凶事件 · 逐条记录</small></figcaption></figure></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 下载 -->
+  <section id="download">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="no">下载</span>
+        <h2>装进电脑，也装进手机。</h2>
+        <p class="desc">Android 与 Windows 版已发布，登录同一账号，命例保持一致。</p>
+      </div>
+      <div class="dl-card">
+        <div class="dl-main">
+          <div class="dl-row">
+            <div><div class="p-name">Android 版</div><div class="p-meta">APK 安装包 · v1.1.0 · 109 MB · 2026.07.14</div></div>
+            <a class="btn jade" href="https://oss.ydzz.cc/package/Android/official/Release/1.1.0/eight_char.apk">下载 APK</a>
+          </div>
+          <div class="dl-row">
+            <div><div class="p-name">Windows 版</div><div class="p-meta">EXE 安装包 · v1.1.0 · 72 MB · 2026.07.14</div></div>
+            <a class="btn soft" href="https://oss.ydzz.cc/package/Windows/official/Release/1.1.0/eight_char.exe">下载 EXE</a>
+          </div>
+          <div class="dl-soon"><b>iOS · HarmonyOS · macOS</b> 正在开发中，完成后会在本页更新。</div>
+          <div class="dl-terms">下载即表示你已阅读并同意 <a href="../bazi_web/public/about/agreement.html">《服务协议》</a> 与 <a href="../bazi_web/public/about/privacy.html">《隐私政策》</a>。</div>
+        </div>
+        <div class="dl-qr">
+          <img src="assets/qr-wechat.png" alt="微信服务号二维码">
+          <div class="q-title">微信服务号</div>
+          <div class="q-sub">扫码关注，获取下载入口<br>与版本更新提醒</div>
+          <div class="q-mail">或邮件联系 ydzzcc@163.com</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 问答 -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="no">问答</span>
+        <h2>你可能想先弄清楚的事。</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open><summary>易德八字支持哪些平台？<span class="ic">+</span></summary><p>Android 与 Windows 版已发布；iOS、HarmonyOS、macOS 正在开发，完成后会在本页更新。</p></details>
+        <details class="faq-item"><summary>真太阳时是怎么算的？<span class="ic">+</span></summary><p>根据出生地经度与均时差，对钟表时间做校正，再按节气定月排盘。示例中的北京命盘，钟表时间 09:30 校正后约为 09:19。</p></details>
+        <details class="faq-item"><summary>命例数据保存在哪里？<span class="ic">+</span></summary><p>命例与账号绑定，保存在云端。更换设备后登录同一账号即可继续使用。</p></details>
+        <details class="faq-item"><summary>如何更新到新版本？<span class="ic">+</span></summary><p>在本页重新下载最新安装包，覆盖安装即可。更新前建议确认重要命例已同步。</p></details>
+        <details class="faq-item"><summary>有繁体版吗？<span class="ic">+</span></summary><p>有。站点可切换简体 / 繁体；客户端内也提供繁体界面。</p></details>
+        <details class="faq-item"><summary>遇到问题怎么联系？<span class="ic">+</span></summary><p>可以发邮件到 ydzzcc@163.com，或在下载区扫码关注微信服务号。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于 -->
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="co">易德自在</div>
+      <div class="co-sub">易德自在（北京）文化科技有限公司</div>
+      <p>2025 年注册于北京，专注传统命理与数字工具的结合。核心产品《易德八字》以真太阳时与系统化命理逻辑为基础，为专业命理师与研究者提供排盘、推演与命例管理工具，让复杂的命理分析更清晰、更高效、更可沉淀。</p>
+      <div class="contact">
+        <span>北京市朝阳区东三环南路98号1幢14层1707</span>
+        <span>ydzzcc@163.com</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-brand"><img src="assets/icon.png" alt="易德八字">易德八字</div>
+    <div class="f-links">
+      <a href="../bazi_web/public/about/privacy.html">隐私政策</a>
+      <a href="../bazi_web/public/about/agreement.html">服务协议</a>
+      <a href="../bazi_web/public/about/law.html">法律声明</a>
+      <a href="#download">下载</a>
+    </div>
+    <div class="f-legal">© 2026 易德自在（北京）文化科技有限公司 · <a href="https://beian.miit.gov.cn/">京ICP备2025146375号-1</a> · 京公网安备11010502057604号</div>
+  </div>
+</footer>
+
+</body>
+</html>
