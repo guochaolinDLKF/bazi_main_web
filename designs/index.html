@@ -20,7 +20,7 @@
 body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.9;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:980px;margin:0 auto;padding:0 32px}
-header{padding:72px 0 48px;text-align:center}
+header.wrap{padding:72px 32px 86px;text-align:center}
 header .eyebrow{font-size:13px;letter-spacing:5px;color:var(--jade);margin-bottom:20px}
 header h1{font-family:var(--serif);font-weight:600;font-size:40px;letter-spacing:3px}
 header p{margin-top:18px;color:var(--muted);max-width:560px;margin-left:auto;margin-right:auto}
@@ -48,6 +48,7 @@ header p{margin-top:18px;color:var(--muted);max-width:560px;margin-left:auto;mar
   .grid{grid-template-columns:1fr}
   header h1{font-size:30px}
   .wrap{padding:0 20px}
+  header.wrap{padding:56px 20px 68px}
 }
 </style>
 </head>
@@ -55,23 +56,11 @@ header p{margin-top:18px;color:var(--muted);max-width:560px;margin-left:auto;mar
 
 <header class="wrap">
   <div class="eyebrow">易德八字 · 官网设计稿</div>
-  <h1>四份方向，请选一份。</h1>
-  <p>同一套产品内容，四种气质。均含功能、界面、下载（含微信服务号扫码）、问答、关于与页脚备案信息，桌面与移动端均已适配。选定后再细化并迁入 bazi_web。</p>
+  <h1>两份方向，请选一份。</h1>
+  <p>同一套产品内容，两种气质。均含功能、界面、下载（含微信网页版）、问答、关于与页脚备案信息，桌面与移动端均已适配。选定后再细化并迁入 bazi_web。</p>
 </header>
 
 <div class="wrap grid">
-
-  <div class="card">
-    <span class="no">方案 A</span>
-    <h2>纸墨</h2>
-    <div class="en">PAPER &amp; INK</div>
-    <p class="desc">宣纸底、墨色字、宋体大标题，竖排小字与朱砂印章点缀。像一本摊开的书，最安静、最有书卷气。首屏「知命，而后自在」，示例命盘以墨色表格呈现。</p>
-    <div class="swatches">
-      <i style="background:#F7F3EA"></i><i style="background:#23201A"></i><i style="background:#1E6B47"></i><i style="background:#A8402F"></i><i style="background:#E0D8C4"></i>
-    </div>
-    <div class="fit"><b>适合：</b>强调文化气质与专业沉淀，面向命理师与研究者。</div>
-    <a class="open" href="a-paper.html" target="_blank">查看设计稿 →</a>
-  </div>
 
   <div class="card">
     <span class="tag">已选 · 已细化</span>
@@ -87,27 +76,17 @@ header p{margin-top:18px;color:var(--muted);max-width:560px;margin-left:auto;mar
   </div>
 
   <div class="card">
-    <span class="no">方案 C</span>
-    <h2>素白</h2>
-    <div class="en">PLAIN WHITE</div>
-    <p class="desc">纯白底、暖灰线、无装饰。十二项功能做成规格表，五张真实截图一字排开，下载区像清单一样直白。最克制，让产品自己说话。</p>
+    <span class="tag">新增</span>
+    <span class="no">方案 E</span>
+    <h2>按需</h2>
+    <div class="en">ON DEMAND</div>
+    <p class="desc">页面本身实践产品的「分层渐进」。首屏纯色深绿、压「易德」二字水印，重点功能（真太阳时排盘／六爻 3D 摇卦／AI 深度推演／涂鸦黑板）一次说清；功能区是深度切换器（基本排盘／专业排盘／断事笔记），默认停在最浅一层。下载独立成页。</p>
     <div class="swatches">
-      <i style="background:#FFFFFF"></i><i style="background:#F6F5F1"></i><i style="background:#1A1A18"></i><i style="background:#1D953F"></i><i style="background:#E8E6E0"></i>
+      <i style="background:#F4F5F3"></i><i style="background:#161D1A"></i><i style="background:#043E38"></i><i style="background:#1D953E"></i><i style="background:#BF3020"></i>
     </div>
-    <div class="fit"><b>适合：</b>工具感、效率感，信息密度高而页面干净。</div>
-    <a class="open" href="c-white.html" target="_blank">查看设计稿 →</a>
-  </div>
-
-  <div class="card">
-    <span class="no">方案 D</span>
-    <h2>暖玉</h2>
-    <div class="en">WARM JADE</div>
-    <p class="desc">米白暖底、圆角卡片、柔和玉绿，五行色做成小圆点。首屏「让古老智慧，在指尖重生」，命盘卡与下载卡都像 App 界面一样圆润亲切。</p>
-    <div class="swatches">
-      <i style="background:#FBF7EE"></i><i style="background:#2E7D5B"></i><i style="background:#E9F2EC"></i><i style="background:#D9A45B"></i><i style="background:#2C2822"></i>
-    </div>
-    <div class="fit"><b>适合：</b>亲和、舒服、低距离感，面向更广泛的用户。</div>
-    <a class="open" href="d-warm.html" target="_blank">查看设计稿 →</a>
+    <div class="fit"><b>适合：</b>希望首屏干净、深度按需展开；配色取自 App 真实界面与五行色。</div>
+    <a class="open" href="e-ondemand.html" target="_blank">查看设计稿 →</a>
+    <a class="open" href="download.html" target="_blank" style="margin-left:14px">下载页 →</a>
   </div>
 
 </div>
@@ -115,7 +94,11 @@ header p{margin-top:18px;color:var(--muted);max-width:560px;margin-left:auto;mar
 <div class="wrap notes">
   <h3>说明</h3>
   <ul>
-    <li>四份均为独立静态 HTML，内联样式，可直接双击预览；图片与字体在 <code>designs/assets/</code>。</li>
+    <li>两份均为独立静态 HTML，内联样式，可直接双击预览；图片与字体在 <code>designs/assets/</code>。</li>
+    <li>方案 E 的下载区已独立成 <code>download.html</code>：主页面零下载按钮，仅右上角「下载」入口跳转过去；下载页右上角改为「返回首页」。</li>
+    <li>两份均内置**简繁切换**（顶栏「简体 / 繁體」）：转换引擎为本地自托管的 <code>assets/opencc-cn2t.js</code>，逻辑在 <code>assets/zh-toggle.js</code>，不依赖外部 CDN；偏好存 localStorage，刷新保持。</li>
+    <li>方案 E 的标题字体为独立子集（<code>serif-400-e.woff2</code> / <code>serif-600-e.woff2</code>），字符集见 <code>assets/subset-chars-e.txt</code>；改文案后需重新生成子集（简繁两套字形都要覆盖）。</li>
+    <li>微信网页版地址为 <code>https://web.ydzz.cc/</code>（WebGL 包，按版本目录发布）；当前版本 v1.0.12。</li>
     <li>微信服务号二维码当前沿用旧站微信码（<code>assets/qr-wechat.png</code>），上线前请替换为真实服务号二维码。</li>
     <li>下载链接指向 <code>oss.ydzz.cc</code> 的 v1.1.0 安装包；正式版可沿用旧站的 buildList.json 自动解析版本号。</li>
     <li>标题字体为 Noto Serif SC 自托管子集（约 200 KB），正文用系统中文字体栈，不依赖外部 CDN。</li>
