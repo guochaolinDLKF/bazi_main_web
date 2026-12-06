@@ -52,6 +52,11 @@ header{position:absolute;top:0;left:0;right:0;z-index:10}
 .nav nav a:hover{color:#fff}
 .nav .cta{font-size:13px;color:var(--pine);background:#fff;padding:8px 20px;border-radius:8px;transition:.2s}
 .nav .cta:hover{background:var(--mint)}
+.nav .right{display:flex;align-items:center;gap:14px}
+.lang-switch{display:inline-flex;align-items:center;padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.08)}
+.lang-switch button{font:inherit;font-size:12.5px;line-height:1;color:rgba(255,255,255,.78);background:none;border:0;padding:6px 12px;border-radius:999px;cursor:pointer;letter-spacing:1px;transition:.2s}
+.lang-switch button:hover{color:#fff}
+.lang-switch button.on{background:#fff;color:var(--pine);font-weight:500}
 
 /* ---------- 首屏 ---------- */
 .hero{background:var(--pine);color:#fff;position:relative;overflow:hidden}
@@ -61,7 +66,8 @@ header{position:absolute;top:0;left:0;right:0;z-index:10}
 .hero .eyebrow::before{content:'';width:26px;height:1px;background:var(--gold)}
 .hero h1{font-family:var(--serif);font-weight:600;font-size:52px;line-height:1.5;letter-spacing:3px}
 .hero .lede{margin-top:26px;color:rgba(255,255,255,.72);font-size:15.5px;max-width:460px}
-.hero .actions{margin-top:40px;display:flex;gap:14px;flex-wrap:wrap}
+.hero .actions{margin-top:40px;display:flex;gap:12px;flex-wrap:wrap}
+.hero .actions .btn{padding:13px 24px}
 .btn{display:inline-flex;align-items:center;gap:8px;font-size:15px;padding:13px 30px;border-radius:8px;transition:.2s;letter-spacing:1px}
 .btn.light{background:#fff;color:var(--pine)}
 .btn.light:hover{background:var(--mint)}
@@ -73,6 +79,7 @@ header{position:absolute;top:0;left:0;right:0;z-index:10}
 .btn.ghost:hover{border-color:var(--green);color:var(--green)}
 .hero .meta{margin-top:24px;font-size:12.5px;color:rgba(255,255,255,.5);letter-spacing:1px}
 .hero .meta b{color:rgba(255,255,255,.8);font-weight:500}
+.hero .meta .seg{white-space:nowrap}
 .hero .tags{margin-top:34px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);display:flex;gap:22px;flex-wrap:wrap;font-size:12.5px;color:var(--mint);letter-spacing:1px}
 .hero .tags span{display:inline-flex;align-items:center;gap:8px}
 .hero .tags i{font-style:normal;color:var(--gold)}
@@ -170,7 +177,7 @@ section{padding:80px 0}
 .quote-line span{display:block;font-family:var(--sans);font-size:12px;color:var(--muted);letter-spacing:1px;margin-top:10px}
 
 /* ---------- 下载 ---------- */
-.dl-grid{display:grid;grid-template-columns:1fr 1fr 300px;gap:24px;align-items:stretch}
+.dl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
 .p-card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:32px 30px;display:flex;flex-direction:column}
 .p-card .p-state{font-size:11.5px;letter-spacing:2px;color:var(--green);margin-bottom:16px}
 .p-card h3{font-family:var(--serif);font-weight:600;font-size:23px;letter-spacing:2px}
@@ -178,11 +185,11 @@ section{padding:80px 0}
 .p-card .p-meta{margin:22px 0 26px;font-size:13px;color:var(--muted);line-height:2.1;border-top:1px solid var(--line);padding-top:16px}
 .p-card .p-meta b{color:var(--ink);font-weight:500}
 .p-card .btn{margin-top:auto;justify-content:center}
-.qr-card{border-radius:14px;background:var(--tint);padding:32px 26px;text-align:center;display:flex;flex-direction:column}
-.qr-card img{width:148px;height:148px;margin:6px auto 0;border-radius:10px;background:#fff;padding:8px}
-.qr-card .q-title{font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:2px;margin-top:18px}
-.qr-card .q-sub{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.9}
-.qr-card .q-mail{margin-top:auto;padding-top:16px;font-size:12px;color:var(--faint)}
+.qr-card{grid-column:1/-1;border-radius:14px;background:var(--tint);padding:24px 30px;display:flex;align-items:center;gap:28px}
+.qr-card img{width:112px;height:112px;flex:none;margin:0;border-radius:10px;background:#fff;padding:8px}
+.qr-card .q-title{font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:2px}
+.qr-card .q-sub{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.9}
+.qr-card .q-mail{margin-left:auto;font-size:12px;color:var(--faint);white-space:nowrap}
 .dl-soon{margin-top:26px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
 .dl-soon .soon{border:1px solid var(--line);border-radius:8px;padding:6px 14px;font-size:12.5px;color:var(--faint);background:#fff}
 .dl-soon .soon b{color:var(--muted);font-weight:500;margin-right:6px}
@@ -253,7 +260,10 @@ footer{background:var(--pine-deep);color:rgba(255,255,255,.65);padding:56px 0 44
   .wrap{padding:0 20px}
   .nav nav{display:none}
   .hero h1{font-size:31px;letter-spacing:2px}
-  .hero .actions .btn{flex:1;justify-content:center}
+  .hero .actions{flex-direction:column;gap:10px}
+  .hero .actions .btn{flex:none;width:100%;justify-content:center}
+  .hero .meta .seg{display:block}
+  .hero .meta .sep{display:none}
   .trust .wrap{flex-direction:column}
   .trust span{border-right:none;border-bottom:1px solid var(--line);padding:14px 0;text-align:center}
   .trust span:last-child{border-bottom:none}
@@ -263,6 +273,8 @@ footer{background:var(--pine-deep);color:rgba(255,255,255,.65);padding:56px 0 44
   .m-item{border-right:none!important;border-bottom:1px solid var(--line)!important}
   .m-item:last-child{border-bottom:none!important}
   .dl-grid{grid-template-columns:1fr}
+  .qr-card{flex-direction:column;text-align:center;gap:14px;padding:26px 22px}
+  .qr-card .q-mail{margin-left:0}
   .hero-visual .stamp{left:0}
   .chain .node{flex:1 1 100%}
   .chain .node .n-val{font-size:22px}
@@ -287,7 +299,13 @@ footer{background:var(--pine-deep);color:rgba(255,255,255,.65);padding:56px 0 44
       <a href="#faq">问答</a>
       <a href="#about">关于</a>
     </nav>
-    <a class="cta" href="#download">下载</a>
+    <div class="right">
+      <div class="lang-switch" role="group" aria-label="语言" data-no-convert>
+        <button type="button" data-lang="simplified">简体</button>
+        <button type="button" data-lang="traditional">繁體</button>
+      </div>
+      <a class="cta" href="#download">下载</a>
+    </div>
   </div>
 </header>
 
@@ -303,8 +321,9 @@ footer{background:var(--pine-deep);color:rgba(255,255,255,.65);padding:56px 0 44
         <div class="actions">
           <a class="btn light" href="https://oss.ydzz.cc/package/Android/official/Release/1.1.0/eight_char.apk">下载 Android 版</a>
           <a class="btn line" href="https://oss.ydzz.cc/package/Windows/official/Release/1.1.0/eight_char.exe">下载 Windows 版</a>
+          <a class="btn line" href="https://web.ydzz.cc/">打开网页版</a>
         </div>
-        <div class="meta">当前版本 <b>v1.1.0</b> · 2026.07.14 更新 · Android 109 MB / Windows 72 MB</div>
+        <div class="meta"><span class="seg">安装版 <b>v1.1.0</b> · 2026.07.14 更新</span><span class="sep">　|　</span><span class="seg">网页版 <b>v1.0.12</b> · 免安装</span></div>
         <div class="tags">
           <span><i>·</i>真太阳时校正</span>
           <span><i>·</i>四柱 · 藏干 · 十神</span>
@@ -439,7 +458,7 @@ footer{background:var(--pine-deep);color:rgba(255,255,255,.65);padding:56px 0 44
       <div class="sec-head">
         <span class="no">下载</span>
         <h2>装进电脑，也装进手机。</h2>
-        <p class="desc">当前版本 v1.1.0，2026.07.14 更新。Android 与 Windows 已发布，其余平台开发中。</p>
+        <p class="desc">Android 与 Windows 已发布，网页版免安装、打开就能排；其余平台开发中。</p>
       </div>
       <div class="dl-grid">
         <div class="p-card">
@@ -456,10 +475,19 @@ footer{background:var(--pine-deep);color:rgba(255,255,255,.65);padding:56px 0 44
           <div class="p-meta">版本 <b>v1.1.0</b><br>大小 <b>72 MB</b><br>更新 <b>2026.07.14</b></div>
           <a class="btn ghost" href="https://oss.ydzz.cc/package/Windows/official/Release/1.1.0/eight_char.exe">下载 EXE</a>
         </div>
+        <div class="p-card">
+          <div class="p-state">已发布 · 免安装</div>
+          <h3>网页版</h3>
+          <div class="p-for">在浏览器或微信里直接打开</div>
+          <div class="p-meta">版本 <b>v1.0.12</b><br>大小 <b>无需安装</b><br>更新 <b>2026.12.04</b></div>
+          <a class="btn ghost" href="https://web.ydzz.cc/">打开网页版</a>
+        </div>
         <div class="qr-card">
           <img src="assets/qr-wechat.png" alt="微信服务号二维码">
-          <div class="q-title">微信服务号</div>
-          <div class="q-sub">扫码关注，获取下载入口<br>与版本更新提醒</div>
+          <div>
+            <div class="q-title">微信服务号</div>
+            <div class="q-sub">扫码关注，获取下载入口与版本更新提醒</div>
+          </div>
           <div class="q-mail">或邮件联系 ydzzcc@163.com</div>
         </div>
       </div>
@@ -471,7 +499,7 @@ footer{background:var(--pine-deep);color:rgba(255,255,255,.65);padding:56px 0 44
       <div class="dl-note">
         <span><i>✓</i>覆盖安装即可更新</span>
         <span><i>✓</i>命例云端，换机不丢</span>
-        <span><i>✓</i>双端同一账号</span>
+        <span><i>✓</i>全平台同一个账号</span>
       </div>
       <div class="dl-terms">下载即表示你已阅读并同意 <a href="../bazi_web/public/about/agreement.html">《服务协议》</a> 与 <a href="../bazi_web/public/about/privacy.html">《隐私政策》</a>。</div>
     </div>
@@ -489,7 +517,7 @@ footer{background:var(--pine-deep);color:rgba(255,255,255,.65);padding:56px 0 44
         <details class="faq-item"><summary>基本排盘和专业排盘有什么区别？<span class="ic">+</span></summary><p>基本排盘给出四柱、藏干、十神、神煞与五行旺衰，适合快速看盘；专业排盘再展开大运、流年、流月、流日、流时五级联动与生克制化图。同一命例，随时切换。</p></details>
         <details class="faq-item"><summary>真太阳时是怎么算的？<span class="ic">+</span></summary><p>根据出生地经度与均时差，对钟表时间做校正，再按节气定月排盘。如北京钟表 09:30，校正后约为 09:19。</p></details>
         <details class="faq-item"><summary>命例数据保存在哪里，安全吗？<span class="ic">+</span></summary><p>命例与账号绑定、保存在云端，换设备登录同一账号即可继续。出生信息仅用于排盘，详见《隐私政策》。</p></details>
-        <details class="faq-item"><summary>支持哪些平台，如何更新？<span class="ic">+</span></summary><p>Android 与 Windows 已发布，iOS、HarmonyOS、macOS 开发中。在本页重新下载最新安装包，覆盖安装即可更新。</p></details>
+        <details class="faq-item"><summary>支持哪些平台，如何更新？<span class="ic">+</span></summary><p>Android 与 Windows 已发布，网页版免安装、直接打开就能排；iOS、HarmonyOS、macOS 开发中。安装版在本页重新下载最新包、覆盖安装即可更新，网页版每次打开都是最新版。</p></details>
         <details class="faq-item"><summary>遇到问题怎么联系？<span class="ic">+</span></summary><p>发邮件到 ydzzcc@163.com，或在下载区扫码关注微信服务号。</p></details>
       </div>
     </div>
@@ -530,6 +558,9 @@ footer{background:var(--pine-deep);color:rgba(255,255,255,.65);padding:56px 0 44
     <div class="f-legal">© 2026 易德自在（北京）文化科技有限公司 · <a href="https://beian.miit.gov.cn/">京ICP备2025146375号-1</a> · 京公网安备11010502057604号</div>
   </div>
 </footer>
+
+<script src="assets/opencc-cn2t.js"></script>
+<script src="assets/zh-toggle.js"></script>
 
 </body>
 </html>
