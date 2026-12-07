@@ -192,18 +192,35 @@ section[id]{scroll-margin-top:80px}
 .liuyao .flow{margin-top:24px;max-width:450px;text-align:center;font-size:13px;color:rgba(255,255,255,.68);line-height:1.9}
 .liuyao .flow b{color:rgba(255,255,255,.9);font-weight:500}
 
-/* ---------- AI 深度推演 ---------- */
-.ai .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
-.ai h2{font-family:var(--serif);font-weight:600;font-size:31px;letter-spacing:1.5px;line-height:1.5;margin:14px 0 14px}
-.ai .desc{color:var(--ink-2);font-size:14.5px;max-width:440px}
-.ai .topics{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
-.ai .topics span{border:1px solid var(--rule);border-radius:999px;padding:5px 14px;font-size:13px;color:var(--ink-2);background:var(--surface)}
-.ai .topics span.on{border-color:var(--jade);color:var(--jade-2);background:var(--tint)}
-.ai ul{list-style:none;margin-top:26px;border-top:1px solid var(--rule)}
-.ai li{padding:12px 0 12px 22px;border-bottom:1px solid var(--rule);font-size:13.5px;color:var(--ink-2);position:relative}
-.ai li::before{content:'';position:absolute;left:4px;top:21px;width:5px;height:5px;border-radius:50%;background:var(--jade)}
-.ai li b{color:var(--ink);font-weight:500}
-.ai .shot{display:flex;justify-content:center}
+/* ---------- 桃花运势 ---------- */
+.peach .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.peach h2{font-family:var(--serif);font-weight:600;font-size:31px;letter-spacing:1.5px;line-height:1.5;margin:14px 0 14px}
+.peach .desc{color:var(--ink-2);font-size:14.5px;max-width:440px}
+.peach .topics{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.peach .topics span{border:1px solid var(--rule);border-radius:999px;padding:5px 14px;font-size:13px;color:var(--ink-2);background:var(--surface)}
+.peach .topics span.on{border-color:var(--jade);color:var(--jade-2);background:var(--tint)}
+.peach ul{list-style:none;margin-top:26px;border-top:1px solid var(--rule)}
+.peach li{padding:12px 0 12px 22px;border-bottom:1px solid var(--rule);font-size:13.5px;color:var(--ink-2);position:relative}
+.peach li::before{content:'';position:absolute;left:4px;top:21px;width:5px;height:5px;border-radius:50%;background:var(--jade)}
+.peach li b{color:var(--ink);font-weight:500}
+.peach .shot{display:flex;justify-content:center}
+.peach-card{width:100%;max-width:400px;background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:26px 28px;box-shadow:0 22px 54px rgba(22,29,26,.07)}
+.pc-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.pc-title{font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:1px}
+.pc-tag{font-size:11.5px;color:var(--ink-3);letter-spacing:1.5px}
+.pc-row{display:grid;grid-template-columns:42px 48px 1fr 44px;align-items:center;gap:12px;padding-top:13px;font-size:12.5px}
+.pc-year{color:var(--ink-3);font-variant-numeric:tabular-nums}
+.pc-label{color:var(--ink-2)}
+.pc-bar{height:6px;border-radius:3px;background:#ECECE9;overflow:hidden}
+.pc-bar i{display:block;height:100%;border-radius:3px;background:#D8A7AD}
+.pc-score{text-align:right;font-family:var(--serif);font-weight:600;font-size:19px;color:var(--ink-2);font-variant-numeric:tabular-nums;line-height:1}
+.pc-row.hot .pc-label{color:#B25B67}
+.pc-row.hot .pc-bar i{background:#B25B67}
+.pc-row.hot .pc-score{color:#B25B67}
+.pc-note{margin-top:16px;font-size:11.5px;color:var(--ink-3);letter-spacing:.3px}
+.pc-foot{margin-top:18px;padding-top:16px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:14px}
+.pc-foot span{display:block;font-size:11px;color:var(--ink-3);letter-spacing:1px}
+.pc-foot b{display:block;margin-top:4px;font-family:var(--serif);font-weight:600;font-size:15px;color:var(--ink);letter-spacing:.5px;white-space:nowrap}
 
 /* ---------- 涂鸦黑板 ---------- */
 .doodle .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
@@ -277,8 +294,8 @@ section[id]{scroll-margin-top:80px}
   .liuyao .coins .c3{transform:translate(96px,-18px) rotate(19deg)}
   .liuyao .plate .row{grid-template-columns:44px auto 64px 1fr;grid-template-areas:"sp rel yao mark" ". ch ch ch";gap:6px 12px}
   .liuyao .case{margin-top:44px}
-  .ai .wrap,.doodle .wrap{grid-template-columns:1fr;gap:40px}
-  .ai .shot,.doodle .shot{order:2}
+  .peach .wrap,.doodle .wrap{grid-template-columns:1fr;gap:40px}
+  .peach .shot,.doodle .shot{order:2}
   .tools .row{grid-template-columns:1fr;gap:8px;padding:20px 0}
   .about .wrap{grid-template-columns:1fr;gap:32px}
   .about .co{font-size:29px}
@@ -330,7 +347,7 @@ section[id]{scroll-margin-top:80px}
     <nav>
       <a href="#depth">排盘</a>
       <a href="#liuyao">六爻</a>
-      <a href="#ai">AI 推演</a>
+      <a href="#taohua">桃花运势</a>
       <a href="#doodle">涂鸦</a>
       <a href="#about">关于</a>
     </nav>
@@ -361,7 +378,7 @@ section[id]{scroll-margin-top:80px}
           <div class="feat wide"><b>桃花运势</b><span>未来 3 年与 30 天的缘分指数，细到月历、方位与时间</span></div>
         </div>
         <div class="free"><b>流日 · 流时免费</b><span>其他 App 收费的两层，这里直接开放</span></div>
-        <p class="more"><b>还有</b>AI 深度推演 · 涂鸦黑板 · 择吉黄历 · 小六壬 · 分享与存档</p>
+        <p class="more"><b>还有</b>涂鸦黑板 · 择吉黄历 · 小六壬 · 分享与存档</p>
       </div>
       <div class="hero-visual">
         <div class="phone"><div class="crop"><img src="assets/shot-1.png" alt="易德八字基本排盘界面：四柱、藏干、十神与五行旺衰"></div></div>
@@ -505,24 +522,47 @@ section[id]{scroll-margin-top:80px}
     </div>
   </section>
 
-  <!-- AI 深度推演 -->
-  <section class="band ai" id="ai">
+  <!-- 桃花运势 -->
+  <section class="band peach" id="taohua">
     <div class="wrap">
       <div>
-        <span class="who">把盘交给 AI 推一遍</span>
-        <h2>选一个方向，<br>让它替你推演。</h2>
-        <p class="desc">AI 深度推演会带上当前命盘的岁运信息，按你选的方向出一份结论。</p>
+        <span class="who">把桃花排进日历</span>
+        <h2>哪年哪月，<br>桃花最旺。</h2>
+        <p class="desc">按大运、流年、流月、流日、流时逐层加权，算出未来 3 年与 30 天的缘分指数。</p>
         <div class="topics">
-          <span class="on">财运</span><span>事业</span><span>婚恋</span><span>健康</span>
-          <span>学业</span><span>子女</span><span>六亲</span><span>全部</span>
+          <span class="on">未来 3 年</span><span>未来 30 天</span>
         </div>
         <ul>
-          <li>推演<b>分两层</b>：基础排盘，或指定大运、流年、流月再推</li>
-          <li>结论<b>只依据盘面</b>推演，不替代你的判断</li>
+          <li>两个尺度，<b>逐月逐日</b>给出缘分指数，高峰一眼可见</li>
+          <li><b>桃花月历</b>精确到月，方位与时间写在页尾</li>
+          <li>每次测算<b>存档回放</b>，隔段时间再看变化</li>
         </ul>
       </div>
       <div class="shot">
-        <div class="phone plain"><div class="crop"><img src="assets/scr-ai.png" alt="AI 深度推演界面：四柱与岁运信息、推演方向选择"></div></div>
+        <div class="peach-card" role="img" aria-label="桃花运势示例报告：2027 年缘分指数 92 为最亮，2028 年 68，2029 年 42；最亮月份为 2027 年 4 月，桃花方位正南，桃花时间午时">
+          <div class="pc-head">
+            <span class="pc-title">这三年的缘分指数</span>
+            <span class="pc-tag">示例</span>
+          </div>
+          <div class="pc-row hot">
+            <span class="pc-year">2027</span><span class="pc-label">最亮</span>
+            <span class="pc-bar"><i style="width:92%"></i></span><span class="pc-score">92</span>
+          </div>
+          <div class="pc-row">
+            <span class="pc-year">2028</span><span class="pc-label">也值得</span>
+            <span class="pc-bar"><i style="width:68%"></i></span><span class="pc-score">68</span>
+          </div>
+          <div class="pc-row">
+            <span class="pc-year">2029</span><span class="pc-label">宜慢</span>
+            <span class="pc-bar"><i style="width:42%"></i></span><span class="pc-score">42</span>
+          </div>
+          <div class="pc-note">只在这三年里比，不是成功率。</div>
+          <div class="pc-foot">
+            <div><span>最亮月份</span><b>2027 · 4 月</b></div>
+            <div><span>桃花方位</span><b>正南</b></div>
+            <div><span>桃花时间</span><b>午时</b></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -576,13 +616,6 @@ section[id]{scroll-margin-top:80px}
         <p class="desc">不占主流程，但用得上的时候都在。</p>
       </div>
       <div class="ledger">
-        <div class="row">
-          <h3>桃花运势</h3>
-          <div>
-            <p>未来 3 年与未来 30 天两个尺度，桃花指数按大运、流年、流月、流日、流时逐层加权。</p>
-            <div class="note">每次测算可存档回放</div>
-          </div>
-        </div>
         <div class="row">
           <h3>八字合盘</h3>
           <div>
