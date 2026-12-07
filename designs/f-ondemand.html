@@ -174,25 +174,13 @@ section[id]{scroll-margin-top:80px}
 .liuyao .bar.yin{background:linear-gradient(90deg,rgba(255,255,255,.85) 0 44%,transparent 44% 56%,rgba(255,255,255,.85) 56% 100%)}
 .liuyao .bar.move{background:#7FD69B}
 .liuyao .bar.move.yin{background:linear-gradient(90deg,#7FD69B 0 44%,transparent 44% 56%,#7FD69B 56% 100%)}
-.liuyao .case{border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:22px 26px}
-.liuyao .case-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.liuyao .case-head h3{font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:1.5px;color:#fff}
-.liuyao .case-head .tag{font-size:12px;color:#7FD69B;letter-spacing:1px}
-.liuyao .case .q{margin-top:8px;font-size:13px;color:rgba(255,255,255,.72)}
-.liuyao .plate{margin-top:14px;border-top:1px solid rgba(255,255,255,.14)}
-.liuyao .plate .row{display:grid;grid-template-columns:44px auto 64px 32px 1fr;grid-template-areas:"sp rel yao mark ch";gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:12.5px}
-.liuyao .plate .sp{grid-area:sp;color:rgba(255,255,255,.6);letter-spacing:1px}
-.liuyao .plate .rel{grid-area:rel;color:rgba(255,255,255,.88)}
-.liuyao .plate .bar{grid-area:yao;width:56px;height:7px}
-.liuyao .plate .mark{grid-area:mark;color:#7FD69B;letter-spacing:1px}
-.liuyao .plate .ch{grid-area:ch;color:#7FD69B;font-size:12px}
-.liuyao .plate .ch:empty{display:none}
-.liuyao .case .verdict{margin-top:14px;font-size:13px;color:rgba(255,255,255,.78);line-height:1.85}
-.liuyao .case .verdict b{color:#fff;font-weight:500}
-.liuyao .asks{margin-top:44px;padding-top:26px;border-top:1px solid rgba(255,255,255,.14);text-align:center}
-.liuyao .asks-lead{font-family:var(--serif);font-weight:600;font-size:15.5px;letter-spacing:1.5px;color:rgba(255,255,255,.9)}
-.liuyao .asks-tags{margin-top:9px;font-size:12.5px;letter-spacing:.6px;color:rgba(255,255,255,.6)}
-.liuyao .asks-note{margin-top:4px;font-size:12px;letter-spacing:.4px;color:rgba(255,255,255,.42)}
+.liuyao .asks{justify-self:center;width:100%;max-width:440px;border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:30px 32px}
+.liuyao .asks-lead{font-family:var(--serif);font-weight:600;font-size:21px;letter-spacing:2px;line-height:1.55;color:#fff}
+.liuyao .asks-sub{margin-top:12px;font-size:12.5px;letter-spacing:.5px;color:rgba(255,255,255,.55)}
+.liuyao .asks-label{margin-top:26px;font-size:11.5px;letter-spacing:3px;color:rgba(255,255,255,.42)}
+.liuyao .ask-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.liuyao .ask-chips span{border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 12px;font-size:12.5px;letter-spacing:.8px;color:rgba(255,255,255,.85)}
+.liuyao .asks-note{margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-size:12px;letter-spacing:.4px;line-height:1.9;color:rgba(255,255,255,.48)}
 .liuyao .flow{margin-top:24px;max-width:450px;text-align:center;font-size:13px;color:rgba(255,255,255,.68);line-height:1.9}
 .liuyao .flow b{color:rgba(255,255,255,.9);font-weight:500}
 
@@ -296,8 +284,6 @@ section[id]{scroll-margin-top:80px}
   .liuyao .coins .c1{transform:translate(-92px,-28px) rotate(-14deg)}
   .liuyao .coins .c2{transform:translate(4px,34px) rotate(8deg)}
   .liuyao .coins .c3{transform:translate(96px,-18px) rotate(19deg)}
-  .liuyao .plate .row{grid-template-columns:44px auto 64px 1fr;grid-template-areas:"sp rel yao mark" ". ch ch ch";gap:6px 12px}
-  .liuyao .case{margin-top:44px}
   .peach .wrap,.doodle .wrap{grid-template-columns:1fr;gap:40px}
   .peach .shot,.doodle .shot{order:2}
   .tools .row{grid-template-columns:1fr;gap:8px;padding:20px 0}
@@ -330,9 +316,9 @@ section[id]{scroll-margin-top:80px}
   .about dd{font-size:14px}
   .liuyao{padding:64px 0}
   .liuyao .coins img{width:84px;height:84px}
-  .liuyao .case{padding:20px 18px}
   .liuyao .legend-line{gap:6px 14px}
-  .liuyao .plate .row{grid-template-columns:40px auto 52px 1fr;gap:6px 10px}
+  .liuyao .asks{padding:24px 22px}
+  .liuyao .asks-lead{font-size:19px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -484,7 +470,7 @@ section[id]{scroll-margin-top:80px}
     </div>
   </section>
 
-  <!-- 六爻：物理摇卦 + 四象图例 + 完整卦例 -->
+  <!-- 六爻：物理摇卦 + 四象图例 + 能问什么 -->
   <section class="liuyao" id="liuyao">
     <div class="wrap">
       <div class="head center">
@@ -506,27 +492,15 @@ section[id]{scroll-margin-top:80px}
           </div>
           <p class="flow">写下所问，摇满六爻，<b>装卦与动变自动完成</b>；<br>AI 解卦，本卦变卦对照，应期落到流日流时。</p>
         </div>
-        <div class="case">
-          <div class="case-head">
-            <h3>一次完整推演</h3>
-            <span class="tag">示例 · 甲乙日占</span>
+        <div class="asks">
+          <p class="asks-lead">八字看一段运，<br>六爻问一件事。</p>
+          <p class="asks-sub">一事一占，问得越具体，卦越好读。</p>
+          <p class="asks-label">可问</p>
+          <div class="ask-chips">
+            <span>感情</span><span>事业</span><span>财运</span><span>寻物</span><span>出行</span><span>去留</span>
           </div>
-          <div class="q">问：这段感情能成吗 · 女 · 得火天大有，变天火同人</div>
-          <div class="plate" aria-label="火天大有变天火同人卦盘，自上位至初位">
-            <div class="row"><span class="sp">玄武</span><span class="rel">官鬼巳火</span><span class="bar"></span><span class="mark">应</span><span class="ch"></span></div>
-            <div class="row"><span class="sp">白虎</span><span class="rel">父母未土</span><span class="bar move yin"></span><span class="mark">×</span><span class="ch">→ 兄弟申金</span></div>
-            <div class="row"><span class="sp">螣蛇</span><span class="rel">兄弟酉金</span><span class="bar"></span><span class="mark"></span><span class="ch"></span></div>
-            <div class="row"><span class="sp">勾陈</span><span class="rel">父母辰土</span><span class="bar"></span><span class="mark">世</span><span class="ch"></span></div>
-            <div class="row"><span class="sp">朱雀</span><span class="rel">妻财寅木</span><span class="bar move"></span><span class="mark">○</span><span class="ch">→ 父母丑土</span></div>
-            <div class="row"><span class="sp">青龙</span><span class="rel">子孙子水</span><span class="bar"></span><span class="mark"></span><span class="ch"></span></div>
-          </div>
-          <div class="verdict"><b>AI 白话：</b>官鬼临应生世，他对我有意；妻财动而生官，防他人主动。<br>应期申、酉月。</div>
+          <p class="asks-note">摇卦之外，另有数字起卦与时间起卦。</p>
         </div>
-      </div>
-      <div class="asks">
-        <p class="asks-lead">八字看一段运，六爻问一件事。</p>
-        <p class="asks-tags">可问感情、事业、财运、寻物、出行、去留，一事一占。</p>
-        <p class="asks-note">摇卦之外，另有数字起卦与时间起卦。</p>
       </div>
     </div>
   </section>
