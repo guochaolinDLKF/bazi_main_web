@@ -337,9 +337,9 @@ section[id]{scroll-margin-top:80px}
     </a>
     <nav>
       <a href="#depth">排盘</a>
+      <a href="#doodle">涂鸦</a>
       <a href="#liuyao">六爻</a>
       <a href="#taohua">桃花运势</a>
-      <a href="#doodle">涂鸦</a>
       <a href="#about">关于</a>
     </nav>
     <div class="right">
@@ -471,6 +471,47 @@ section[id]{scroll-margin-top:80px}
     </div>
   </section>
 
+  <!-- 涂鸦黑板 -->
+  <section class="band white doodle" id="doodle">
+    <div class="wrap">
+      <div class="shot">
+        <div class="phone">
+          <div class="crop">
+            <img src="assets/shot-1.png" alt="真实基本排盘界面：四柱、藏干、十神与五行旺衰">
+            <div class="doodle-layer" aria-hidden="true">
+              <svg viewBox="0 0 1080 1764" preserveAspectRatio="none">
+                <path d="M560 620 C555 560, 700 555, 705 615 C710 675, 570 682, 562 630 C558 610, 570 590, 585 583" fill="none" stroke="#FF0000" stroke-width="14" stroke-linecap="round"/>
+                <path d="M330 900 C400 980, 480 1040, 560 1060 C640 1080, 700 1040, 740 980" fill="none" stroke="#00FF00" stroke-width="14" stroke-linecap="round"/>
+                <path d="M260 1250 C320 1210, 380 1290, 440 1250 C500 1210, 560 1290, 620 1250 C680 1210, 740 1290, 800 1250" fill="none" stroke="#0000FF" stroke-width="12" stroke-linecap="round" opacity=".85"/>
+              </svg>
+              <div class="dbar">
+                <div class="dbtn sel"><div class="dtile"><i class="sw" style="background:#FF0000"></i></div></div>
+                <div class="dbtn"><div class="dtile"><i class="sw" style="background:#0DFF00"></i></div></div>
+                <div class="dbtn"><div class="dtile"><i class="sw" style="background:#0029FF"></i></div></div>
+                <div class="dbtn tool"><div class="dtile"><img class="dicon" src="assets/doodle-whiteboard.png" alt=""></div></div>
+                <div class="dbtn tool"><div class="dtile"><img class="dicon" src="assets/doodle-thick.png" alt=""></div></div>
+                <div class="dbtn tool"><div class="dtile"><img class="dicon" src="assets/doodle-clear.png" alt=""></div></div>
+                <div class="dbtn tool"><div class="dtile"><img class="dicon" src="assets/doodle-revoke.png" alt=""></div></div>
+                <div class="dbtn tool"><div class="dtile"><img class="dicon" src="assets/doodle-close.png" alt=""></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="cap">笔画为示意 · 工具条按真实预制体 1:1 复原</div>
+      </div>
+      <div>
+        <h2>盘面之上，<br>还有一块黑板。</h2>
+        <p class="desc">推演到一半，想圈一处、连一条线、写个记号——直接在当前界面上画。涂鸦层叠在排盘之上，不打断你看盘的视线。</p>
+        <ul>
+          <li><b>红、绿、蓝三色笔</b>，三档笔粗，笔画圆润，选中的笔色放大提示</li>
+          <li>画错一笔<b>撤销一步</b>，也可以一次清空</li>
+          <li>一键切到<b>白板</b>，把当前界面换成一张空白纸</li>
+          <li>叠在任意界面之上：<b>四柱、岁运、六爻卦象</b>都能直接圈注</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <!-- 六爻：物理摇卦 + 四象图例 + 能问什么 -->
   <section class="liuyao" id="liuyao">
     <div class="wrap">
@@ -549,47 +590,6 @@ section[id]{scroll-margin-top:80px}
             <div><span>桃花时间</span><b>午时</b></div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 涂鸦黑板 -->
-  <section class="band white doodle" id="doodle">
-    <div class="wrap">
-      <div class="shot">
-        <div class="phone">
-          <div class="crop">
-            <img src="assets/shot-1.png" alt="真实基本排盘界面：四柱、藏干、十神与五行旺衰">
-            <div class="doodle-layer" aria-hidden="true">
-              <svg viewBox="0 0 1080 1764" preserveAspectRatio="none">
-                <path d="M560 620 C555 560, 700 555, 705 615 C710 675, 570 682, 562 630 C558 610, 570 590, 585 583" fill="none" stroke="#FF0000" stroke-width="14" stroke-linecap="round"/>
-                <path d="M330 900 C400 980, 480 1040, 560 1060 C640 1080, 700 1040, 740 980" fill="none" stroke="#00FF00" stroke-width="14" stroke-linecap="round"/>
-                <path d="M260 1250 C320 1210, 380 1290, 440 1250 C500 1210, 560 1290, 620 1250 C680 1210, 740 1290, 800 1250" fill="none" stroke="#0000FF" stroke-width="12" stroke-linecap="round" opacity=".85"/>
-              </svg>
-              <div class="dbar">
-                <div class="dbtn sel"><div class="dtile"><i class="sw" style="background:#FF0000"></i></div></div>
-                <div class="dbtn"><div class="dtile"><i class="sw" style="background:#0DFF00"></i></div></div>
-                <div class="dbtn"><div class="dtile"><i class="sw" style="background:#0029FF"></i></div></div>
-                <div class="dbtn tool"><div class="dtile"><img class="dicon" src="assets/doodle-whiteboard.png" alt=""></div></div>
-                <div class="dbtn tool"><div class="dtile"><img class="dicon" src="assets/doodle-thick.png" alt=""></div></div>
-                <div class="dbtn tool"><div class="dtile"><img class="dicon" src="assets/doodle-clear.png" alt=""></div></div>
-                <div class="dbtn tool"><div class="dtile"><img class="dicon" src="assets/doodle-revoke.png" alt=""></div></div>
-                <div class="dbtn tool"><div class="dtile"><img class="dicon" src="assets/doodle-close.png" alt=""></div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="cap">笔画为示意 · 工具条按真实预制体 1:1 复原</div>
-      </div>
-      <div>
-        <h2>盘面之上，<br>还有一块黑板。</h2>
-        <p class="desc">推演到一半，想圈一处、连一条线、写个记号——直接在当前界面上画。涂鸦层叠在排盘之上，不打断你看盘的视线。</p>
-        <ul>
-          <li><b>红、绿、蓝三色笔</b>，三档笔粗，笔画圆润，选中的笔色放大提示</li>
-          <li>画错一笔<b>撤销一步</b>，也可以一次清空</li>
-          <li>一键切到<b>白板</b>，把当前界面换成一张空白纸</li>
-          <li>叠在任意界面之上：<b>四柱、岁运、六爻卦象</b>都能直接圈注</li>
-        </ul>
       </div>
     </div>
   </section>
