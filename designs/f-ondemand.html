@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>易德八字 · 专业八字排盘软件</title>
+<meta name="description" content="易德八字——真太阳时校正到分的八字排盘软件。排盘、六爻摇卦、AI 推演、涂鸦黑板，一张盘读到底。">
+<style>
+@font-face{
+  font-family:'Yide Serif';
+  src:url('assets/serif-600-e.woff2') format('woff2');
+  font-weight:600;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:'Yide Serif';
+  src:url('assets/serif-400-e.woff2') format('woff2');
+  font-weight:400;font-style:normal;font-display:swap;
+}
+:root{
+  --canvas:#F4F5F3;
+  --surface:#FFFFFF;
+  --ink:#161D1A;
+  --ink-2:#4A5550;
+  --ink-3:#66726C;
+  --rule:#DFE2DD;
+  --pine:#043E38;
+  --pine-2:#032B27;
+  --jade:#1D953E;
+  --jade-2:#177532;
+  --tint:#EAF1EC;
+  --wood:#3E8B3B;
+  --fire:#BF3020;
+  --earth:#9B6E2D;
+  --metal:#DE9E46;
+  --water:#2B63A0;
+  --serif:'Yide Serif','Noto Serif SC','Songti SC','STSong','SimSun',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'PingFang SC','HarmonyOS Sans SC','Microsoft YaHei',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--canvas);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.9;-webkit-font-smoothing:antialiased}
+::selection{background:rgba(29,149,62,.16)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--jade);outline-offset:3px;border-radius:4px}
+section[id]{scroll-margin-top:80px}
+
+/* ---------- 顶栏 ---------- */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(3,43,39,.92);backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid rgba(255,255,255,.08);transition:background .25s,border-color .25s}
+.topbar.stuck{background:rgba(3,43,39,.98);border-bottom-color:rgba(255,255,255,.12)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:11px;color:#fff}
+.brand img{width:32px;height:32px;border-radius:8px}
+.brand .name{font-family:var(--serif);font-weight:600;font-size:18px;letter-spacing:1.5px}
+.nav nav{display:flex;gap:30px;font-size:14px;color:rgba(255,255,255,.72)}
+.nav nav a{transition:color .2s}
+.nav nav a:hover{color:#fff}
+.nav .go{font-size:13.5px;color:var(--pine);background:#fff;padding:7px 18px;border-radius:7px;transition:background .2s,color .2s}
+.nav .go:hover{background:var(--tint)}
+.nav .right{display:flex;align-items:center;gap:12px}
+.lang-switch{display:inline-flex;align-items:center;padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06)}
+.lang-switch button{font:inherit;font-size:12.5px;line-height:1;color:rgba(255,255,255,.72);background:none;border:0;padding:6px 12px;border-radius:999px;cursor:pointer;letter-spacing:1px;transition:.2s}
+.lang-switch button:hover{color:#fff}
+.lang-switch button.on{background:#fff;color:var(--pine);font-weight:500}
+
+/* ---------- 按钮 ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15px;padding:12px 26px;border-radius:8px;transition:.2s;letter-spacing:.5px;white-space:nowrap}
+.btn.solid{background:var(--jade);color:#fff}
+.btn.solid:hover{background:var(--jade-2)}
+.btn.pine{background:var(--pine);color:#fff}
+.btn.pine:hover{background:var(--pine-2)}
+.btn.line{border:1px solid var(--ink);color:var(--ink)}
+.btn.line:hover{border-color:var(--jade);color:var(--jade-2)}
+.btn .sm{font-size:12px;opacity:.72;letter-spacing:0}
+
+/* ---------- 首屏：纯色深绿，「易德」二字压底 ---------- */
+.hero{position:relative;overflow:hidden;background:var(--pine-2);padding:0}
+.hero .mark{position:absolute;right:3%;top:50%;transform:translateY(-52%);writing-mode:vertical-rl;font-family:var(--serif);font-weight:600;font-size:260px;line-height:1;letter-spacing:14px;color:rgba(255,255,255,.08);pointer-events:none;user-select:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding-top:88px;padding-bottom:96px}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:58px;line-height:1.36;letter-spacing:3px;color:#fff}
+.hero .lede{margin-top:24px;color:rgba(255,255,255,.78);font-size:16px;max-width:500px;line-height:1.95}
+.hero .feats{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:36px;max-width:560px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);border-radius:12px;overflow:hidden}
+.hero .feat{background:var(--pine-2);padding:18px 20px}
+.hero .feat b{display:block;font-family:var(--serif);font-weight:600;font-size:16px;color:#fff;letter-spacing:1px;margin-bottom:7px}
+.hero .feat span{display:block;font-size:13px;color:rgba(255,255,255,.66);line-height:1.7}
+.hero .free{margin-top:18px;display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,.7);border:1px solid rgba(127,214,155,.35);background:rgba(127,214,155,.08);border-radius:999px;padding:8px 18px}
+.hero .free b{color:#7FD69B;font-weight:600;letter-spacing:.5px}
+.hero-visual{position:relative;display:flex;flex-direction:column;align-items:center}
+.hero-visual .cap{margin-top:18px;font-size:12.5px;color:rgba(255,255,255,.66);letter-spacing:.5px}
+.hero .phone{box-shadow:0 30px 80px rgba(0,0,0,.5);border-color:#0A1714}
+
+/* ---------- 手机框（截图裁切沿用 b-green 已校准参数） ---------- */
+.phone{width:292px;border-radius:32px;overflow:hidden;background:var(--pine);border:5px solid #10231E;box-shadow:0 26px 60px rgba(4,62,56,.16)}
+.phone .crop{position:relative;overflow:hidden;aspect-ratio:780/1580}
+.phone .crop img{position:absolute;width:138.46%;max-width:none;left:-19.23%;top:-21.52%;height:auto}
+/* 已裁成纯屏幕内容的图：直接铺满，不用偏移 */
+.phone.plain .crop{aspect-ratio:783/1721}
+.phone.plain .crop img{position:static;width:100%;max-width:100%;left:auto;top:auto;height:auto;display:block}
+
+/* ---------- 区块通用 ---------- */
+.band{padding:84px 0}
+.band.white{background:var(--surface);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.head{margin-bottom:44px}
+.head h2{font-family:var(--serif);font-weight:600;font-size:31px;letter-spacing:1.5px;line-height:1.5}
+.head .desc{margin-top:13px;color:var(--ink-2);max-width:520px}
+.head.center{text-align:center}
+.head.center .desc{margin-left:auto;margin-right:auto}
+
+/* ---------- 受众指引：无底色小字 ---------- */
+.who{display:inline-block;font-size:12.5px;letter-spacing:1px;color:var(--jade-2)}
+
+/* ---------- 准：一行算式 ---------- */
+.proof .eq{display:flex;align-items:flex-end;justify-content:center;flex-wrap:wrap;gap:0;margin-top:8px}
+.proof .term{padding:0 22px;text-align:center}
+.proof .term .lab{font-size:12px;color:var(--ink-3);letter-spacing:1px}
+.proof .term .val{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.5;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.proof .term .val small{font-family:var(--sans);font-weight:400;font-size:14px;color:var(--ink-2);margin-left:2px}
+.proof .term.hit .val{color:var(--pine)}
+.proof .op{padding-bottom:14px;font-size:20px;color:var(--ink-3);font-family:var(--serif)}
+.proof .note{margin-top:26px;text-align:center;font-size:13px;color:var(--ink-2)}
+.proof .note b{color:var(--jade-2);font-weight:500}
+
+/* ---------- 深度切换器 ---------- */
+.depth{position:relative}
+.depth input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.tabs{display:flex;justify-content:center;gap:0;margin:0 auto 40px;max-width:520px;border:1px solid var(--rule);border-radius:10px;background:var(--surface);padding:4px}
+.tabs label{flex:1;text-align:center;padding:9px 6px;font-size:14px;color:var(--ink-2);border-radius:7px;cursor:pointer;transition:.2s;letter-spacing:.5px;user-select:none}
+.tabs label:hover{color:var(--ink)}
+.pane{display:none;grid-template-columns:.86fr 1.14fr;gap:60px;align-items:center;max-width:940px;margin:0 auto}
+.pane .shot{display:flex;justify-content:center}
+.pane h3{font-family:var(--serif);font-weight:600;font-size:24px;letter-spacing:1.5px;margin:14px 0 14px;line-height:1.5}
+.pane p{color:var(--ink-2);font-size:14px;max-width:420px}
+.pane ul{list-style:none;margin-top:20px;border-top:1px solid var(--rule)}
+.pane li{padding:11px 0 11px 22px;border-bottom:1px solid var(--rule);font-size:13.5px;color:var(--ink-2);position:relative}
+.pane li::before{content:'';position:absolute;left:4px;top:20px;width:5px;height:5px;border-radius:50%;background:var(--jade)}
+.pane li b{color:var(--ink);font-weight:500}
+#d1:checked~.tabs label[for=d1],
+#d2:checked~.tabs label[for=d2],
+#d3:checked~.tabs label[for=d3]{background:var(--pine);color:#fff}
+#d1:checked~.panes .p1,
+#d2:checked~.panes .p2,
+#d3:checked~.panes .p3{display:grid}
+#d1:focus-visible~.tabs label[for=d1],
+#d2:focus-visible~.tabs label[for=d2],
+#d3:focus-visible~.tabs label[for=d3]{outline:2px solid var(--jade);outline-offset:2px}
+.legend{margin-top:40px;padding-top:22px;border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-3)}
+.legend span{display:inline-flex;align-items:center;gap:6px;color:var(--ink-2)}
+.legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.legend em{font-style:normal;color:var(--ink-3)}
+
+/* ---------- 六爻：3D 摇卦（纯色沉浸） ---------- */
+.liuyao{position:relative;overflow:hidden;background:var(--pine-2);color:#fff;padding:96px 0}
+.liuyao .wrap{position:relative}
+.liuyao .head h2{color:#fff}
+.liuyao .head .desc{color:rgba(255,255,255,.72);max-width:560px;margin-left:auto;margin-right:auto}
+.liuyao .stage{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:8px}
+.liuyao .coins{position:relative;height:300px;display:flex;align-items:center;justify-content:center}
+.liuyao .coins::before{content:'';position:absolute;left:50%;top:50%;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;background:radial-gradient(circle,rgba(127,214,155,.12) 0%,rgba(127,214,155,.035) 45%,transparent 70%)}
+.liuyao .coins img{width:118px;height:118px;position:absolute;filter:drop-shadow(0 16px 26px rgba(0,0,0,.6))}
+.liuyao .coins .c1{transform:translate(-128px,-30px) rotate(-14deg)}
+.liuyao .coins .c2{transform:translate(6px,46px) rotate(8deg);z-index:2}
+.liuyao .coins .c3{transform:translate(132px,-18px) rotate(19deg)}
+.liuyao .coins .hint{position:absolute;bottom:-14px;left:0;right:0;text-align:center;font-size:12.5px;color:rgba(255,255,255,.66);letter-spacing:1px}
+.liuyao .steps{list-style:none;border-top:1px solid rgba(255,255,255,.14)}
+.liuyao .steps li{display:grid;grid-template-columns:34px 1fr;gap:16px;padding:18px 0;align-items:baseline}
+.liuyao .steps li + li{border-top:1px solid rgba(255,255,255,.14)}
+.liuyao .steps .n{font-family:var(--serif);font-weight:600;font-size:15px;color:#7FD69B}
+.liuyao .steps b{display:block;font-weight:500;font-size:15px;color:#fff;letter-spacing:.5px}
+.liuyao .steps span{display:block;font-size:13px;color:rgba(255,255,255,.66);margin-top:3px;line-height:1.8}
+.liuyao .facts{margin-top:44px;display:flex;justify-content:center;gap:44px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,.7)}
+
+/* ---------- AI 深度推演 ---------- */
+.ai .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.ai h2{font-family:var(--serif);font-weight:600;font-size:31px;letter-spacing:1.5px;line-height:1.5;margin:14px 0 14px}
+.ai .desc{color:var(--ink-2);font-size:14.5px;max-width:440px}
+.ai .topics{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.ai .topics span{border:1px solid var(--rule);border-radius:999px;padding:5px 14px;font-size:13px;color:var(--ink-2);background:var(--surface)}
+.ai .topics span.on{border-color:var(--jade);color:var(--jade-2);background:var(--tint)}
+.ai ul{list-style:none;margin-top:26px;border-top:1px solid var(--rule)}
+.ai li{padding:12px 0 12px 22px;border-bottom:1px solid var(--rule);font-size:13.5px;color:var(--ink-2);position:relative}
+.ai li::before{content:'';position:absolute;left:4px;top:21px;width:5px;height:5px;border-radius:50%;background:var(--jade)}
+.ai li b{color:var(--ink);font-weight:500}
+.ai .shot{display:flex;justify-content:center}
+
+/* ---------- 涂鸦黑板 ---------- */
+.doodle .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.doodle .shot{display:flex;justify-content:center}
+.doodle h2{font-family:var(--serif);font-weight:600;font-size:31px;letter-spacing:1.5px;line-height:1.5;margin-bottom:14px}
+.doodle .desc{color:var(--ink-2);font-size:14.5px;max-width:460px}
+.doodle .pens{display:flex;gap:0;margin-top:28px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--surface)}
+.doodle .pens div{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;padding:14px 6px;font-size:13px;color:var(--ink-2);border-left:1px solid var(--rule)}
+.doodle .pens div:first-child{border-left:0}
+.doodle .pens i{width:14px;height:14px;border-radius:50%;flex:none}
+.doodle .pens b{font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:1px;color:var(--ink)}
+.doodle ul{list-style:none;margin-top:26px;border-top:1px solid var(--rule)}
+.doodle li{padding:12px 0 12px 22px;border-bottom:1px solid var(--rule);font-size:13.5px;color:var(--ink-2);position:relative}
+.doodle li::before{content:'';position:absolute;left:4px;top:21px;width:5px;height:5px;border-radius:50%;background:var(--jade)}
+.doodle li b{color:var(--ink);font-weight:500}
+.board{width:300px;border-radius:34px;overflow:hidden;background:#F4F5F3;border:5px solid #10231E;box-shadow:0 26px 60px rgba(4,62,56,.16)}
+.board svg{display:block;width:100%;height:auto}
+.board text{font-family:var(--sans)}
+
+/* ---------- 顺手的事：一个细线账本，四行 ---------- */
+.tools .ledger{border:1px solid var(--rule);border-radius:14px;background:var(--surface);padding:4px 30px}
+.tools .row{display:grid;grid-template-columns:170px 1fr;gap:28px;padding:24px 0;align-items:baseline}
+.tools .row + .row{border-top:1px solid var(--rule)}
+.tools .row h3{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:1.5px}
+.tools .row p{font-size:13.5px;color:var(--ink-2);line-height:1.85}
+.tools .row .note{margin-top:6px;font-size:12.5px;color:var(--ink-3)}
+
+/* ---------- 关于 ---------- */
+.about .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:start}
+.about .co{font-family:var(--serif);font-weight:600;font-size:34px;letter-spacing:3px;line-height:1.4}
+.about .co-legal{margin-top:10px;font-size:13px;color:var(--ink-3);letter-spacing:1px}
+.about p{margin-top:22px;color:var(--ink-2);font-size:14.5px;max-width:520px}
+.about .contact{margin:0;background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:4px 30px}
+.about .c-item{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:baseline;padding:20px 0}
+.about .c-item + .c-item{border-top:1px solid var(--rule)}
+.about dt{font-size:12.5px;letter-spacing:2px;color:var(--ink-3)}
+.about dd{margin:0;font-size:14.5px;color:var(--ink);line-height:1.75;overflow-wrap:anywhere}
+.about dd .nb{white-space:nowrap}
+.about dd a{border-bottom:1px solid var(--rule);padding-bottom:1px;transition:color .2s,border-color .2s}
+.about dd a:hover{color:var(--jade-2);border-color:var(--jade-2)}
+
+/* ---------- 页脚 ---------- */
+.site-foot{background:var(--pine-2);color:rgba(255,255,255,.66);padding:52px 0 40px}
+.site-foot .row{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.site-foot .f-brand{display:flex;align-items:center;gap:11px;color:#fff}
+.site-foot .f-brand img{width:30px;height:30px;border-radius:8px}
+.site-foot .f-brand .name{font-family:var(--serif);font-size:16px;letter-spacing:1.5px;font-weight:600}
+.site-foot .f-brand small{display:block;font-family:var(--sans);font-weight:400;font-size:11px;color:rgba(255,255,255,.55);letter-spacing:1.5px;margin-top:3px}
+.site-foot .f-links{display:flex;gap:24px;font-size:12.5px;align-items:flex-start}
+.site-foot .f-links a:hover{color:#fff}
+.site-foot .f-legal{margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:11.5px;color:rgba(255,255,255,.55);letter-spacing:.3px}
+.site-foot .f-legal a{color:inherit}
+.site-foot .f-legal a:hover{color:#fff}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:960px){
+  .hero .wrap{grid-template-columns:1fr;gap:48px;padding-top:64px;padding-bottom:72px}
+  .hero h1{font-size:44px}
+  .hero .mark{right:-4%;top:auto;bottom:-4%;transform:none;font-size:190px}
+  .pane{grid-template-columns:1fr;gap:34px}
+  .pane .shot{order:2}
+  .liuyao .stage{grid-template-columns:1fr;gap:40px}
+  .liuyao .coins{height:250px}
+  .liuyao .coins .c1{transform:translate(-92px,-28px) rotate(-14deg)}
+  .liuyao .coins .c2{transform:translate(4px,34px) rotate(8deg)}
+  .liuyao .coins .c3{transform:translate(96px,-18px) rotate(19deg)}
+  .ai .wrap,.doodle .wrap{grid-template-columns:1fr;gap:40px}
+  .ai .shot,.doodle .shot{order:2}
+  .tools .row{grid-template-columns:1fr;gap:8px;padding:20px 0}
+  .about .wrap{grid-template-columns:1fr;gap:32px}
+  .about .co{font-size:29px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .nav nav{display:none}
+  .hero .wrap{padding-top:48px;padding-bottom:56px}
+  .hero h1{font-size:34px;letter-spacing:2px}
+  .hero .lede{font-size:15px}
+  .hero .feats{grid-template-columns:1fr}
+  .hero .feat{padding:14px 18px}
+  .hero .mark{font-size:150px;right:-8%}
+  .band{padding:60px 0}
+  .head h2{font-size:25px}
+  .head{margin-bottom:32px}
+  .phone{width:264px}
+  .board{width:270px}
+  .proof .term{padding:0 12px}
+  .proof .term .val{font-size:23px}
+  .proof .op{padding-bottom:10px;font-size:17px}
+  .tabs label{font-size:13px;padding:9px 2px}
+  .pane h3{font-size:21px}
+  .tools .ledger{padding:2px 22px}
+  .about .contact{padding:2px 22px}
+  .about .c-item{grid-template-columns:48px 1fr;gap:14px;padding:17px 0}
+  .about dd{font-size:14px}
+  .liuyao{padding:64px 0}
+  .liuyao .coins img{width:84px;height:84px}
+  .liuyao .facts{gap:14px;flex-direction:column;align-items:center}
+  .doodle .pens div{padding:11px 2px;font-size:12px;gap:6px}
+  .doodle .pens b{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <img src="assets/icon.png" alt="易德八字">
+      <span class="name">易德八字</span>
+    </a>
+    <nav>
+      <a href="#depth">排盘</a>
+      <a href="#liuyao">六爻</a>
+      <a href="#ai">AI 推演</a>
+      <a href="#doodle">涂鸦</a>
+      <a href="#about">关于</a>
+    </nav>
+    <div class="right">
+      <div class="lang-switch" role="group" aria-label="语言" data-no-convert>
+        <button type="button" data-lang="simplified">简体</button>
+        <button type="button" data-lang="traditional">繁體</button>
+      </div>
+      <a class="go" href="download.html">下载</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 首屏：纯色深绿，重点功能一次说清 -->
+  <section class="hero">
+    <div class="mark" aria-hidden="true">易德</div>
+    <div class="wrap">
+      <div>
+        <h1>排得准，<br>才读得深。</h1>
+        <p class="lede">真太阳时校正到分，四柱、藏干、十神一屏排清。六爻摇卦、AI 推演、涂鸦黑板，同一张工作台按需展开。</p>
+        <div class="feats">
+          <div class="feat"><b>真太阳时排盘</b><span>经度与均时差校正到分，节气交接按分钟计</span></div>
+          <div class="feat"><b>六爻 3D 摇卦</b><span>三枚铜钱真实物理翻滚，落定后读出阴阳</span></div>
+          <div class="feat"><b>AI 深度推演</b><span>带上岁运信息，按财运、事业、婚恋等方向出结论</span></div>
+          <div class="feat"><b>涂鸦黑板</b><span>三色笔直接画在盘面上，边看边推</span></div>
+        </div>
+        <div class="free"><b>流日 · 流时免费</b><span>其他 App 收费的两层，这里直接开放</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="phone"><div class="crop"><img src="assets/shot-1.png" alt="易德八字基本排盘界面：四柱、藏干、十神与五行旺衰"></div></div>
+        <div class="cap">基本排盘 · 真太阳时已校正</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 准：一行算式 -->
+  <section class="band white proof">
+    <div class="wrap">
+      <div class="head center">
+        <h2>时间先校正，再排盘。</h2>
+      </div>
+      <div class="eq">
+        <div class="term"><div class="lab">钟表时间</div><div class="val">09:30</div></div>
+        <div class="op">−</div>
+        <div class="term"><div class="lab">经度校正</div><div class="val">14<small>分</small></div></div>
+        <div class="op">+</div>
+        <div class="term"><div class="lab">均时差</div><div class="val">3<small>分</small></div></div>
+        <div class="op">=</div>
+        <div class="term hit"><div class="lab">真太阳时</div><div class="val">09:19</div></div>
+      </div>
+      <div class="note">出生地北京 · 立夏后第 12 天 · 月柱 <b>辛巳</b>。节气交接按分钟计，不按钟点。</div>
+    </div>
+  </section>
+
+  <!-- 核心：一张盘，三种读法 -->
+  <section class="band depth" id="depth">
+    <div class="wrap">
+      <div class="head center">
+        <h2>一张盘，三种读法。</h2>
+        <p class="desc">同一个命例，同一套数据。读得浅还是读得深，由你决定。</p>
+      </div>
+
+      <input type="radio" name="depth" id="d1" checked>
+      <input type="radio" name="depth" id="d2">
+      <input type="radio" name="depth" id="d3">
+
+      <div class="tabs" role="radiogroup" aria-label="查看深度">
+        <label for="d1">基本排盘</label>
+        <label for="d2">专业排盘</label>
+        <label for="d3">断事笔记</label>
+      </div>
+
+      <div class="panes">
+        <div class="pane p1">
+          <div class="shot"><div class="phone"><div class="crop"><img src="assets/shot-1.png" alt="基本排盘界面"></div></div></div>
+          <div>
+            <span class="who">第一次排盘，从这里开始</span>
+            <h3>四柱、藏干、十神，一屏排清</h3>
+            <p>输入出生时间，该有的都在这一页。不必翻书，也不必先学会术语。</p>
+            <ul>
+              <li><b>五行旺衰</b>一眼可见：水旺、木相、金休、土囚、火死</li>
+              <li><b>神煞、空亡</b>逐柱列出，查表的事交给软件</li>
+              <li><b>神煞逐条详解</b>，含义与吉凶影响讲透；其余术语点开也有解释</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pane p2">
+          <div class="shot"><div class="phone"><div class="crop"><img src="assets/shot-2.png" alt="专业排盘界面：大运、流年、流月五级联动"></div></div></div>
+          <div>
+            <span class="who">要往深里推的时候</span>
+            <h3>大运流年，五级联动</h3>
+            <p>同一张盘展开一层，岁运的走势才看得见。切换随时，命例不变。</p>
+            <ul>
+              <li><b>流日、流时免费开放</b>：其他 App 收费的两层，这里直接用</li>
+              <li><b>流年、流月</b>同屏逐层展开，重要日子提前推演</li>
+              <li><b>起运交运</b>精确到分，逢癸、虎年小满交大运写清楚</li>
+              <li>想到哪画到哪，<b>涂鸦黑板</b>就在盘面之上</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pane p3">
+          <div class="shot"><div class="phone"><div class="crop"><img src="assets/shot-5.png" alt="断事笔记界面：吉凶事件逐条记录"></div></div></div>
+          <div>
+            <span class="who">把判断留下来</span>
+            <h3>断过的事，回头能验</h3>
+            <p>排盘是一次的，经验是长期的。每条判断都记在命例里，应验与否回头可查。</p>
+            <ul>
+              <li><b>吉凶事件逐条记录</b>，标注应验与否</li>
+              <li><b>命例云端保存</b>，换设备登录同一账号即可继续</li>
+              <li>案例越积越厚，<b>变成你自己的命理库</b></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <em>盘里的颜色对应五行：</em>
+        <span><i style="background:var(--wood)"></i>木</span>
+        <span><i style="background:var(--fire)"></i>火</span>
+        <span><i style="background:var(--earth)"></i>土</span>
+        <span><i style="background:var(--metal)"></i>金</span>
+        <span><i style="background:var(--water)"></i>水</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 六爻：3D 真实物理摇卦 -->
+  <section class="liuyao" id="liuyao">
+    <div class="wrap">
+      <div class="head center">
+        <h2>三枚铜钱，落在真的桌面上。</h2>
+        <p class="desc">摇卦不是一段动画。铜钱从上方落向木桌，靠真实物理翻滚、碰撞、停稳，再按最终朝向读出阴阳。</p>
+      </div>
+      <div class="stage">
+        <div class="coins">
+          <img class="c1" src="assets/coin-front.png" alt="乾隆通宝铜钱正面">
+          <img class="c2" src="assets/coin-back.png" alt="乾隆通宝铜钱背面">
+          <img class="c3" src="assets/coin-front.png" alt="乾隆通宝铜钱正面">
+          <div class="hint">松手后约 1.4 秒出结果</div>
+        </div>
+        <ul class="steps">
+          <li><span class="n">一</span><div><b>写下要问的事</b><span>占问卡多行输入，性别一并选定。</span></div></li>
+          <li><span class="n">二</span><div><b>摇一爻</b><span>龟壳抬起、摇晃，铜钱在壳里相撞有声。</span></div></li>
+          <li><span class="n">三</span><div><b>落币成卦</b><span>三枚落定，六爻成卦；世应、六亲、神煞自动排好。</span></div></li>
+          <li><span class="n">四</span><div><b>AI 解卦</b><span>本卦变卦、应期四行、逐块点亮的白话结论。</span></div></li>
+        </ul>
+      </div>
+      <div class="facts">
+        <span>应期流年、流月、流日、流时逐层联动</span>
+        <span>六神、卦象万物类象点开即查</span>
+        <span>另有数字起卦与时间起卦</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI 深度推演 -->
+  <section class="band ai" id="ai">
+    <div class="wrap">
+      <div>
+        <span class="who">把盘交给 AI 推一遍</span>
+        <h2>选一个方向，<br>让它替你推演。</h2>
+        <p class="desc">AI 深度推演会带上当前命盘的岁运信息，按你选的方向出一份结论。</p>
+        <div class="topics">
+          <span class="on">财运</span><span>事业</span><span>婚恋</span><span>健康</span>
+          <span>学业</span><span>子女</span><span>六亲</span><span>全部</span>
+        </div>
+        <ul>
+          <li>推演<b>分两层</b>：基础排盘，或指定大运、流年、流月再推</li>
+          <li>结论<b>只依据盘面</b>推演，不替代你的判断</li>
+        </ul>
+      </div>
+      <div class="shot">
+        <div class="phone plain"><div class="crop"><img src="assets/scr-ai.png" alt="AI 深度推演界面：四柱与岁运信息、推演方向选择"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 涂鸦黑板 -->
+  <section class="band white doodle" id="doodle">
+    <div class="wrap">
+      <div class="shot">
+        <div class="board">
+          <svg viewBox="0 0 300 600" role="img" aria-label="涂鸦黑板示意：在排盘界面上用红、绿、蓝三色笔圈注">
+            <rect width="300" height="600" fill="#F4F5F3"/>
+            <!-- 顶栏 -->
+            <rect width="300" height="42" fill="#043E38"/>
+            <text x="150" y="27" text-anchor="middle" font-size="13" fill="#FFFFFF" letter-spacing="2">基本排盘</text>
+            <!-- 四柱表头 -->
+            <g font-size="10.5" fill="#8A948F" text-anchor="middle">
+              <text x="48" y="66">年柱</text>
+              <text x="114" y="66">月柱</text>
+              <text x="180" y="66">日柱</text>
+              <text x="246" y="66">时柱</text>
+            </g>
+            <!-- 天干行 -->
+            <g fill="#FFFFFF" stroke="#DFE2DD">
+              <rect x="18" y="74" width="60" height="40" rx="4"/>
+              <rect x="84" y="74" width="60" height="40" rx="4"/>
+              <rect x="150" y="74" width="60" height="40" rx="4"/>
+              <rect x="216" y="74" width="60" height="40" rx="4"/>
+            </g>
+            <g font-size="19" fill="#161D1A" text-anchor="middle" font-weight="600">
+              <text x="48" y="102">甲</text>
+              <text x="114" y="102">丙</text>
+              <text x="180" y="102">戊</text>
+              <text x="246" y="102">庚</text>
+            </g>
+            <!-- 地支行 -->
+            <g fill="#FFFFFF" stroke="#DFE2DD">
+              <rect x="18" y="120" width="60" height="40" rx="4"/>
+              <rect x="84" y="120" width="60" height="40" rx="4"/>
+              <rect x="150" y="120" width="60" height="40" rx="4"/>
+              <rect x="216" y="120" width="60" height="40" rx="4"/>
+            </g>
+            <g font-size="19" fill="#161D1A" text-anchor="middle" font-weight="600">
+              <text x="48" y="148">辰</text>
+              <text x="114" y="148">寅</text>
+              <text x="180" y="148">戌</text>
+              <text x="246" y="148">申</text>
+            </g>
+            <!-- 藏干行 -->
+            <g fill="#EAF1EC">
+              <rect x="18" y="166" width="60" height="26" rx="4"/>
+              <rect x="84" y="166" width="60" height="26" rx="4"/>
+              <rect x="150" y="166" width="60" height="26" rx="4"/>
+              <rect x="216" y="166" width="60" height="26" rx="4"/>
+            </g>
+            <g font-size="10.5" fill="#4A5550" text-anchor="middle">
+              <text x="48" y="183">乙戊癸</text>
+              <text x="114" y="183">甲丙戊</text>
+              <text x="180" y="183">戊辛丁</text>
+              <text x="246" y="183">庚壬戊</text>
+            </g>
+            <!-- 岁运列表 -->
+            <g fill="#FFFFFF" stroke="#DFE2DD">
+              <rect x="18" y="222" width="264" height="34" rx="4"/>
+              <rect x="18" y="264" width="264" height="34" rx="4"/>
+              <rect x="18" y="306" width="264" height="34" rx="4"/>
+              <rect x="18" y="348" width="264" height="34" rx="4"/>
+              <rect x="18" y="390" width="264" height="34" rx="4"/>
+            </g>
+            <g font-size="11.5" fill="#8A948F">
+              <text x="30" y="244">大运</text>
+              <text x="30" y="286">流年</text>
+              <text x="30" y="328">流月</text>
+              <text x="30" y="370">流日</text>
+              <text x="30" y="412">流时</text>
+            </g>
+            <g fill="#DFE2DD">
+              <rect x="84" y="233" width="120" height="6" rx="3"/>
+              <rect x="84" y="275" width="150" height="6" rx="3"/>
+              <rect x="84" y="317" width="96" height="6" rx="3"/>
+              <rect x="84" y="359" width="132" height="6" rx="3"/>
+              <rect x="84" y="401" width="108" height="6" rx="3"/>
+            </g>
+            <!-- 红笔：圈住日主 -->
+            <path d="M145 100 C143 76, 216 72, 217 98 C218 124, 152 128, 147 106 C145 97, 152 88, 161 84" fill="none" stroke="#D93829" stroke-width="3.6" stroke-linecap="round"/>
+            <!-- 红笔：日主标注 -->
+            <path d="M214 112 C236 120, 250 134, 254 152" fill="none" stroke="#D93829" stroke-width="3" stroke-linecap="round"/>
+            <path d="M262 146 L254 154 L264 158" fill="none" stroke="#D93829" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="262" y="176" font-size="13" fill="#D93829" font-weight="600" text-anchor="middle">日主</text>
+            <!-- 绿笔：生助连线 -->
+            <path d="M180 196 C178 214, 150 228, 138 258 C128 284, 132 300, 140 320" fill="none" stroke="#1D953E" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M130 314 L141 322 L146 309" fill="none" stroke="#1D953E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="116" y="344" font-size="12.5" fill="#1D953E" font-weight="600" text-anchor="middle">得生</text>
+            <!-- 蓝笔：受制记号 -->
+            <path d="M214 232 C232 244, 240 262, 236 284 C233 302, 216 310, 204 300" fill="none" stroke="#2B63A0" stroke-width="3.4" stroke-linecap="round"/>
+            <text x="244" y="330" font-size="12.5" fill="#2B63A0" font-weight="600" text-anchor="middle">受制</text>
+            <!-- 蓝笔：波浪线 -->
+            <path d="M40 452 C58 440, 74 464, 92 452 C110 440, 126 464, 144 452 C162 440, 178 464, 196 452" fill="none" stroke="#2B63A0" stroke-width="2.6" stroke-linecap="round" opacity=".75"/>
+            <!-- 底部工具条 -->
+            <rect y="512" width="300" height="88" fill="#FFFFFF"/>
+            <line x1="0" y1="512" x2="300" y2="512" stroke="#DFE2DD"/>
+            <!-- 三色笔 -->
+            <circle cx="48" cy="556" r="15" fill="#D93829"/>
+            <circle cx="48" cy="556" r="19" fill="none" stroke="#D93829" stroke-width="1.5" opacity=".4"/>
+            <circle cx="96" cy="556" r="11" fill="#1D953E"/>
+            <circle cx="138" cy="556" r="11" fill="#2B63A0"/>
+            <line x1="172" y1="534" x2="172" y2="578" stroke="#DFE2DD"/>
+            <!-- 笔粗 -->
+            <g stroke="#4A5550" stroke-linecap="round">
+              <line x1="192" y1="546" x2="212" y2="546" stroke-width="1.6"/>
+              <line x1="192" y1="556" x2="212" y2="556" stroke-width="3"/>
+              <line x1="192" y1="566" x2="212" y2="566" stroke-width="4.4"/>
+            </g>
+            <!-- 撤销 -->
+            <path d="M248 552 A9 9 0 1 1 238 562" fill="none" stroke="#4A5550" stroke-width="2" stroke-linecap="round"/>
+            <path d="M244 546 L248 553 L240 555" fill="none" stroke="#4A5550" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- 白板 -->
+            <rect x="268" y="546" width="18" height="20" rx="2" fill="none" stroke="#4A5550" stroke-width="2"/>
+            <line x1="272" y1="553" x2="282" y2="553" stroke="#4A5550" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <h2>盘面之上，<br>还有一块黑板。</h2>
+        <p class="desc">推演到一半，想圈一处、连一条线、写个记号——直接在当前界面上画。涂鸦层叠在排盘之上，不打断你看盘的视线。</p>
+        <div class="pens">
+          <div><i style="background:#D93829"></i><b>红</b>标重点</div>
+          <div><i style="background:#1D953E"></i><b>绿</b>记生助</div>
+          <div><i style="background:#2B63A0"></i><b>蓝</b>注受制</div>
+        </div>
+        <ul>
+          <li><b>红、绿、蓝三色笔</b>，三档笔粗，线条圆润顺手</li>
+          <li>画错一笔<b>撤销一步</b>，也可以一次清空</li>
+          <li>一键切到<b>白板</b>，把当前界面换成一张空白纸</li>
+          <li>叠在任意界面之上：<b>四柱、岁运、六爻卦象</b>都能直接圈注</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 顺手的事：细线账本 -->
+  <section class="band tools">
+    <div class="wrap">
+      <div class="head center">
+        <h2>还有几件顺手的事。</h2>
+        <p class="desc">不占主流程，但用得上的时候都在。</p>
+      </div>
+      <div class="ledger">
+        <div class="row">
+          <h3>桃花运势</h3>
+          <div>
+            <p>未来 3 年与未来 30 天两个尺度，桃花指数按大运、流年、流月、流日、流时逐层加权。</p>
+            <div class="note">每次测算可存档回放</div>
+          </div>
+        </div>
+        <div class="row">
+          <h3>八字合盘</h3>
+          <div>
+            <p>两人四柱并排，AI 出合盘解读。判词由独立引擎生成，结论与依据一并给出。</p>
+            <div class="note">存档里存着两人的盘</div>
+          </div>
+        </div>
+        <div class="row">
+          <h3>择吉与黄历</h3>
+          <div>
+            <p>八字择吉按命主五行挑日子；黄历宜忌、农历、神煞逐日可查。</p>
+            <div class="note">另有小六壬可起一卦</div>
+          </div>
+        </div>
+        <div class="row">
+          <h3>分享一张盘</h3>
+          <div>
+            <p>生成一个分享码，对方扫一扫就能看到同样的盘面。姓名、简介、笔记由你决定是否带上。</p>
+            <div class="note">四柱不随码传输，接收端重算</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于 -->
+  <section class="band white about" id="about">
+    <div class="wrap">
+      <div>
+        <div class="co">易德自在</div>
+        <div class="co-legal">易德自在（北京）文化科技有限公司</div>
+        <p>2025 年注册于北京，专注传统命理与数字工具的结合。核心产品《易德八字》以真太阳时与系统化命理逻辑为基础，为专业命理师与研究者提供排盘、推演与命例管理工具。</p>
+      </div>
+      <dl class="contact">
+        <div class="c-item"><dt>地址</dt><dd><span>北京市朝阳区东三环南路98号</span><span class="nb">1幢14层1707</span></dd></div>
+        <div class="c-item"><dt>邮箱</dt><dd><a href="mailto:ydzzcc@163.com">ydzzcc@163.com</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="row">
+      <div class="f-brand">
+        <img src="assets/icon.png" alt="易德八字">
+        <span><span class="name">易德八字</span><small>专业八字排盘 · 真太阳时校正</small></span>
+      </div>
+      <div class="f-links">
+        <a href="../bazi_web/public/about/privacy.html">隐私政策</a>
+        <a href="../bazi_web/public/about/agreement.html">服务协议</a>
+        <a href="../bazi_web/public/about/law.html">法律声明</a>
+        <a href="download.html">下载</a>
+      </div>
+    </div>
+    <div class="f-legal">© 2026 易德自在（北京）文化科技有限公司 · <a href="https://beian.miit.gov.cn/">京ICP备2025146375号-1</a> · 京公网安备11010502057604号</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var bar=document.getElementById('topbar');
+  function onScroll(){ bar.classList.toggle('stuck', window.scrollY>8); }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+
+<script src="assets/opencc-cn2t.js"></script>
+<script src="assets/zh-toggle.js"></script>
+
+</body>
+</html>
