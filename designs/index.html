@@ -26,6 +26,7 @@ header h1{font-family:var(--serif);font-weight:600;font-size:40px;letter-spacing
 header p{margin-top:18px;color:var(--muted);max-width:560px;margin-left:auto;margin-right:auto}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-bottom:56px}
 .card{background:var(--card);border:1px solid var(--line);padding:34px 32px;display:flex;flex-direction:column;transition:.2s;position:relative}
+.card.wide{grid-column:1/-1}
 .card:hover{border-color:var(--jade);box-shadow:0 14px 34px rgba(35,32,26,.07)}
 .card .tag{position:absolute;top:0;right:28px;transform:translateY(-50%);background:var(--jade);color:#fff;font-size:11px;letter-spacing:2px;padding:4px 12px;border-radius:2px}
 .card .no{font-family:var(--serif);font-size:14px;color:var(--faint);letter-spacing:3px}
@@ -56,8 +57,8 @@ header p{margin-top:18px;color:var(--muted);max-width:560px;margin-left:auto;mar
 
 <header class="wrap">
   <div class="eyebrow">易德八字 · 官网设计稿</div>
-  <h1>两份方向，请选一份。</h1>
-  <p>同一套产品内容，两种气质。均含功能、界面、下载（含微信网页版）、问答、关于与页脚备案信息，桌面与移动端均已适配。选定后再细化并迁入 bazi_web。</p>
+  <h1>三份稿，请选一份。</h1>
+  <p>同一套产品内容。B 与 E 是两种气质，F 是 E 的版式统一修订稿。均含功能、界面、下载（含微信网页版）、关于与页脚备案信息，桌面与移动端均已适配。选定后再细化并迁入 bazi_web。</p>
 </header>
 
 <div class="wrap grid">
@@ -89,15 +90,29 @@ header p{margin-top:18px;color:var(--muted);max-width:560px;margin-left:auto;mar
     <a class="open" href="download.html" target="_blank" style="margin-left:14px">下载页 →</a>
   </div>
 
+  <div class="card wide">
+    <span class="tag">新增 · E 的修订</span>
+    <span class="no">方案 F</span>
+    <h2>书页</h2>
+    <div class="en">BOOK LEAF</div>
+    <p class="desc">E 的版式统一稿：全页只说一种语言——细线列表 + 算式证据，像一本摊开的命书。去掉 eyebrow 小标签与 tools 卡片套件（四件事改为一个细线账本），受众指引改无底色小字；修正小字对比度与锚点被顶栏遮挡。文案、素材、简繁切换与 E 一致，共用下载页。</p>
+    <div class="swatches">
+      <i style="background:#F4F5F3"></i><i style="background:#161D1A"></i><i style="background:#043E38"></i><i style="background:#177532"></i><i style="background:#66726C"></i>
+    </div>
+    <div class="fit"><b>适合：</b>认定 E 的方向后，以这份为迁入 bazi_web 的版式基线。</div>
+    <a class="open" href="f-ondemand.html" target="_blank">查看设计稿 →</a>
+  </div>
+
 </div>
 
 <div class="wrap notes">
   <h3>说明</h3>
   <ul>
-    <li>两份均为独立静态 HTML，内联样式，可直接双击预览；图片与字体在 <code>designs/assets/</code>。</li>
-    <li>方案 E 的下载区已独立成 <code>download.html</code>：主页面零下载按钮，仅右上角「下载」入口跳转过去；下载页右上角改为「返回首页」。</li>
-    <li>两份均内置**简繁切换**（顶栏「简体 / 繁體」）：转换引擎为本地自托管的 <code>assets/opencc-cn2t.js</code>，逻辑在 <code>assets/zh-toggle.js</code>，不依赖外部 CDN；偏好存 localStorage，刷新保持。</li>
-    <li>方案 E 的标题字体为独立子集（<code>serif-400-e.woff2</code> / <code>serif-600-e.woff2</code>），字符集见 <code>assets/subset-chars-e.txt</code>；改文案后需重新生成子集（简繁两套字形都要覆盖）。</li>
+    <li>三份均为独立静态 HTML，内联样式，可直接双击预览；图片与字体在 <code>designs/assets/</code>。</li>
+    <li>方案 E／F 的下载区已独立成 <code>download.html</code>：主页面零下载按钮，仅右上角「下载」入口跳转过去；下载页右上角改为「返回首页」。</li>
+    <li>三份均内置简繁切换（顶栏「简体 / 繁體」）：转换引擎为本地自托管的 <code>assets/opencc-cn2t.js</code>，逻辑在 <code>assets/zh-toggle.js</code>，不依赖外部 CDN；偏好存 localStorage，刷新保持。</li>
+    <li>方案 E／F 的标题字体为独立子集（<code>serif-400-e.woff2</code> / <code>serif-600-e.woff2</code>），字符集见 <code>assets/subset-chars-e.txt</code>；改文案后需重新生成子集（简繁两套字形都要覆盖）。</li>
+    <li>方案 F（<code>f-ondemand.html</code>）只改版式与对比度，不改文案与素材：衬线字串与 E 完全一致，无需重新生成字体子集。</li>
     <li>微信网页版地址为 <code>https://web.ydzz.cc/</code>（WebGL 包，按版本目录发布）；当前版本 v1.0.12。</li>
     <li>微信服务号二维码当前沿用旧站微信码（<code>assets/qr-wechat.png</code>），上线前请替换为真实服务号二维码。</li>
     <li>下载链接指向 <code>oss.ydzz.cc</code> 的 v1.1.0 安装包；正式版可沿用旧站的 buildList.json 自动解析版本号。</li>
