@@ -86,7 +86,7 @@ const ly = await ev(`(() => {
   const r = document.getElementById('liuyao').getBoundingClientRect();
   return {
     rows: rows.length,
-    rules: document.querySelectorAll('.liuyao .rules .r').length,
+    rules: document.querySelectorAll('.liuyao .legend-line span').length,
     marks: rows.map(x => x.querySelector('.mark').textContent).join(','),
     moves: rows.filter(x => x.querySelector('.bar.move')).length,
     changed: rows.filter(x => x.querySelector('.ch').textContent.trim()).length,

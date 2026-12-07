@@ -163,38 +163,37 @@ section[id]{scroll-margin-top:80px}
 .liuyao .coins .c2{transform:translate(6px,46px) rotate(8deg);z-index:2}
 .liuyao .coins .c3{transform:translate(132px,-18px) rotate(19deg)}
 .liuyao .coin-side{display:flex;flex-direction:column;align-items:center;width:100%}
-.liuyao .rules{margin-top:26px;border-top:1px solid rgba(255,255,255,.14);width:100%;max-width:420px}
-.liuyao .rules .r{display:grid;grid-template-columns:64px 64px 1fr auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:13px;color:rgba(255,255,255,.72)}
-.liuyao .rules .r b{font-weight:500;color:#fff;letter-spacing:.5px}
-.liuyao .rules .mv{color:#7FD69B;font-size:12px;letter-spacing:1px}
-.liuyao .rules .mv:empty{display:none}
+.liuyao .legend-line{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-top:22px;max-width:460px;font-size:12.5px;color:rgba(255,255,255,.72)}
+.liuyao .legend-line span{display:inline-flex;align-items:center;gap:7px}
+.liuyao .legend-line .bar{width:22px;height:5px}
 .liuyao .bar{display:block;width:64px;height:8px;border-radius:2px;background:rgba(255,255,255,.85)}
 .liuyao .bar.yin{background:linear-gradient(90deg,rgba(255,255,255,.85) 0 44%,transparent 44% 56%,rgba(255,255,255,.85) 56% 100%)}
 .liuyao .bar.move{background:#7FD69B}
 .liuyao .bar.move.yin{background:linear-gradient(90deg,#7FD69B 0 44%,transparent 44% 56%,#7FD69B 56% 100%)}
-.liuyao .case{margin-top:56px;border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:26px 30px}
+.liuyao .steps{margin-top:26px;width:100%;max-width:460px}
+.liuyao .case{border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:22px 26px}
 .liuyao .case-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .liuyao .case-head h3{font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:1.5px;color:#fff}
 .liuyao .case-head .tag{font-size:12px;color:#7FD69B;letter-spacing:1px}
-.liuyao .case .q{margin-top:10px;font-size:13.5px;color:rgba(255,255,255,.72)}
-.liuyao .plate{margin-top:18px;border-top:1px solid rgba(255,255,255,.14)}
-.liuyao .plate .row{display:grid;grid-template-columns:56px auto 84px 44px 1fr;grid-template-areas:"sp rel yao mark ch";gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:13px}
+.liuyao .case .q{margin-top:8px;font-size:13px;color:rgba(255,255,255,.72)}
+.liuyao .plate{margin-top:14px;border-top:1px solid rgba(255,255,255,.14)}
+.liuyao .plate .row{display:grid;grid-template-columns:44px auto 64px 32px 1fr;grid-template-areas:"sp rel yao mark ch";gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:12.5px}
 .liuyao .plate .sp{grid-area:sp;color:rgba(255,255,255,.6);letter-spacing:1px}
 .liuyao .plate .rel{grid-area:rel;color:rgba(255,255,255,.88)}
-.liuyao .plate .bar{grid-area:yao}
+.liuyao .plate .bar{grid-area:yao;width:56px;height:7px}
 .liuyao .plate .mark{grid-area:mark;color:#7FD69B;letter-spacing:1px}
-.liuyao .plate .ch{grid-area:ch;color:#7FD69B;font-size:12.5px}
+.liuyao .plate .ch{grid-area:ch;color:#7FD69B;font-size:12px}
 .liuyao .plate .ch:empty{display:none}
-.liuyao .case .verdict{margin-top:18px;font-size:13.5px;color:rgba(255,255,255,.78);line-height:1.9}
+.liuyao .case .verdict{margin-top:14px;font-size:13px;color:rgba(255,255,255,.78);line-height:1.85}
 .liuyao .case .verdict b{color:#fff;font-weight:500}
-.liuyao .case .src{margin-top:10px;font-size:12px;color:rgba(255,255,255,.55)}
+.liuyao .case .src{margin-top:8px;font-size:12px;color:rgba(255,255,255,.55)}
 .liuyao .steps{list-style:none;border-top:1px solid rgba(255,255,255,.14)}
-.liuyao .steps li{display:grid;grid-template-columns:34px 1fr;gap:16px;padding:18px 0;align-items:baseline}
+.liuyao .steps li{display:grid;grid-template-columns:34px 1fr;gap:16px;padding:12px 0;align-items:baseline}
 .liuyao .steps li + li{border-top:1px solid rgba(255,255,255,.14)}
 .liuyao .steps .n{font-family:var(--serif);font-weight:600;font-size:15px;color:#7FD69B}
-.liuyao .steps b{display:block;font-weight:500;font-size:15px;color:#fff;letter-spacing:.5px}
-.liuyao .steps span{display:block;font-size:13px;color:rgba(255,255,255,.66);margin-top:3px;line-height:1.8}
-.liuyao .facts{margin-top:44px;display:flex;justify-content:center;gap:44px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,.7)}
+.liuyao .steps b{font-weight:500;font-size:14px;color:#fff;letter-spacing:.5px}
+.liuyao .steps div > span{font-size:12.5px;color:rgba(255,255,255,.66);margin-left:10px;line-height:1.7}
+.liuyao .facts{margin-top:40px;display:flex;justify-content:center;gap:28px;flex-wrap:wrap;font-size:12.5px;color:rgba(255,255,255,.7)}
 
 /* ---------- AI 深度推演 ---------- */
 .ai .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
@@ -275,6 +274,7 @@ section[id]{scroll-margin-top:80px}
   .liuyao .coins .c2{transform:translate(4px,34px) rotate(8deg)}
   .liuyao .coins .c3{transform:translate(96px,-18px) rotate(19deg)}
   .liuyao .plate .row{grid-template-columns:44px auto 64px 1fr;grid-template-areas:"sp rel yao mark" ". ch ch ch";gap:6px 12px}
+  .liuyao .case{margin-top:44px}
   .ai .wrap,.doodle .wrap{grid-template-columns:1fr;gap:40px}
   .ai .shot,.doodle .shot{order:2}
   .tools .row{grid-template-columns:1fr;gap:8px;padding:20px 0}
@@ -307,8 +307,7 @@ section[id]{scroll-margin-top:80px}
   .liuyao{padding:64px 0}
   .liuyao .coins img{width:84px;height:84px}
   .liuyao .case{padding:20px 18px}
-  .liuyao .rules .r{grid-template-columns:52px 56px 1fr auto;gap:10px}
-  .liuyao .bar{width:52px}
+  .liuyao .legend-line{gap:6px 14px}
   .liuyao .plate .row{grid-template-columns:40px auto 52px 1fr;gap:6px 10px}
   .liuyao .facts{gap:14px;flex-direction:column;align-items:center}
   .doodle .pens div{padding:11px 2px;font-size:12px;gap:6px}
@@ -462,12 +461,12 @@ section[id]{scroll-margin-top:80px}
     </div>
   </section>
 
-  <!-- 六爻：物理摇卦 + 四象规则 + 完整卦例 -->
+  <!-- 六爻：物理摇卦 + 四象图例 + 完整卦例 -->
   <section class="liuyao" id="liuyao">
     <div class="wrap">
       <div class="head center">
         <h2>三枚铜钱，落在真的桌面上。</h2>
-        <p class="desc">铜钱靠真实物理翻滚、碰撞、停稳，按朝向读阴阳，不是一段预置动画。方法也不藏：四象、装卦、动变，每一步都有规则可查。</p>
+        <p class="desc">铜钱靠真实物理停稳，朝向读阴阳——四象、装卦、动变，皆有规则可查。</p>
       </div>
       <div class="stage">
         <div class="coin-side">
@@ -476,41 +475,38 @@ section[id]{scroll-margin-top:80px}
             <img class="c2" src="assets/coin-back.png" alt="乾隆通宝铜钱背面">
             <img class="c3" src="assets/coin-front.png" alt="乾隆通宝铜钱正面">
           </div>
-          <div class="rules" aria-label="三枚铜钱定四象的规则">
-            <div class="r"><span class="bar"></span><b>少阳</b><span>一背两字</span><span class="mv"></span></div>
-            <div class="r"><span class="bar yin"></span><b>少阴</b><span>两背一字</span><span class="mv"></span></div>
-            <div class="r"><span class="bar move"></span><b>老阳</b><span>三背</span><span class="mv">动 ○</span></div>
-            <div class="r"><span class="bar move yin"></span><b>老阴</b><span>三字</span><span class="mv">动 ×</span></div>
+          <div class="legend-line" aria-label="三枚铜钱定四象的规则">
+            <span><i class="bar"></i>一背 少阳</span>
+            <span><i class="bar yin"></i>两背 少阴</span>
+            <span><i class="bar move"></i>三背 老阳○</span>
+            <span><i class="bar move yin"></i>三字 老阴×</span>
           </div>
+          <ul class="steps">
+            <li><span class="n">一</span><div><b>写下要问的事</b><span>问题与性别入占问卡，随卦存档</span></div></li>
+            <li><span class="n">二</span><div><b>摇一爻</b><span>龟壳摇钱，松手落桌，朝向读阴阳</span></div></li>
+            <li><span class="n">三</span><div><b>六摇装卦</b><span>纳甲六亲世应六神自动装好，动爻指变卦</span></div></li>
+            <li><span class="n">四</span><div><b>AI 解卦</b><span>本卦变卦对照，应期推到流日流时</span></div></li>
+          </ul>
         </div>
-        <ul class="steps">
-          <li><span class="n">一</span><div><b>写下要问的事</b><span>问题与性别写在占问卡上，随卦象存档，回头可查。</span></div></li>
-          <li><span class="n">二</span><div><b>摇一爻</b><span>龟壳抬起、摇晃，铜钱在壳里相撞有声；松手落向木桌，朝向读阴阳。</span></div></li>
-          <li><span class="n">三</span><div><b>六摇装卦</b><span>六爻自下而上；纳甲、六亲、世应、六神自动装好，动爻指出变卦。</span></div></li>
-          <li><span class="n">四</span><div><b>AI 解卦</b><span>本卦变卦对照，应期推到流日流时，白话结论逐块点亮。</span></div></li>
-        </ul>
+        <div class="case">
+          <div class="case-head">
+            <h3>一次完整推演</h3>
+            <span class="tag">示例 · 甲乙日占</span>
+          </div>
+          <div class="q">问：这次跳槽值得去吗 · 男 · 得火天大有，变天风姤</div>
+          <div class="plate" aria-label="火天大有变天风姤卦盘，自上位至初位">
+            <div class="row"><span class="sp">玄武</span><span class="rel">官鬼巳火</span><span class="bar"></span><span class="mark">应</span><span class="ch"></span></div>
+            <div class="row"><span class="sp">白虎</span><span class="rel">父母未土</span><span class="bar move yin"></span><span class="mark">×</span><span class="ch">→ 兄弟申金</span></div>
+            <div class="row"><span class="sp">螣蛇</span><span class="rel">兄弟酉金</span><span class="bar"></span><span class="mark"></span><span class="ch"></span></div>
+            <div class="row"><span class="sp">勾陈</span><span class="rel">父母辰土</span><span class="bar"></span><span class="mark">世</span><span class="ch"></span></div>
+            <div class="row"><span class="sp">朱雀</span><span class="rel">妻财寅木</span><span class="bar"></span><span class="mark"></span><span class="ch"></span></div>
+            <div class="row"><span class="sp">青龙</span><span class="rel">子孙子水</span><span class="bar move"></span><span class="mark">○</span><span class="ch">→ 父母丑土</span></div>
+          </div>
+          <div class="verdict"><b>AI 白话：</b>父母持世，线索在文书；子水动生妻财，行动有得；未土动克子孙，上级是变数。应期丑、申月。</div>
+          <div class="src">示例卦盘 · App 内由你摇出的卦实时生成</div>
+        </div>
       </div>
-
-      <div class="case">
-        <div class="case-head">
-          <h3>一次完整推演</h3>
-          <span class="tag">示例 · 甲乙日占</span>
-        </div>
-        <div class="q">问：这次跳槽值得去吗 · 男 · 得火天大有，变天风姤</div>
-        <div class="plate" aria-label="火天大有变天风姤卦盘，自上位至初位">
-          <div class="row"><span class="sp">玄武</span><span class="rel">官鬼巳火</span><span class="bar"></span><span class="mark">应</span><span class="ch"></span></div>
-          <div class="row"><span class="sp">白虎</span><span class="rel">父母未土</span><span class="bar move yin"></span><span class="mark">×</span><span class="ch">→ 兄弟申金</span></div>
-          <div class="row"><span class="sp">螣蛇</span><span class="rel">兄弟酉金</span><span class="bar"></span><span class="mark"></span><span class="ch"></span></div>
-          <div class="row"><span class="sp">勾陈</span><span class="rel">父母辰土</span><span class="bar"></span><span class="mark">世</span><span class="ch"></span></div>
-          <div class="row"><span class="sp">朱雀</span><span class="rel">妻财寅木</span><span class="bar"></span><span class="mark"></span><span class="ch"></span></div>
-          <div class="row"><span class="sp">青龙</span><span class="rel">子孙子水</span><span class="bar move"></span><span class="mark">○</span><span class="ch">→ 父母丑土</span></div>
-        </div>
-        <div class="verdict"><b>AI 白话：</b>父母持世，线索在文书与合同；子孙子水动而生妻财，行动有得；五爻父母未土动克子孙，长辈或上级的态度是变数。应期看丑月、申月。</div>
-        <div class="src">以上为演示示例；App 内卦盘与解卦由你摇出的卦实时生成。</div>
-      </div>
-
       <div class="facts">
-        <span>应期流年、流月、流日、流时逐层联动</span>
         <span>六神、卦象万物类象点开即查</span>
         <span>另有数字起卦与时间起卦</span>
       </div>
