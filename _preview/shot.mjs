@@ -33,7 +33,7 @@ await send('Emulation.setDeviceMetricsOverride', {width: W, height: 844, deviceS
 await sleep(2000);
 const metrics = await send('Runtime.evaluate', {expression: 'JSON.stringify({sw:document.documentElement.scrollWidth,h:document.body.scrollHeight})', returnByValue: true});
 const {sw, h} = JSON.parse(metrics.result.result.value);
-const height = full ? h : (yOff ? 600 : 844);
+const height = full ? h : (yOff ? 1100 : 844);
 const y = Number(yOff || 0);
 const shot = await send('Page.captureScreenshot', {format: 'png', captureBeyondViewport: true, clip: {x: 0, y, width: W, height, scale: 1}});
 fs.writeFileSync(out, Buffer.from(shot.result.data, 'base64'));

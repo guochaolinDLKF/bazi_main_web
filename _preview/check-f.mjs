@@ -1,5 +1,6 @@
-// f-ondemand.html 交互自检：加载 / 深度切换 / 简繁 / 锚点 / 双视口溢出
+// f-ondemand.html 交互自检：加载 / 深度切换 / 简繁 / 锚点 / 摇卦演示 / 双视口溢出
 import {spawn} from 'child_process';
+import fs from 'fs';
 
 const URL = 'file:///E:/work_space/YdzzProject/bazi_main_web/designs/f-ondemand.html';
 const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', [
@@ -79,6 +80,27 @@ await ev(`document.querySelector('.nav nav a[href="#liuyao"]').click()`);
 await sleep(1200);
 const anchor = await ev(`Math.round(document.getElementById('liuyao').getBoundingClientRect().top)`);
 check('锚点:不被 sticky 顶栏遮挡', anchor >= 60 && anchor <= 90, 'top=' + anchor);
+
+const ly = await ev(`(() => {
+  const rows = [...document.querySelectorAll('.liuyao .plate .row')];
+  const r = document.getElementById('liuyao').getBoundingClientRect();
+  return {
+    rows: rows.length,
+    rules: document.querySelectorAll('.liuyao .rules .r').length,
+    marks: rows.map(x => x.querySelector('.mark').textContent).join(','),
+    moves: rows.filter(x => x.querySelector('.bar.move')).length,
+    changed: rows.filter(x => x.querySelector('.ch').textContent.trim()).length,
+    shakeBtn: !!document.getElementById('shakeBtn'),
+    clip: {x: 0, y: Math.max(0, Math.round(r.top + scrollY)), width: 1440, height: Math.min(1600, Math.round(r.height)), scale: 1}
+  };
+})()`);
+check('六爻:卦盘六爻', ly.rows === 6, 'rows=' + ly.rows);
+check('六爻:四象规则四行', ly.rules === 4, 'rules=' + ly.rules);
+check('六爻:世应俱备', ly.marks.includes('世') && ly.marks.includes('应'), ly.marks);
+check('六爻:两动爻两变', ly.moves === 2 && ly.changed === 2, 'moves=' + ly.moves + ' changed=' + ly.changed);
+check('六爻:无网页摇卦残留', ly.shakeBtn === false);
+const lyShot = await send('Page.captureScreenshot', {format: 'png', captureBeyondViewport: true, clip: ly.clip});
+fs.writeFileSync('E:/work_space/YdzzProject/bazi_main_web/_preview/shots/f-liuyao.png', Buffer.from(lyShot.result.data, 'base64'));
 
 await setViewport(390, 844, true);
 await sleep(1200);
