@@ -101,6 +101,9 @@ check('六爻:两动爻两变', ly.moves === 2 && ly.changed === 2, 'moves=' + l
 check('六爻:无网页摇卦残留', ly.shakeBtn === false);
 const lyShot = await send('Page.captureScreenshot', {format: 'png', captureBeyondViewport: true, clip: ly.clip});
 fs.writeFileSync('E:/work_space/YdzzProject/bazi_main_web/_preview/shots/f-liuyao.png', Buffer.from(lyShot.result.data, 'base64'));
+const dd = await ev(`(() => { const r = document.getElementById('doodle').getBoundingClientRect(); return {x: 0, y: Math.max(0, Math.round(r.top + scrollY)), width: 1440, height: Math.min(1100, Math.round(r.height)), scale: 1}; })()`);
+const ddShot = await send('Page.captureScreenshot', {format: 'png', captureBeyondViewport: true, clip: dd});
+fs.writeFileSync('E:/work_space/YdzzProject/bazi_main_web/_preview/shots/f-doodle.png', Buffer.from(ddShot.result.data, 'base64'));
 
 await setViewport(390, 844, true);
 await sleep(1200);

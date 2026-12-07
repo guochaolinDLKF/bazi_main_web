@@ -94,10 +94,10 @@ section[id]{scroll-margin-top:80px}
 /* ---------- 手机框（截图裁切沿用 b-green 已校准参数） ---------- */
 .phone{width:292px;border-radius:32px;overflow:hidden;background:var(--pine);border:5px solid #10231E;box-shadow:0 26px 60px rgba(4,62,56,.16)}
 .phone .crop{position:relative;overflow:hidden;aspect-ratio:780/1580}
-.phone .crop img{position:absolute;width:138.46%;max-width:none;left:-19.23%;top:-21.52%;height:auto}
+.phone .crop > img{position:absolute;width:138.46%;max-width:none;left:-19.23%;top:-21.52%;height:auto}
 /* 已裁成纯屏幕内容的图：直接铺满，不用偏移 */
 .phone.plain .crop{aspect-ratio:783/1721}
-.phone.plain .crop img{position:static;width:100%;max-width:100%;left:auto;top:auto;height:auto;display:block}
+.phone.plain .crop > img{position:static;width:100%;max-width:100%;left:auto;top:auto;height:auto;display:block}
 
 /* ---------- 区块通用 ---------- */
 .band{padding:84px 0}
@@ -213,18 +213,23 @@ section[id]{scroll-margin-top:80px}
 .doodle .shot{display:flex;justify-content:center}
 .doodle h2{font-family:var(--serif);font-weight:600;font-size:31px;letter-spacing:1.5px;line-height:1.5;margin-bottom:14px}
 .doodle .desc{color:var(--ink-2);font-size:14.5px;max-width:460px}
-.doodle .pens{display:flex;gap:0;margin-top:28px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--surface)}
-.doodle .pens div{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;padding:14px 6px;font-size:13px;color:var(--ink-2);border-left:1px solid var(--rule)}
-.doodle .pens div:first-child{border-left:0}
-.doodle .pens i{width:14px;height:14px;border-radius:50%;flex:none}
-.doodle .pens b{font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:1px;color:var(--ink)}
+.phone.auto .crop{aspect-ratio:auto}
+.phone.auto .crop > img{position:static;width:100%;max-width:100%;left:auto;top:auto;height:auto;display:block}
+.doodle-layer{position:absolute;inset:0;pointer-events:none}
+.doodle-layer svg{position:absolute;left:0;top:0;width:100%;height:90.125%}
+.dbar{position:absolute;left:0;right:0;bottom:0;height:9.875%;background:rgba(0,0,0,.66);display:flex;align-items:center;justify-content:center}
+.dbtn{width:12.222%;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.dtile{width:47.7%;aspect-ratio:1;background:#fff;border-radius:25.4%;display:flex;align-items:center;justify-content:center}
+.dbtn.sel .dtile{transform:scale(1.38)}
+.sw{width:81%;aspect-ratio:1;display:block}
+.dbtn.tool .dtile{width:75%;border-radius:16.2%}
+.dicon{width:60.6%;aspect-ratio:1;display:block}
+.doodle .shot{flex-direction:column;align-items:center}
+.doodle .cap{margin-top:14px;font-size:12px;color:var(--ink-3);text-align:center}
 .doodle ul{list-style:none;margin-top:26px;border-top:1px solid var(--rule)}
 .doodle li{padding:12px 0 12px 22px;border-bottom:1px solid var(--rule);font-size:13.5px;color:var(--ink-2);position:relative}
 .doodle li::before{content:'';position:absolute;left:4px;top:21px;width:5px;height:5px;border-radius:50%;background:var(--jade)}
 .doodle li b{color:var(--ink);font-weight:500}
-.board{width:300px;border-radius:34px;overflow:hidden;background:#F4F5F3;border:5px solid #10231E;box-shadow:0 26px 60px rgba(4,62,56,.16)}
-.board svg{display:block;width:100%;height:auto}
-.board text{font-family:var(--sans)}
 
 /* ---------- 顺手的事：一个细线账本，四行 ---------- */
 .tools .ledger{border:1px solid var(--rule);border-radius:14px;background:var(--surface);padding:4px 30px}
@@ -294,7 +299,7 @@ section[id]{scroll-margin-top:80px}
   .head h2{font-size:25px}
   .head{margin-bottom:32px}
   .phone{width:264px}
-  .board{width:270px}
+  .phone.auto{width:280px}
   .proof .term{padding:0 12px}
   .proof .term .val{font-size:23px}
   .proof .op{padding-bottom:10px;font-size:17px}
@@ -310,8 +315,6 @@ section[id]{scroll-margin-top:80px}
   .liuyao .legend-line{gap:6px 14px}
   .liuyao .plate .row{grid-template-columns:40px auto 52px 1fr;gap:6px 10px}
   .liuyao .facts{gap:14px;flex-direction:column;align-items:center}
-  .doodle .pens div{padding:11px 2px;font-size:12px;gap:6px}
-  .doodle .pens b{font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -539,129 +542,35 @@ section[id]{scroll-margin-top:80px}
   <section class="band white doodle" id="doodle">
     <div class="wrap">
       <div class="shot">
-        <div class="board">
-          <svg viewBox="0 0 300 600" role="img" aria-label="涂鸦黑板示意：在排盘界面上用红、绿、蓝三色笔圈注">
-            <rect width="300" height="600" fill="#F4F5F3"/>
-            <!-- 顶栏 -->
-            <rect width="300" height="42" fill="#043E38"/>
-            <text x="150" y="27" text-anchor="middle" font-size="13" fill="#FFFFFF" letter-spacing="2">基本排盘</text>
-            <!-- 四柱表头 -->
-            <g font-size="10.5" fill="#8A948F" text-anchor="middle">
-              <text x="48" y="66">年柱</text>
-              <text x="114" y="66">月柱</text>
-              <text x="180" y="66">日柱</text>
-              <text x="246" y="66">时柱</text>
-            </g>
-            <!-- 天干行 -->
-            <g fill="#FFFFFF" stroke="#DFE2DD">
-              <rect x="18" y="74" width="60" height="40" rx="4"/>
-              <rect x="84" y="74" width="60" height="40" rx="4"/>
-              <rect x="150" y="74" width="60" height="40" rx="4"/>
-              <rect x="216" y="74" width="60" height="40" rx="4"/>
-            </g>
-            <g font-size="19" fill="#161D1A" text-anchor="middle" font-weight="600">
-              <text x="48" y="102">甲</text>
-              <text x="114" y="102">丙</text>
-              <text x="180" y="102">戊</text>
-              <text x="246" y="102">庚</text>
-            </g>
-            <!-- 地支行 -->
-            <g fill="#FFFFFF" stroke="#DFE2DD">
-              <rect x="18" y="120" width="60" height="40" rx="4"/>
-              <rect x="84" y="120" width="60" height="40" rx="4"/>
-              <rect x="150" y="120" width="60" height="40" rx="4"/>
-              <rect x="216" y="120" width="60" height="40" rx="4"/>
-            </g>
-            <g font-size="19" fill="#161D1A" text-anchor="middle" font-weight="600">
-              <text x="48" y="148">辰</text>
-              <text x="114" y="148">寅</text>
-              <text x="180" y="148">戌</text>
-              <text x="246" y="148">申</text>
-            </g>
-            <!-- 藏干行 -->
-            <g fill="#EAF1EC">
-              <rect x="18" y="166" width="60" height="26" rx="4"/>
-              <rect x="84" y="166" width="60" height="26" rx="4"/>
-              <rect x="150" y="166" width="60" height="26" rx="4"/>
-              <rect x="216" y="166" width="60" height="26" rx="4"/>
-            </g>
-            <g font-size="10.5" fill="#4A5550" text-anchor="middle">
-              <text x="48" y="183">乙戊癸</text>
-              <text x="114" y="183">甲丙戊</text>
-              <text x="180" y="183">戊辛丁</text>
-              <text x="246" y="183">庚壬戊</text>
-            </g>
-            <!-- 岁运列表 -->
-            <g fill="#FFFFFF" stroke="#DFE2DD">
-              <rect x="18" y="222" width="264" height="34" rx="4"/>
-              <rect x="18" y="264" width="264" height="34" rx="4"/>
-              <rect x="18" y="306" width="264" height="34" rx="4"/>
-              <rect x="18" y="348" width="264" height="34" rx="4"/>
-              <rect x="18" y="390" width="264" height="34" rx="4"/>
-            </g>
-            <g font-size="11.5" fill="#8A948F">
-              <text x="30" y="244">大运</text>
-              <text x="30" y="286">流年</text>
-              <text x="30" y="328">流月</text>
-              <text x="30" y="370">流日</text>
-              <text x="30" y="412">流时</text>
-            </g>
-            <g fill="#DFE2DD">
-              <rect x="84" y="233" width="120" height="6" rx="3"/>
-              <rect x="84" y="275" width="150" height="6" rx="3"/>
-              <rect x="84" y="317" width="96" height="6" rx="3"/>
-              <rect x="84" y="359" width="132" height="6" rx="3"/>
-              <rect x="84" y="401" width="108" height="6" rx="3"/>
-            </g>
-            <!-- 红笔：圈住日主 -->
-            <path d="M145 100 C143 76, 216 72, 217 98 C218 124, 152 128, 147 106 C145 97, 152 88, 161 84" fill="none" stroke="#D93829" stroke-width="3.6" stroke-linecap="round"/>
-            <!-- 红笔：日主标注 -->
-            <path d="M214 112 C236 120, 250 134, 254 152" fill="none" stroke="#D93829" stroke-width="3" stroke-linecap="round"/>
-            <path d="M262 146 L254 154 L264 158" fill="none" stroke="#D93829" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="262" y="176" font-size="13" fill="#D93829" font-weight="600" text-anchor="middle">日主</text>
-            <!-- 绿笔：生助连线 -->
-            <path d="M180 196 C178 214, 150 228, 138 258 C128 284, 132 300, 140 320" fill="none" stroke="#1D953E" stroke-width="3.4" stroke-linecap="round"/>
-            <path d="M130 314 L141 322 L146 309" fill="none" stroke="#1D953E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="116" y="344" font-size="12.5" fill="#1D953E" font-weight="600" text-anchor="middle">得生</text>
-            <!-- 蓝笔：受制记号 -->
-            <path d="M214 232 C232 244, 240 262, 236 284 C233 302, 216 310, 204 300" fill="none" stroke="#2B63A0" stroke-width="3.4" stroke-linecap="round"/>
-            <text x="244" y="330" font-size="12.5" fill="#2B63A0" font-weight="600" text-anchor="middle">受制</text>
-            <!-- 蓝笔：波浪线 -->
-            <path d="M40 452 C58 440, 74 464, 92 452 C110 440, 126 464, 144 452 C162 440, 178 464, 196 452" fill="none" stroke="#2B63A0" stroke-width="2.6" stroke-linecap="round" opacity=".75"/>
-            <!-- 底部工具条 -->
-            <rect y="512" width="300" height="88" fill="#FFFFFF"/>
-            <line x1="0" y1="512" x2="300" y2="512" stroke="#DFE2DD"/>
-            <!-- 三色笔 -->
-            <circle cx="48" cy="556" r="15" fill="#D93829"/>
-            <circle cx="48" cy="556" r="19" fill="none" stroke="#D93829" stroke-width="1.5" opacity=".4"/>
-            <circle cx="96" cy="556" r="11" fill="#1D953E"/>
-            <circle cx="138" cy="556" r="11" fill="#2B63A0"/>
-            <line x1="172" y1="534" x2="172" y2="578" stroke="#DFE2DD"/>
-            <!-- 笔粗 -->
-            <g stroke="#4A5550" stroke-linecap="round">
-              <line x1="192" y1="546" x2="212" y2="546" stroke-width="1.6"/>
-              <line x1="192" y1="556" x2="212" y2="556" stroke-width="3"/>
-              <line x1="192" y1="566" x2="212" y2="566" stroke-width="4.4"/>
-            </g>
-            <!-- 撤销 -->
-            <path d="M248 552 A9 9 0 1 1 238 562" fill="none" stroke="#4A5550" stroke-width="2" stroke-linecap="round"/>
-            <path d="M244 546 L248 553 L240 555" fill="none" stroke="#4A5550" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- 白板 -->
-            <rect x="268" y="546" width="18" height="20" rx="2" fill="none" stroke="#4A5550" stroke-width="2"/>
-            <line x1="272" y1="553" x2="282" y2="553" stroke="#4A5550" stroke-width="1.6" stroke-linecap="round"/>
-          </svg>
+        <div class="phone">
+          <div class="crop">
+            <img src="assets/shot-1.png" alt="真实基本排盘界面：四柱、藏干、十神与五行旺衰">
+            <div class="doodle-layer" aria-hidden="true">
+              <svg viewBox="0 0 1080 1764" preserveAspectRatio="none">
+                <path d="M560 620 C555 560, 700 555, 705 615 C710 675, 570 682, 562 630 C558 610, 570 590, 585 583" fill="none" stroke="#FF0000" stroke-width="14" stroke-linecap="round"/>
+                <path d="M330 900 C400 980, 480 1040, 560 1060 C640 1080, 700 1040, 740 980" fill="none" stroke="#00FF00" stroke-width="14" stroke-linecap="round"/>
+                <path d="M260 1250 C320 1210, 380 1290, 440 1250 C500 1210, 560 1290, 620 1250 C680 1210, 740 1290, 800 1250" fill="none" stroke="#0000FF" stroke-width="12" stroke-linecap="round" opacity=".85"/>
+              </svg>
+              <div class="dbar">
+                <div class="dbtn sel"><div class="dtile"><i class="sw" style="background:#FF0000"></i></div></div>
+                <div class="dbtn"><div class="dtile"><i class="sw" style="background:#0DFF00"></i></div></div>
+                <div class="dbtn"><div class="dtile"><i class="sw" style="background:#0029FF"></i></div></div>
+                <div class="dbtn tool"><div class="dtile"><img class="dicon" src="assets/doodle-whiteboard.png" alt=""></div></div>
+                <div class="dbtn tool"><div class="dtile"><img class="dicon" src="assets/doodle-thick.png" alt=""></div></div>
+                <div class="dbtn tool"><div class="dtile"><img class="dicon" src="assets/doodle-clear.png" alt=""></div></div>
+                <div class="dbtn tool"><div class="dtile"><img class="dicon" src="assets/doodle-revoke.png" alt=""></div></div>
+                <div class="dbtn tool"><div class="dtile"><img class="dicon" src="assets/doodle-close.png" alt=""></div></div>
+              </div>
+            </div>
+          </div>
         </div>
+        <div class="cap">笔画为示意 · 工具条按真实预制体 1:1 复原</div>
       </div>
       <div>
         <h2>盘面之上，<br>还有一块黑板。</h2>
         <p class="desc">推演到一半，想圈一处、连一条线、写个记号——直接在当前界面上画。涂鸦层叠在排盘之上，不打断你看盘的视线。</p>
-        <div class="pens">
-          <div><i style="background:#D93829"></i><b>红</b>标重点</div>
-          <div><i style="background:#1D953E"></i><b>绿</b>记生助</div>
-          <div><i style="background:#2B63A0"></i><b>蓝</b>注受制</div>
-        </div>
         <ul>
-          <li><b>红、绿、蓝三色笔</b>，三档笔粗，线条圆润顺手</li>
+          <li><b>红、绿、蓝三色笔</b>，三档笔粗，笔画圆润，选中的笔色放大提示</li>
           <li>画错一笔<b>撤销一步</b>，也可以一次清空</li>
           <li>一键切到<b>白板</b>，把当前界面换成一张空白纸</li>
           <li>叠在任意界面之上：<b>四柱、岁运、六爻卦象</b>都能直接圈注</li>
