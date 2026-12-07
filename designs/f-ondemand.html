@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>易德八字 · 专业八字排盘软件</title>
-<meta name="description" content="易德八字——真太阳时校正到分的八字排盘软件。排盘、六爻摇卦、AI 推演、涂鸦黑板，一张盘读到底。">
+<meta name="description" content="易德八字——真太阳时校正到分的八字排盘软件。专业排盘、流日流时、神煞十神详解、六爻真实摇卦、八字合盘、桃花运势，一张盘读到底。">
 <style>
 @font-face{
   font-family:'Yide Serif';
@@ -85,6 +85,8 @@ section[id]{scroll-margin-top:80px}
 .hero .feat{background:var(--pine-2);padding:18px 20px}
 .hero .feat b{display:block;font-family:var(--serif);font-weight:600;font-size:16px;color:#fff;letter-spacing:1px;margin-bottom:7px}
 .hero .feat span{display:block;font-size:13px;color:rgba(255,255,255,.66);line-height:1.7}
+.hero .feat.wide{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:baseline}
+.hero .feat.wide b{margin-bottom:0}
 .hero .free{margin-top:18px;display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,.7);border:1px solid rgba(127,214,155,.35);background:rgba(127,214,155,.08);border-radius:999px;padding:8px 18px}
 .hero .free b{color:#7FD69B;font-weight:600;letter-spacing:.5px}
 .hero-visual{position:relative;display:flex;flex-direction:column;align-items:center}
@@ -294,6 +296,7 @@ section[id]{scroll-margin-top:80px}
   .hero .lede{font-size:15px}
   .hero .feats{grid-template-columns:1fr}
   .hero .feat{padding:14px 18px}
+  .hero .feat.wide{grid-template-columns:1fr;gap:4px}
   .hero .mark{font-size:150px;right:-8%}
   .band{padding:60px 0}
   .head h2{font-size:25px}
@@ -355,12 +358,13 @@ section[id]{scroll-margin-top:80px}
     <div class="wrap">
       <div>
         <h1>排得准，<br>才读得深。</h1>
-        <p class="lede">真太阳时校正到分，四柱、藏干、十神一屏排清。六爻摇卦、AI 推演、涂鸦黑板，同一张工作台按需展开。</p>
+        <p class="lede">真太阳时校正到分，四柱一路排到流日流时。神煞十神逐条讲透，六爻摇卦、八字合盘、桃花运势各有一页。</p>
         <div class="feats">
-          <div class="feat"><b>真太阳时排盘</b><span>经度与均时差校正到分，节气交接按分钟计</span></div>
-          <div class="feat"><b>六爻 3D 摇卦</b><span>三枚铜钱真实物理翻滚，落定后读出阴阳</span></div>
-          <div class="feat"><b>AI 深度推演</b><span>带上岁运信息，按财运、事业、婚恋等方向出结论</span></div>
-          <div class="feat"><b>涂鸦黑板</b><span>三色笔直接画在盘面上，边看边推</span></div>
+          <div class="feat"><b>八字专业排盘</b><span>真太阳时校正到分，四柱、藏干、十神一屏排清</span></div>
+          <div class="feat"><b>神煞十神详解</b><span>每个术语都能点开：什么意思、怎么查、应什么事</span></div>
+          <div class="feat"><b>六爻真实摇卦</b><span>三枚铜钱真实翻滚，不吸附、不摆正，停稳即读阴阳</span></div>
+          <div class="feat"><b>八字合盘</b><span>两人四柱并排推演，合与不合、怎么相处，都给出依据</span></div>
+          <div class="feat wide"><b>桃花运势</b><span>未来 3 年与 30 天的缘分指数，细到月历、方位与时间</span></div>
         </div>
         <div class="free"><b>流日 · 流时免费</b><span>其他 App 收费的两层，这里直接开放</span></div>
       </div>
