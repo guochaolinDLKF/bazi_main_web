@@ -152,12 +152,16 @@ section[id]{scroll-margin-top:80px}
 .liuyao .head h2{color:#fff}
 .liuyao .head .desc{color:rgba(255,255,255,.72);max-width:560px;margin-left:auto;margin-right:auto}
 .liuyao .stage{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:8px}
-.liuyao .coins{position:relative;width:100%;height:300px;display:flex;align-items:center;justify-content:center}
+.liuyao .coins{--tossLift:-175px;position:relative;width:100%;height:300px;display:flex;align-items:center;justify-content:center;perspective:700px}
 .liuyao .coins::before{content:'';position:absolute;left:50%;top:50%;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;background:radial-gradient(circle,rgba(127,214,155,.12) 0%,rgba(127,214,155,.035) 45%,transparent 70%)}
-.liuyao .coins img{width:118px;height:118px;position:absolute;filter:drop-shadow(0 16px 26px rgba(0,0,0,.6))}
-.liuyao .coins .c1{transform:translate(-128px,-30px) rotate(-14deg)}
-.liuyao .coins .c2{transform:translate(6px,46px) rotate(8deg);z-index:2}
-.liuyao .coins .c3{transform:translate(132px,-18px) rotate(19deg)}
+.liuyao .coins .coin3d{width:118px;height:118px;position:absolute;transform-style:preserve-3d}
+.liuyao .coins .c1{--tx:-128px;--ty:-30px;--rot:-14deg;transform:translate(var(--tx),var(--ty)) rotate(var(--rot))}
+.liuyao .coins .c2{--tx:6px;--ty:46px;--rot:8deg;transform:translate(var(--tx),var(--ty)) rotate(var(--rot));z-index:2}
+.liuyao .coins .c3{--tx:132px;--ty:-18px;--rot:19deg;transform:translate(var(--tx),var(--ty)) rotate(var(--rot))}
+.liuyao .coin3d .spin{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(0deg)}
+.liuyao .coins .c2 .spin{transform:rotateX(180deg)}
+.liuyao .coin3d .side{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(0 16px 26px rgba(0,0,0,.6))}
+.liuyao .coin3d .back{transform:rotateX(180deg)}
 .liuyao .coin-side{display:flex;flex-direction:column;align-items:center;width:100%}
 .liuyao .legend-line{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-top:22px;max-width:460px;font-size:12.5px;color:rgba(255,255,255,.72)}
 .liuyao .legend-line span{display:inline-flex;align-items:center;gap:7px}
@@ -176,6 +180,14 @@ section[id]{scroll-margin-top:80px}
 .liuyao .asks-note{margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-size:12px;letter-spacing:.4px;line-height:1.9;color:rgba(255,255,255,.48)}
 .liuyao .flow{margin-top:24px;max-width:450px;text-align:center;font-size:13px;color:rgba(255,255,255,.68);line-height:1.9}
 .liuyao .flow b{color:rgba(255,255,255,.9);font-weight:500}
+.liuyao .toss-btn{margin-top:20px;font:inherit;font-size:12.5px;letter-spacing:1px;color:rgba(255,255,255,.72);background:transparent;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 18px;cursor:pointer;transition:color .2s,border-color .2s}
+.liuyao .toss-btn:hover{color:#fff;border-color:rgba(255,255,255,.5)}
+.liuyao .toss-btn:disabled{opacity:.45;cursor:default}
+.liuyao .legend-line span{transition:color .25s}
+.liuyao .legend-line span.hit{color:#fff}
+.liuyao .legend-line span.hit .bar{box-shadow:0 0 10px rgba(255,255,255,.55)}
+.liuyao .legend-line span.hit .bar.move{box-shadow:0 0 12px rgba(127,214,155,.9)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
 /* ---------- 桃花运势 ---------- */
 .peach .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
@@ -285,10 +297,10 @@ section[id]{scroll-margin-top:80px}
   .hero-visual{justify-self:center;margin-top:4px}
   .modes{min-height:0}
   .liuyao .stage{grid-template-columns:1fr;gap:40px}
-  .liuyao .coins{height:250px}
-  .liuyao .coins .c1{transform:translate(-92px,-28px) rotate(-14deg)}
-  .liuyao .coins .c2{transform:translate(4px,34px) rotate(8deg)}
-  .liuyao .coins .c3{transform:translate(96px,-18px) rotate(19deg)}
+  .liuyao .coins{height:250px;--tossLift:-110px}
+  .liuyao .coins .c1{--tx:-92px;--ty:-28px}
+  .liuyao .coins .c2{--tx:4px;--ty:34px}
+  .liuyao .coins .c3{--tx:96px;--ty:-18px}
   .peach .wrap,.doodle .wrap{grid-template-columns:1fr;gap:40px}
   .peach .shot,.doodle .shot{order:2}
   .tools .row{grid-template-columns:1fr;gap:8px;padding:20px 0}
@@ -324,7 +336,7 @@ section[id]{scroll-margin-top:80px}
   .about-facts .v{font-size:15px}
   .tools .ledger{padding:2px 22px}
   .liuyao{padding:64px 0}
-  .liuyao .coins img{width:84px;height:84px}
+  .liuyao .coins .coin3d{width:84px;height:84px}
   .liuyao .legend-line{gap:6px 14px}
   .liuyao .asks{padding:24px 22px}
   .liuyao .asks-lead{font-size:19px}
@@ -489,11 +501,13 @@ section[id]{scroll-margin-top:80px}
       </div>
       <div class="stage">
         <div class="coin-side">
-          <div class="coins">
-            <img class="c1" src="assets/coin-front.png" alt="乾隆通宝铜钱正面">
-            <img class="c2" src="assets/coin-back.png" alt="乾隆通宝铜钱背面">
-            <img class="c3" src="assets/coin-front.png" alt="乾隆通宝铜钱正面">
+          <div class="coins" role="img" aria-label="三枚铜钱摇卦演示">
+            <div class="coin3d c1"><div class="spin"><img class="side front" src="assets/coin-front.png" alt=""><img class="side back" src="assets/coin-back.png" alt=""></div></div>
+            <div class="coin3d c2"><div class="spin"><img class="side front" src="assets/coin-front.png" alt=""><img class="side back" src="assets/coin-back.png" alt=""></div></div>
+            <div class="coin3d c3"><div class="spin"><img class="side front" src="assets/coin-front.png" alt=""><img class="side back" src="assets/coin-back.png" alt=""></div></div>
           </div>
+          <button class="toss-btn" type="button">再摇一卦</button>
+          <p class="sr-only" id="tossLive" aria-live="polite"></p>
           <div class="legend-line" aria-label="三枚铜钱定四象的规则">
             <span><i class="bar"></i>一背 少阳</span>
             <span><i class="bar yin"></i>两背 少阴</span>
@@ -655,6 +669,104 @@ section[id]{scroll-margin-top:80px}
   function onScroll(){ bar.classList.toggle('stuck', window.scrollY>8); }
   window.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
+})();
+</script>
+
+<script>
+/*
+ * 六爻摇卦动画 —— 对照 minghan 分支 LiuYaoDesk3DStage 的落币过程：
+ * 铜钱从高处倒出 → 真实重力下落、翻转 → 触桌回弹 → 停稳后按字/背读四象。
+ * 网页端用 WAAPI 复现节奏：下落加速、落地两段小回弹，正反面随机但落定不再改。
+ */
+(function(){
+  var stage = document.querySelector('.liuyao .coins');
+  if (!stage || !stage.querySelector('.coin3d')) return;
+  var coins = Array.prototype.slice.call(stage.querySelectorAll('.coin3d'));
+  var btn = document.querySelector('.liuyao .toss-btn');
+  var legend = Array.prototype.slice.call(document.querySelectorAll('.liuyao .legend-line > span'));
+  var live = document.getElementById('tossLive');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var LABELS = ['一背 少阳', '两背 少阴', '三背 老阳', '三字 老阴'];
+  var faces = ['front', 'back', 'front'];
+  var playing = false;
+
+  function faceAngle(f){ return f === 'back' ? 180 : 0; }
+
+  function commitFace(i, f){
+    faces[i] = f;
+    coins[i].querySelector('.spin').style.transform = 'rotateX(' + faceAngle(f) + 'deg)';
+  }
+
+  function finish(){
+    var backs = faces.filter(function(f){ return f === 'back'; }).length;
+    var idx = backs === 1 ? 0 : backs === 2 ? 1 : backs === 3 ? 2 : 3;
+    legend.forEach(function(el){ el.classList.remove('hit'); });
+    if (legend[idx]) legend[idx].classList.add('hit');
+    if (live) live.textContent = '摇得 ' + LABELS[idx];
+    playing = false;
+    if (btn) btn.disabled = false;
+  }
+
+  function toss(){
+    if (playing) return;
+    playing = true;
+    if (btn) btn.disabled = true;
+    legend.forEach(function(el){ el.classList.remove('hit'); });
+
+    var next = coins.map(function(){ return Math.random() < 0.5 ? 'front' : 'back'; });
+
+    if (reduce.matches) {
+      next.forEach(function(f, i){ commitFace(i, f); });
+      finish();
+      return;
+    }
+
+    var DUR = 1250;
+    var lift = getComputedStyle(stage).getPropertyValue('--tossLift').trim() || '-175px';
+    var lastDone = 0;
+    coins.forEach(function(coin, i){
+      var spin = coin.querySelector('.spin');
+      var start = faceAngle(faces[i]);
+      var delay = i * 110;
+      var turns = 720 + Math.floor(Math.random() * 2) * 360;
+      var end = turns + faceAngle(next[i]);
+
+      var spinAnim = spin.animate(
+        [{ transform: 'rotateX(' + start + 'deg)' }, { transform: 'rotateX(' + end + 'deg)' }],
+        { duration: DUR * 0.74, delay: delay, easing: 'cubic-bezier(.3,.1,.45,1)', fill: 'forwards' }
+      );
+
+      var fallAnim = coin.animate([
+        { translate: '0 ' + lift },
+        { translate: '0 0', offset: 0.62 },
+        { translate: '0 -14px', offset: 0.73 },
+        { translate: '0 0', offset: 0.84 },
+        { translate: '0 -4px', offset: 0.92 },
+        { translate: '0 0', offset: 1 }
+      ], {
+        duration: DUR, delay: delay, fill: 'forwards', easing: 'linear'
+      });
+
+      lastDone = Math.max(lastDone, delay + DUR);
+      fallAnim.onfinish = function(){
+        commitFace(i, next[i]);
+        spinAnim.cancel();
+        fallAnim.cancel();
+        if (delay + DUR >= lastDone) setTimeout(finish, 260);
+      };
+    });
+  }
+
+  if (btn) btn.addEventListener('click', toss);
+
+  if (!reduce.matches && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) { toss(); io.disconnect(); }
+      });
+    }, { threshold: 0.35 });
+    io.observe(stage);
+  }
 })();
 </script>
 
