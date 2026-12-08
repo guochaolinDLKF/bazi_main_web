@@ -153,7 +153,8 @@ section[id]{scroll-margin-top:80px}
 .liuyao .head .desc{color:rgba(255,255,255,.72);max-width:560px;margin-left:auto;margin-right:auto}
 .liuyao .stage{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:8px}
 .liuyao .coins{position:relative;width:100%;display:flex;justify-content:center}
-.liuyao .toss-frames{width:100%;max-width:560px;aspect-ratio:720/420;background-image:url(assets/liuyao-toss.webp);background-repeat:no-repeat;background-size:800% 600%;background-position:0 0}
+.liuyao .toss-frames{position:relative;width:100%;max-width:560px;aspect-ratio:1024/580}
+.liuyao .tf-layer{position:absolute;inset:0;background-image:url(assets/liuyao-toss.webp);background-repeat:no-repeat;background-size:800% 500%;background-position:0 0;transition:opacity .18s linear}
 .liuyao .coin-side{display:flex;flex-direction:column;align-items:center;width:100%}
 .liuyao .legend-line{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-top:22px;max-width:460px;font-size:12.5px;color:rgba(255,255,255,.72)}
 .liuyao .legend-line span{display:inline-flex;align-items:center;gap:7px}
@@ -483,7 +484,7 @@ section[id]{scroll-margin-top:80px}
       <div class="stage">
         <div class="coin-side">
           <div class="coins">
-            <div class="toss-frames" id="tossFrames" role="img" aria-label="龟壳摇钱，三枚铜钱落在案面上的循环演示"></div>
+            <div class="toss-frames" id="tossFrames" role="img" aria-label="龟壳摇钱，三枚铜钱落在案面上的循环演示"><div class="tf-layer" id="tfA"></div><div class="tf-layer" id="tfB"></div></div>
           </div>
           <div class="legend-line" aria-label="三枚铜钱定四象的规则">
             <span><i class="bar"></i>一背 少阳</span>
@@ -651,37 +652,49 @@ section[id]{scroll-margin-top:80px}
 
 <script>
 /*
- * 六爻摇卦帧动画 —— 48 帧雪碧图（8×6），15fps 循环；
- * 帧序对照 minghan 分支 LiuYaoDesk3DStage：摇壳 → 倾壳倒币 → 落桌回弹 → 停稳收势。
+ * 六爻摇卦帧动画 —— 团结引擎批处理录制的真实 3D 案面（minghan 分支 LiuYaoDesk3DStage）：
+ * 38 帧雪碧图（8×5），15fps 循环；按住摇壳 → 松手倒币 → 落桌停稳。
+ * 双层交叉淡化消除循环接缝；离屏暂停；减少动效时停静帧。
  */
 (function(){
-  var el = document.getElementById('tossFrames');
-  if (!el) return;
-  var TOTAL = 48, COLS = 8, ROWS = 6, FPS = 15;
+  var box = document.getElementById('tossFrames');
+  var A = document.getElementById('tfA');
+  var B = document.getElementById('tfB');
+  if (!box || !A || !B) return;
+  var TOTAL = 38, COLS = 8, ROWS = 5, FPS = 15;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var frame = 0, timer = null;
+  var frame = 0, showingA = true, timer = null;
 
-  function show(n){
-    el.style.backgroundPosition =
-      ((n % COLS) / (COLS - 1) * 100) + '% ' + (Math.floor(n / COLS) / (ROWS - 1) * 100) + '%';
+  function pos(n){
+    return ((n % COLS) / (COLS - 1) * 100) + '% ' + (Math.floor(n / COLS) / (ROWS - 1) * 100) + '%';
   }
-  function start(){
-    if (timer) return;
-    timer = setInterval(function(){ frame = (frame + 1) % TOTAL; show(frame); }, 1000 / FPS);
-  }
-  function stop(){ if (timer) { clearInterval(timer); timer = null; } }
+  function setFrame(el, n){ el.style.backgroundPosition = pos(n); }
 
-  show(0);
-  if (reduce.matches) { show(30); return; }
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){ entry.isIntersecting ? start() : stop(); });
-    }, { threshold: 0.2 }).observe(el);
-  } else {
-    start();
+  setFrame(A, 0); setFrame(B, 0);
+  B.style.opacity = 0;
+
+  function tick(){
+    frame = (frame + 1) % TOTAL;
+    if (frame === 0){
+      var inn = showingA ? B : A, out = showingA ? A : B;
+      setFrame(inn, 0);
+      inn.style.opacity = 1; out.style.opacity = 0;
+      showingA = !showingA;
+    } else {
+      setFrame(showingA ? A : B, frame);
+    }
   }
+  function start(){ if (!timer) timer = setInterval(tick, 1000 / FPS); }
+  function stop(){ if (timer){ clearInterval(timer); timer = null; } }
+
+  if (reduce.matches){ setFrame(A, 30); return; }
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      es.forEach(function(e){ e.isIntersecting ? start() : stop(); });
+    }, { threshold: 0.2 }).observe(box);
+  } else { start(); }
 })();
-</script>
+</script></script>
 
 <script src="assets/opencc-cn2t.js"></script>
 <script src="assets/zh-toggle.js"></script>
