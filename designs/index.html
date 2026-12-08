@@ -246,8 +246,8 @@ section[id]{scroll-margin-top:80px}
 .about .co-legal{margin-top:8px;font-size:13px;color:var(--ink-3);letter-spacing:1px}
 .about-copy p{color:var(--ink-2);font-size:15px;line-height:2;max-width:560px}
 .about-copy p + p{margin-top:16px}
-.about-facts{display:flex;flex-wrap:wrap;gap:18px 96px;align-items:flex-start;margin-top:44px;padding-top:26px;border-top:1px solid var(--rule)}
-.about-facts .fact{display:flex;flex-direction:column;gap:8px}
+.about-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start;margin-top:44px;padding-top:26px;border-top:1px solid var(--rule)}
+.about-facts .fact{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .about-facts .k{font-size:12px;line-height:1;letter-spacing:2px;color:var(--ink-3)}
 .about-facts .v{font-family:var(--serif);font-weight:600;font-size:17px;line-height:1.5;letter-spacing:1px;color:var(--ink)}
 
@@ -310,7 +310,7 @@ section[id]{scroll-margin-top:80px}
   .about-mark{width:46px;height:46px;border-radius:10px}
   .about .co{font-size:24px;letter-spacing:2px}
   .about-copy p{font-size:14px}
-  .about-facts{flex-direction:column;align-items:stretch;gap:0;margin-top:32px;padding-top:0;border-top:0}
+  .about-facts{grid-template-columns:1fr;gap:0;margin-top:32px;padding-top:0;border-top:0}
   .about-facts .fact{flex-direction:row;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--rule)}
   .about-facts .v{font-size:15px}
   .tools .ledger{padding:2px 22px}
