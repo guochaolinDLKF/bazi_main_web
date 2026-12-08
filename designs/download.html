@@ -75,6 +75,7 @@ img{display:block;max-width:100%}
 .btn.line{border:1px solid var(--ink);color:var(--ink)}
 .btn.line:hover{border-color:var(--jade);color:var(--jade)}
 .btn .sm{font-size:12px;opacity:.72;letter-spacing:0}
+.btn.soon{background:transparent;border:1px solid var(--rule);color:var(--ink-3);cursor:default}
 
 /* ---------- 区块通用 ---------- */
 .band{padding:84px 0}
@@ -95,14 +96,12 @@ img{display:block;max-width:100%}
 .p-card .spec{margin:20px 0 24px;font-size:13px;color:var(--ink-2);line-height:2.05;border-top:1px solid var(--rule);padding-top:15px}
 .p-card .spec b{color:var(--ink);font-weight:500}
 .p-card .btn{margin-top:auto;width:100%}
-.dl-qr{margin-top:20px;display:flex;align-items:center;gap:26px;border:1px solid var(--rule);border-radius:14px;background:var(--surface);padding:20px 26px}
-.dl-qr img{width:104px;height:auto;flex:none;border:1px solid var(--rule);border-radius:8px;padding:5px;background:#fff}
-.dl-qr .q-t{font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:1.5px}
-.dl-qr .q-d{margin-top:5px;font-size:13px;color:var(--ink-2);max-width:480px}
-.dl-qr .q-m{margin-top:7px;font-size:12px;color:var(--ink-3)}
-.dl-soon{margin-top:24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--ink-2)}
-.dl-soon .tag{border:1px solid var(--rule);border-radius:7px;padding:5px 13px;font-size:12.5px;color:var(--ink-3);background:var(--surface)}
-.dl-soon .tag b{color:var(--ink-2);font-weight:500;margin-right:6px}
+.p-card.soon .state{color:var(--ink-3)}
+.qr-card{grid-column:1/-1;flex-direction:row;align-items:center;gap:40px}
+.qr-card > div{flex:1;min-width:0}
+.qr-card .spec a{border-bottom:1px solid var(--rule)}
+.qr-card .spec a:hover{color:var(--jade)}
+.qr-img{width:124px;height:124px;flex:none;border:1px solid var(--rule);border-radius:10px;padding:6px;background:#fff}
 .dl-note{margin-top:20px;display:flex;gap:22px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2)}
 .dl-note span{display:inline-flex;align-items:center;gap:7px}
 .dl-note i{font-style:normal;color:var(--jade)}
@@ -134,8 +133,8 @@ img{display:block;max-width:100%}
   .head h2{font-size:25px}
   .head{margin-bottom:32px}
   .phone{width:264px}
-  .dl-qr{gap:18px;padding:18px 20px}
-  .dl-qr img{width:88px}
+  .qr-card{flex-direction:column;align-items:flex-start;gap:20px}
+  .qr-img{width:104px;height:104px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -151,7 +150,6 @@ img{display:block;max-width:100%}
 .dl-page .back{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-size:13.5px;color:var(--ink-2);border-bottom:1px solid var(--rule);padding-bottom:2px;transition:color .2s,border-color .2s}
 .dl-page .back:hover{color:var(--jade);border-color:var(--jade)}
 .dl-page .dl-grid{margin-top:8px}
-.dl-page .dl-qr{margin-top:20px}
 @media (max-width:960px){
   .dl-page .dl-head{padding:52px 0 40px}
   .dl-page .dl-head h1{font-size:31px}
@@ -171,7 +169,7 @@ img{display:block;max-width:100%}
       <span class="name">易德八字</span>
     </a>
     <nav>
-      <a href="index.html#depth">功能</a>
+      <a href="index.html#product">功能</a>
       <a href="index.html#doodle">涂鸦</a>
       <a href="index.html#liuyao">六爻</a>
       <a href="index.html#taohua">桃花</a>
@@ -193,7 +191,7 @@ img{display:block;max-width:100%}
     <div class="wrap">
       <div class="eyebrow">下载</div>
       <h1>三个入口，现在就能用。</h1>
-      <p>Android 与 Windows 装在设备上；网页版免安装，打开就能排。其余平台研发中。</p>
+      <p>Android 与 Windows 装在设备上；网页版免安装，打开就能排。iOS、macOS 与 HarmonyOS 正在研发，微信服务号同步更新动态。</p>
       <a class="back" href="index.html">← 回到首页</a>
     </div>
   </section>
@@ -222,20 +220,36 @@ img{display:block;max-width:100%}
           <div class="spec num">版本 <b>v1.0.12</b><br>大小 <b>无需安装</b><br>更新 <b>2026.12.04</b></div>
           <a class="btn pine" href="https://web.ydzz.cc/">打开网页版</a>
         </div>
-      </div>
-      <div class="dl-qr">
-        <img src="assets/qr-wechat.png" alt="易德八字微信服务号二维码" width="104" height="104">
-        <div>
-          <div class="q-t">微信服务号</div>
-          <p class="q-d">扫码关注，版本更新与排盘知识第一时间收到。</p>
-          <div class="q-m">微信「扫一扫」即可关注 · 或邮件联系 <span style="white-space:nowrap">ydzzcc@163.com</span></div>
+        <div class="p-card soon">
+          <div class="state">研发中</div>
+          <h3>iOS 版</h3>
+          <div class="for">iPhone 与 iPad</div>
+          <div class="spec">App 正在开发中。<br>上线后会在这里提供安装包。</div>
+          <span class="btn soon" aria-disabled="true">敬请期待</span>
         </div>
-      </div>
-      <div class="dl-soon">
-        <span>研发中</span>
-        <span class="tag"><b>iOS</b>敬请期待</span>
-        <span class="tag"><b>macOS</b>敬请期待</span>
-        <span class="tag"><b>HarmonyOS</b>敬请期待</span>
+        <div class="p-card soon">
+          <div class="state">研发中</div>
+          <h3>macOS 版</h3>
+          <div class="for">Mac 桌面客户端</div>
+          <div class="spec">桌面端正在开发中。<br>上线后会在这里提供安装包。</div>
+          <span class="btn soon" aria-disabled="true">敬请期待</span>
+        </div>
+        <div class="p-card soon">
+          <div class="state">研发中</div>
+          <h3>HarmonyOS 版</h3>
+          <div class="for">华为鸿蒙设备</div>
+          <div class="spec">鸿蒙版正在开发中。<br>上线后会在这里提供安装包。</div>
+          <span class="btn soon" aria-disabled="true">敬请期待</span>
+        </div>
+        <div class="p-card qr-card">
+          <div>
+            <div class="state">关注</div>
+            <h3>微信服务号</h3>
+            <div class="for">版本更新与排盘知识，第一时间收到</div>
+            <div class="spec">微信「扫一扫」即可关注。也可以邮件联系 <a href="mailto:ydzzcc@163.com">ydzzcc@163.com</a>。</div>
+          </div>
+          <img class="qr-img" src="assets/qr-wechat.png" alt="易德八字微信服务号二维码">
+        </div>
       </div>
       <div class="dl-note">
         <span><i>✓</i>覆盖安装即可更新</span>
