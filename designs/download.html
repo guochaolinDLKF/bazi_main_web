@@ -103,11 +103,15 @@ img{display:block;max-width:100%}
 
 /* ---------- 页脚 ---------- */
 .site-foot{background:var(--pine-2);color:rgba(255,255,255,.62);padding:52px 0 40px}
-.site-foot .row{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.site-foot .row{display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
 .site-foot .f-brand{display:flex;align-items:center;gap:11px;color:#fff}
 .site-foot .f-brand img{width:30px;height:30px;border-radius:8px}
 .site-foot .f-brand .name{font-family:var(--serif);font-size:16px;letter-spacing:1.5px;font-weight:600}
 .site-foot .f-brand small{display:block;font-family:var(--sans);font-weight:400;font-size:11px;color:rgba(255,255,255,.4);letter-spacing:1.5px;margin-top:3px}
+.site-foot .f-contact{display:flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.3px}
+.site-foot .f-contact span{font-size:11.5px;color:rgba(255,255,255,.4);letter-spacing:2px}
+.site-foot .f-contact a{transition:color .2s}
+.site-foot .f-contact a:hover{color:#fff}
 .site-foot .f-links{display:flex;gap:24px;font-size:12.5px;align-items:flex-start}
 .site-foot .f-links a:hover{color:#fff}
 .site-foot .f-legal{margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:11.5px;color:rgba(255,255,255,.36);letter-spacing:.3px}
@@ -244,6 +248,10 @@ img{display:block;max-width:100%}
       <div class="f-brand">
         <img src="assets/icon.png" alt="易德八字">
         <span><span class="name">易德八字</span><small>专业八字排盘 · 真太阳时校正</small></span>
+      </div>
+      <div class="f-contact">
+        <span>邮箱</span>
+        <a href="mailto:ydzzcc@163.com">ydzzcc@163.com</a>
       </div>
       <div class="f-links">
         <a href="../bazi_web/public/about/privacy.html">隐私政策</a>
