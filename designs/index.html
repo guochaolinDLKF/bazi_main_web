@@ -75,23 +75,54 @@ section[id]{scroll-margin-top:80px}
 .btn.line:hover{border-color:var(--jade);color:var(--jade-2)}
 .btn .sm{font-size:12px;opacity:.72;letter-spacing:0}
 
-/* ---------- 首屏：纯色深绿，「易德」二字压底 ---------- */
+/* ---------- 首屏：一句话介绍 + 三种读法，一部手机 ---------- */
 .hero{position:relative;overflow:hidden;background:var(--pine-2);padding:0}
 .hero .mark{position:absolute;right:3%;top:50%;transform:translateY(-52%);writing-mode:vertical-rl;font-family:var(--serif);font-weight:600;font-size:260px;line-height:1;letter-spacing:14px;color:rgba(255,255,255,.08);pointer-events:none;user-select:none}
-.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding-top:88px;padding-bottom:72px}
-.hero h1{font-family:var(--serif);font-weight:600;font-size:58px;line-height:1.36;letter-spacing:3px;color:#fff}
-.hero .lede{margin-top:24px;color:rgba(255,255,255,.78);font-size:16px;max-width:500px;line-height:1.95}
-.hero .feats{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:36px;max-width:560px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);border-radius:12px;overflow:hidden}
-.hero .feat{background:var(--pine-2);padding:18px 20px}
-.hero .feat b{display:block;font-family:var(--serif);font-weight:600;font-size:16px;color:#fff;letter-spacing:1px;margin-bottom:7px}
-.hero .feat span{display:block;font-size:13px;color:rgba(255,255,255,.66);line-height:1.7}
-.hero .free{margin-top:18px;display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,.7);border:1px solid rgba(127,214,155,.35);background:rgba(127,214,155,.08);border-radius:999px;padding:8px 18px}
-.hero .free b{color:#7FD69B;font-weight:600;letter-spacing:.5px}
-.hero .more{margin-top:16px;font-size:12.5px;color:rgba(255,255,255,.58);letter-spacing:.4px;line-height:1.8}
-.hero .more b{font-weight:500;color:rgba(255,255,255,.82);letter-spacing:2px;margin-right:10px}
-.hero-visual{position:relative;display:flex;flex-direction:column;align-items:center}
-.hero-visual .cap{margin-top:18px;font-size:12.5px;color:rgba(255,255,255,.66);letter-spacing:.5px}
-.hero .phone{box-shadow:0 30px 80px rgba(0,0,0,.5);border-color:#0A1714}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.06fr .94fr;grid-template-areas:"copy visual";column-gap:64px;padding-top:76px;padding-bottom:64px;align-items:start}
+.hero-copy{grid-area:copy}
+.hero-depth{margin-top:40px;border-top:1px solid rgba(255,255,255,.12);padding-top:36px}
+.hero-visual{grid-area:visual;display:flex;flex-direction:column;align-items:center;align-self:center;justify-self:center;padding-top:6px}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:56px;line-height:1.36;letter-spacing:3px;color:#fff}
+.hero .lede{margin-top:20px;color:rgba(255,255,255,.78);font-size:16px;max-width:560px;line-height:1.95}
+
+/* 三种读法：同一部手机，切换三层深度 */
+.hero input[type=radio]{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.depth-head h2{font-family:var(--serif);font-weight:600;font-size:23px;letter-spacing:1.5px;color:#fff;line-height:1.5}
+.hero .tabs{display:inline-flex;max-width:100%;margin-top:20px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:rgba(255,255,255,.05);padding:4px}
+.hero .tabs label{flex:1;text-align:center;min-width:96px;padding:8px 14px;font-size:13.5px;color:rgba(255,255,255,.7);border-radius:7px;cursor:pointer;letter-spacing:.5px;user-select:none;transition:.2s;white-space:nowrap}
+.hero .tabs label:hover{color:#fff}
+#d1:checked ~ .hero-copy .tabs label[for=d1],
+#d2:checked ~ .hero-copy .tabs label[for=d2],
+#d3:checked ~ .hero-copy .tabs label[for=d3]{background:#fff;color:var(--pine);font-weight:500}
+#d1:focus-visible ~ .hero-copy .tabs label[for=d1],
+#d2:focus-visible ~ .hero-copy .tabs label[for=d2],
+#d3:focus-visible ~ .hero-copy .tabs label[for=d3]{outline:2px solid #7FD69B;outline-offset:2px}
+.modes{min-height:212px;margin-top:18px}
+.mode{display:none}
+#d1:checked ~ .hero-copy .m1,
+#d2:checked ~ .hero-copy .m2,
+#d3:checked ~ .hero-copy .m3{display:block}
+.mode p{color:rgba(255,255,255,.72);font-size:14px;max-width:460px;line-height:1.9}
+.mode p b{color:rgba(255,255,255,.92);font-weight:500}
+.mode p .hl{color:#7FD69B;font-weight:600}
+.mode ul{list-style:none;margin-top:14px;border-top:1px solid rgba(255,255,255,.12);max-width:480px}
+.mode li{padding:9px 0 9px 20px;border-bottom:1px solid rgba(255,255,255,.12);font-size:13.5px;color:rgba(255,255,255,.64);position:relative;line-height:1.75}
+.mode li::before{content:'';position:absolute;left:2px;top:18px;width:5px;height:5px;border-radius:50%;background:#7FD69B}
+.mode li b{color:rgba(255,255,255,.92);font-weight:500}
+.hero-visual .caps{margin-top:16px;min-height:20px}
+.hero-visual .cap{display:none;font-size:12.5px;color:rgba(255,255,255,.62);letter-spacing:.5px}
+#d1:checked ~ .hero-visual .c1,
+#d2:checked ~ .hero-visual .c2,
+#d3:checked ~ .hero-visual .c3{display:block}
+.hero-visual .vlegend{display:flex;align-items:center;justify-content:center;gap:6px 12px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;color:rgba(255,255,255,.5)}
+.hero-visual .vlegend span{display:inline-flex;align-items:center;gap:5px;color:rgba(255,255,255,.68)}
+.hero-visual .vlegend i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.hero-visual .vlegend em{font-style:normal}
+.hero .phone{box-shadow:0 30px 80px rgba(0,0,0,.5);border-color:#0A1714;width:320px}
+.phone .crop .simg{opacity:0;transition:opacity .28s ease}
+#d1:checked ~ .hero-visual .s1,
+#d2:checked ~ .hero-visual .s2,
+#d3:checked ~ .hero-visual .s3{opacity:1}
 
 /* ---------- 手机框（截图裁切沿用已校准参数） ---------- */
 .phone{width:292px;border-radius:32px;overflow:hidden;background:var(--pine);border:5px solid #10231E;box-shadow:0 26px 60px rgba(4,62,56,.16)}
@@ -113,46 +144,7 @@ section[id]{scroll-margin-top:80px}
 /* ---------- 受众指引：无底色小字 ---------- */
 .who{display:inline-block;font-size:12.5px;letter-spacing:1px;color:var(--jade-2)}
 
-/* ---------- 首屏内：时间校正 ---------- */
-.hero .hproof{display:block;position:relative;border-top:1px solid rgba(255,255,255,.12);padding-top:48px;padding-bottom:84px;text-align:center}
-.hero .hproof h2{font-family:var(--serif);font-weight:600;font-size:24px;letter-spacing:2px;line-height:1.5;color:#fff}
-.hero .hproof .eq{display:flex;align-items:flex-end;justify-content:center;flex-wrap:wrap;gap:0;margin-top:24px}
-.hero .hproof .term{padding:0 22px;text-align:center}
-.hero .hproof .lab{font-size:12px;color:rgba(255,255,255,.5);letter-spacing:1px}
-.hero .hproof .val{font-family:var(--serif);font-weight:600;font-size:32px;line-height:1.5;letter-spacing:1px;color:#fff;font-variant-numeric:tabular-nums}
-.hero .hproof .val small{font-family:var(--sans);font-weight:400;font-size:14px;color:rgba(255,255,255,.6);margin-left:2px}
-.hero .hproof .term.hit .val{color:#7FD69B}
-.hero .hproof .op{padding-bottom:14px;font-size:20px;color:rgba(255,255,255,.45);font-family:var(--serif)}
-.hero .hproof .hp-note{margin-top:22px;font-size:13px;color:rgba(255,255,255,.6)}
-.hero .hproof .hp-note b{color:#7FD69B;font-weight:500}
 
-/* ---------- 深度切换器 ---------- */
-.depth{position:relative}
-.depth input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-.tabs{display:flex;justify-content:center;gap:0;margin:0 auto 40px;max-width:520px;border:1px solid var(--rule);border-radius:10px;background:var(--surface);padding:4px}
-.tabs label{flex:1;text-align:center;padding:9px 6px;font-size:14px;color:var(--ink-2);border-radius:7px;cursor:pointer;transition:.2s;letter-spacing:.5px;user-select:none}
-.tabs label:hover{color:var(--ink)}
-.pane{display:none;grid-template-columns:.86fr 1.14fr;gap:60px;align-items:center;max-width:940px;margin:0 auto}
-.pane .shot{display:flex;justify-content:center}
-.pane h3{font-family:var(--serif);font-weight:600;font-size:24px;letter-spacing:1.5px;margin:14px 0 14px;line-height:1.5}
-.pane p{color:var(--ink-2);font-size:14px;max-width:420px}
-.pane ul{list-style:none;margin-top:20px;border-top:1px solid var(--rule)}
-.pane li{padding:11px 0 11px 22px;border-bottom:1px solid var(--rule);font-size:13.5px;color:var(--ink-2);position:relative}
-.pane li::before{content:'';position:absolute;left:4px;top:20px;width:5px;height:5px;border-radius:50%;background:var(--jade)}
-.pane li b{color:var(--ink);font-weight:500}
-#d1:checked~.tabs label[for=d1],
-#d2:checked~.tabs label[for=d2],
-#d3:checked~.tabs label[for=d3]{background:var(--pine);color:#fff}
-#d1:checked~.panes .p1,
-#d2:checked~.panes .p2,
-#d3:checked~.panes .p3{display:grid}
-#d1:focus-visible~.tabs label[for=d1],
-#d2:focus-visible~.tabs label[for=d2],
-#d3:focus-visible~.tabs label[for=d3]{outline:2px solid var(--jade);outline-offset:2px}
-.legend{margin-top:40px;padding-top:22px;border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-3)}
-.legend span{display:inline-flex;align-items:center;gap:6px;color:var(--ink-2)}
-.legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
-.legend em{font-style:normal;color:var(--ink-3)}
 
 /* ---------- 六爻：3D 摇卦（纯色沉浸） ---------- */
 .liuyao{position:relative;overflow:hidden;background:var(--pine-2);color:#fff;padding:96px 0}
@@ -247,26 +239,29 @@ section[id]{scroll-margin-top:80px}
 .tools .row .note{margin-top:6px;font-size:12.5px;color:var(--ink-3)}
 
 /* ---------- 关于 ---------- */
-.about .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:start}
-.about .co{font-family:var(--serif);font-weight:600;font-size:34px;letter-spacing:3px;line-height:1.4}
-.about .co-legal{margin-top:10px;font-size:13px;color:var(--ink-3);letter-spacing:1px}
-.about p{margin-top:22px;color:var(--ink-2);font-size:14.5px;max-width:520px}
-.about .contact{margin:0;background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:4px 30px}
-.about .c-item{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:baseline;padding:20px 0}
-.about .c-item + .c-item{border-top:1px solid var(--rule)}
-.about dt{font-size:12.5px;letter-spacing:2px;color:var(--ink-3)}
-.about dd{margin:0;font-size:14.5px;color:var(--ink);line-height:1.75;overflow-wrap:anywhere}
-.about dd .nb{white-space:nowrap}
-.about dd a{border-bottom:1px solid var(--rule);padding-bottom:1px;transition:color .2s,border-color .2s}
-.about dd a:hover{color:var(--jade-2);border-color:var(--jade-2)}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.about-head{display:flex;align-items:center;gap:18px}
+.about-mark{width:54px;height:54px;border-radius:12px;box-shadow:0 10px 26px rgba(4,62,56,.16)}
+.about .co{font-family:var(--serif);font-weight:600;font-size:32px;letter-spacing:3px;line-height:1.3}
+.about .co-legal{margin-top:8px;font-size:13px;color:var(--ink-3);letter-spacing:1px}
+.about-copy p{color:var(--ink-2);font-size:15px;line-height:2;max-width:560px}
+.about-copy p + p{margin-top:16px}
+.about-facts{display:flex;flex-wrap:wrap;gap:18px 96px;align-items:flex-start;margin-top:44px;padding-top:26px;border-top:1px solid var(--rule)}
+.about-facts .fact{display:flex;flex-direction:column;gap:8px}
+.about-facts .k{font-size:12px;line-height:1;letter-spacing:2px;color:var(--ink-3)}
+.about-facts .v{font-family:var(--serif);font-weight:600;font-size:17px;line-height:1.5;letter-spacing:1px;color:var(--ink)}
 
 /* ---------- 页脚 ---------- */
 .site-foot{background:var(--pine-2);color:rgba(255,255,255,.66);padding:52px 0 40px}
-.site-foot .row{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.site-foot .row{display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
 .site-foot .f-brand{display:flex;align-items:center;gap:11px;color:#fff}
 .site-foot .f-brand img{width:30px;height:30px;border-radius:8px}
 .site-foot .f-brand .name{font-family:var(--serif);font-size:16px;letter-spacing:1.5px;font-weight:600}
 .site-foot .f-brand small{display:block;font-family:var(--sans);font-weight:400;font-size:11px;color:rgba(255,255,255,.55);letter-spacing:1.5px;margin-top:3px}
+.site-foot .f-contact{display:flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.3px}
+.site-foot .f-contact span{font-size:11.5px;color:rgba(255,255,255,.45);letter-spacing:2px}
+.site-foot .f-contact a{transition:color .2s}
+.site-foot .f-contact a:hover{color:#fff}
 .site-foot .f-links{display:flex;gap:24px;font-size:12.5px;align-items:flex-start}
 .site-foot .f-links a:hover{color:#fff}
 .site-foot .f-legal{margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:11.5px;color:rgba(255,255,255,.55);letter-spacing:.3px}
@@ -275,12 +270,11 @@ section[id]{scroll-margin-top:80px}
 
 /* ---------- 响应式 ---------- */
 @media (max-width:960px){
-  .hero .wrap{grid-template-columns:1fr;gap:48px;padding-top:64px;padding-bottom:72px}
-  .hero .hproof{padding-top:42px;padding-bottom:68px}
+  .hero-grid{grid-template-columns:1fr;grid-template-areas:"copy" "visual";row-gap:32px;padding-top:56px;padding-bottom:44px}
   .hero h1{font-size:44px}
   .hero .mark{right:-4%;top:auto;bottom:-4%;transform:none;font-size:190px}
-  .pane{grid-template-columns:1fr;gap:34px}
-  .pane .shot{order:2}
+  .hero-visual{justify-self:center;margin-top:4px}
+  .modes{min-height:0}
   .liuyao .stage{grid-template-columns:1fr;gap:40px}
   .liuyao .coins{height:250px}
   .liuyao .coins .c1{transform:translate(-92px,-28px) rotate(-14deg)}
@@ -289,34 +283,37 @@ section[id]{scroll-margin-top:80px}
   .peach .wrap,.doodle .wrap{grid-template-columns:1fr;gap:40px}
   .peach .shot,.doodle .shot{order:2}
   .tools .row{grid-template-columns:1fr;gap:8px;padding:20px 0}
-  .about .wrap{grid-template-columns:1fr;gap:32px}
+  .about-grid{grid-template-columns:1fr;gap:30px}
   .about .co{font-size:29px}
 }
 @media (max-width:640px){
   .wrap{padding:0 20px}
   .nav nav{display:none}
-  .hero .wrap{padding-top:48px;padding-bottom:56px}
+  .hero-grid{padding-top:44px;padding-bottom:40px;row-gap:30px}
   .hero h1{font-size:34px;letter-spacing:2px}
-  .hero .lede{font-size:15px}
-  .hero .feats{grid-template-columns:1fr}
-  .hero .feat{padding:14px 18px}
+  .hero .lede{font-size:15px;margin-top:16px}
   .hero .mark{font-size:150px;right:-8%}
   .band{padding:60px 0}
   .head h2{font-size:25px}
   .head{margin-bottom:32px}
   .phone{width:264px}
   .phone.auto{width:280px}
-  .hero .hproof{padding-top:38px;padding-bottom:60px}
-  .hero .hproof h2{font-size:20px}
-  .hero .hproof .term{padding:0 10px}
-  .hero .hproof .val{font-size:23px}
-  .hero .hproof .op{padding-bottom:10px;font-size:17px}
-  .tabs label{font-size:13px;padding:9px 2px}
-  .pane h3{font-size:21px}
+  .hero .phone{width:264px}
+  .hero .tabs{display:flex;width:100%;margin-top:18px}
+  .hero .tabs label{flex:1;min-width:0;padding:8px 4px;font-size:13px}
+  .depth-head h2{font-size:19px}
+  .modes{margin-top:14px;min-height:0}
+  .mode p{font-size:13.5px}
+  .mode li{font-size:13px}
+  .hero-visual .vlegend{gap:5px 10px;font-size:11px}
+  .about-grid{gap:24px}
+  .about-mark{width:46px;height:46px;border-radius:10px}
+  .about .co{font-size:24px;letter-spacing:2px}
+  .about-copy p{font-size:14px}
+  .about-facts{flex-direction:column;align-items:stretch;gap:0;margin-top:32px;padding-top:0;border-top:0}
+  .about-facts .fact{flex-direction:row;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--rule)}
+  .about-facts .v{font-size:15px}
   .tools .ledger{padding:2px 22px}
-  .about .contact{padding:2px 22px}
-  .about .c-item{grid-template-columns:48px 1fr;gap:14px;padding:17px 0}
-  .about dd{font-size:14px}
   .liuyao{padding:64px 0}
   .liuyao .coins img{width:84px;height:84px}
   .liuyao .legend-line{gap:6px 14px}
@@ -338,7 +335,7 @@ section[id]{scroll-margin-top:80px}
       <span class="name">易德八字</span>
     </a>
     <nav>
-      <a href="#depth">排盘</a>
+      <a href="#product">产品</a>
       <a href="#doodle">涂鸦</a>
       <a href="#liuyao">六爻</a>
       <a href="#taohua">桃花运势</a>
@@ -356,66 +353,33 @@ section[id]{scroll-margin-top:80px}
 
 <main id="top">
 
-  <!-- 首屏：只讲八字，时间校正并入 -->
-  <section class="hero">
+  <!-- 首屏：产品介绍 · 时间校正 · 三种读法，合为一体 -->
+  <section class="hero" id="product">
     <div class="mark" aria-hidden="true">易德</div>
-    <div class="wrap">
-      <div>
-        <h1>排得准<br>才读得深</h1>
-        <p class="lede">真太阳时校正到分，四柱一路排到流日流时。神煞十神逐条讲透，起运交运精确到分。</p>
-        <div class="feats">
-          <div class="feat"><b>八字专业排盘</b><span>真太阳时校正到分，四柱、藏干、十神一屏排清</span></div>
-          <div class="feat"><b>大运流年五级联动</b><span>大运、流年、流月、流日、流时逐层展开</span></div>
-          <div class="feat"><b>神煞十神详解</b><span>每个术语都能点开：什么意思、怎么查、应什么事</span></div>
-          <div class="feat"><b>八字合盘</b><span>两人四柱并排推演，合与不合、怎么相处，都给出依据</span></div>
-        </div>
-        <div class="free"><b>流日 · 流时免费</b><span>其他 App 收费的两层，这里直接开放</span></div>
-        <p class="more"><b>还有</b>涂鸦黑板 · 择吉黄历 · 分享与存档</p>
-      </div>
-      <div class="hero-visual">
-        <div class="phone"><div class="crop"><img src="assets/shot-1.png" alt="易德八字基本排盘界面：四柱、藏干、十神与五行旺衰"></div></div>
-        <div class="cap">基本排盘 · 真太阳时已校正</div>
-      </div>
-    </div>
-    <div class="wrap hproof">
-      <h2>时间先校正，再排盘。</h2>
-      <div class="eq">
-        <div class="term"><div class="lab">钟表时间</div><div class="val">09:30</div></div>
-        <div class="op">−</div>
-        <div class="term"><div class="lab">经度校正</div><div class="val">14<small>分</small></div></div>
-        <div class="op">+</div>
-        <div class="term"><div class="lab">均时差</div><div class="val">3<small>分</small></div></div>
-        <div class="op">=</div>
-        <div class="term hit"><div class="lab">真太阳时</div><div class="val">09:19</div></div>
-      </div>
-      <div class="hp-note">出生地北京 · 立夏后第 12 天 · 月柱 <b>辛巳</b>。节气交接按分钟计，不按钟点。</div>
-    </div>
-  </section>
-
-  <!-- 核心：一张盘，三种读法 -->
-  <section class="band depth" id="depth">
-    <div class="wrap">
-      <div class="head center">
-        <h2>一张盘，三种读法。</h2>
-        <p class="desc">同一个命例，同一套数据。读得浅还是读得深，由你决定。</p>
-      </div>
-
+    <div class="wrap hero-grid">
       <input type="radio" name="depth" id="d1" checked>
       <input type="radio" name="depth" id="d2">
       <input type="radio" name="depth" id="d3">
 
-      <div class="tabs" role="radiogroup" aria-label="查看深度">
-        <label for="d1">基本排盘</label>
-        <label for="d2">专业排盘</label>
-        <label for="d3">断事笔记</label>
+      <div class="hero-copy">
+      <div class="hero-intro">
+        <h1>排得准<br>才读得深</h1>
+        <p class="lede">四柱一路排到流日流时。神煞十神逐条讲透，起运交运精确到分。</p>
       </div>
 
-      <div class="panes">
-        <div class="pane p1">
-          <div class="shot"><div class="phone"><div class="crop"><img src="assets/shot-1.png" alt="基本排盘界面"></div></div></div>
-          <div>
-            <span class="who">第一次排盘，从这里开始</span>
-            <h3>四柱、藏干、十神，一屏排清</h3>
+      <div class="hero-depth">
+        <div class="depth-head">
+          <h2>一张盘 三种读法</h2>
+        </div>
+
+        <div class="tabs">
+          <label for="d1">基本排盘</label>
+          <label for="d2">专业排盘</label>
+          <label for="d3">断事笔记</label>
+        </div>
+
+        <div class="modes">
+          <div class="mode m1">
             <p>输入出生时间，该有的都在这一页。不必翻书，也不必先学会术语。</p>
             <ul>
               <li><b>五行旺衰</b>一眼可见：水旺、木相、金休、土囚、火死</li>
@@ -423,27 +387,15 @@ section[id]{scroll-margin-top:80px}
               <li><b>神煞逐条详解</b>，含义与吉凶影响讲透；其余术语点开也有解释</li>
             </ul>
           </div>
-        </div>
-
-        <div class="pane p2">
-          <div class="shot"><div class="phone"><div class="crop"><img src="assets/shot-2.png" alt="专业排盘界面：大运、流年、流月五级联动"></div></div></div>
-          <div>
-            <span class="who">要往深里推的时候</span>
-            <h3>大运流年，五级联动</h3>
-            <p>同一张盘展开一层，岁运的走势才看得见。切换随时，命例不变。</p>
+          <div class="mode m2">
+            <p>大运、流年、流月、流日、流时，五层岁运<b class="hl">全部免费</b>。<br>同一张盘逐层推演，不用解锁任何一层。</p>
             <ul>
-              <li><b>流日、流时免费开放</b>：其他 App 收费的两层，这里直接用</li>
-              <li><b>流年、流月</b>同屏逐层展开，重要日子提前推演</li>
+              <li><b>五级联动</b>逐层展开，切换随时，命例不变</li>
+              <li><b>流年、流月</b>同屏排布，重要日子提前推演</li>
               <li><b>起运交运</b>精确到分，逢癸、虎年小满交大运写清楚</li>
             </ul>
           </div>
-        </div>
-
-        <div class="pane p3">
-          <div class="shot"><div class="phone"><div class="crop"><img src="assets/shot-5.png" alt="断事笔记界面：吉凶事件逐条记录"></div></div></div>
-          <div>
-            <span class="who">把判断留下来</span>
-            <h3>断过的事，回头能验</h3>
+          <div class="mode m3">
             <p>排盘是一次的，经验是长期的。每条判断都记在命例里，应验与否回头可查。</p>
             <ul>
               <li><b>吉凶事件逐条记录</b>，标注应验与否</li>
@@ -453,14 +405,27 @@ section[id]{scroll-margin-top:80px}
           </div>
         </div>
       </div>
+      </div>
 
-      <div class="legend">
-        <em>盘里的颜色对应五行：</em>
-        <span><i style="background:var(--wood)"></i>木</span>
-        <span><i style="background:var(--fire)"></i>火</span>
-        <span><i style="background:var(--earth)"></i>土</span>
-        <span><i style="background:var(--metal)"></i>金</span>
-        <span><i style="background:var(--water)"></i>水</span>
+      <div class="hero-visual">
+        <div class="phone"><div class="crop">
+          <img class="simg s1" src="assets/shot-1.png" alt="基本排盘界面：四柱、藏干、十神与五行旺衰">
+          <img class="simg s2" src="assets/shot-2.png" alt="专业排盘界面：大运、流年、流月五级联动">
+          <img class="simg s3" src="assets/shot-5.png" alt="断事笔记界面：吉凶事件逐条记录，标注应验">
+        </div></div>
+        <div class="caps">
+          <span class="cap c1">基本排盘 · 四柱藏干十神</span>
+          <span class="cap c2">专业排盘 · 五级岁运全免费</span>
+          <span class="cap c3">断事笔记 · 应验回头可查</span>
+        </div>
+        <div class="vlegend" aria-label="盘内颜色对应五行">
+          <em>盘色对应五行</em>
+          <span><i style="background:var(--wood)"></i>木</span>
+          <span><i style="background:var(--fire)"></i>火</span>
+          <span><i style="background:var(--earth)"></i>土</span>
+          <span><i style="background:var(--metal)"></i>金</span>
+          <span><i style="background:var(--water)"></i>水</span>
+        </div>
       </div>
     </div>
   </section>
@@ -494,7 +459,7 @@ section[id]{scroll-margin-top:80px}
         <div class="cap">笔画为示意 · 工具条按真实预制体 1:1 复原</div>
       </div>
       <div>
-        <h2>盘面之上，<br>还有一块黑板。</h2>
+        <h2>盘面之上<br>还有一块黑板</h2>
         <p class="desc">推演到一半，想圈一处、连一条线、写个记号——直接在当前界面上画。涂鸦层叠在排盘之上，不打断你看盘的视线。</p>
         <ul>
           <li><b>红、绿、蓝三色笔</b>，三档笔粗，笔画圆润，选中的笔色放大提示</li>
@@ -510,7 +475,7 @@ section[id]{scroll-margin-top:80px}
   <section class="liuyao" id="liuyao">
     <div class="wrap">
       <div class="head center">
-        <h2>三枚铜钱，落在真的桌面上。</h2>
+        <h2>三枚铜钱 落在真的桌面上</h2>
         <p class="desc">真实重力、真实碰撞，停稳才读阴阳；四象、装卦、动变，皆有规则。</p>
       </div>
       <div class="stage">
@@ -548,7 +513,7 @@ section[id]{scroll-margin-top:80px}
     <div class="wrap">
       <div>
         <span class="who">把桃花排进日历</span>
-        <h2>哪年哪月，<br>桃花最旺。</h2>
+        <h2>哪年哪月<br>桃花最旺</h2>
         <p class="desc">按大运、流年、流月、流日、流时逐层加权，算出未来 3 年与 30 天的缘分指数。</p>
         <div class="topics">
           <span class="on">未来 3 年</span><span>未来 30 天</span>
@@ -592,7 +557,7 @@ section[id]{scroll-margin-top:80px}
   <section class="band tools">
     <div class="wrap">
       <div class="head center">
-        <h2>还有几件顺手的事。</h2>
+        <h2>还有几件顺手的事</h2>
         <p class="desc">不占主流程，但用得上的时候都在。</p>
       </div>
       <div class="ledger">
@@ -624,15 +589,24 @@ section[id]{scroll-margin-top:80px}
   <!-- 关于 -->
   <section class="band white about" id="about">
     <div class="wrap">
-      <div>
-        <div class="co">易德自在</div>
-        <div class="co-legal">易德自在（北京）文化科技有限公司</div>
-        <p>2025 年注册于北京，专注传统命理与数字工具的结合。核心产品《易德八字》以真太阳时与系统化命理逻辑为基础，为专业命理师与研究者提供排盘、推演与命例管理工具。</p>
+      <div class="about-grid">
+        <div class="about-head">
+          <img class="about-mark" src="assets/icon.png" alt="易德图标">
+          <div>
+            <div class="co">易德自在</div>
+            <div class="co-legal">易德自在（北京）文化科技有限公司</div>
+          </div>
+        </div>
+        <div class="about-copy">
+          <p>2025 年注册于北京，专注传统命理与数字工具的结合。</p>
+          <p>核心产品《易德》以真太阳时与系统化命理逻辑为基础。专业命理师在这里排盘、推演、沉淀命例；第一次排盘的人，也能从一张盘开始读懂自己的八字。</p>
+        </div>
       </div>
-      <dl class="contact">
-        <div class="c-item"><dt>地址</dt><dd><span>北京市朝阳区东三环南路98号</span><span class="nb">1幢14层1707</span></dd></div>
-        <div class="c-item"><dt>邮箱</dt><dd><a href="mailto:ydzzcc@163.com">ydzzcc@163.com</a></dd></div>
-      </dl>
+      <div class="about-facts">
+        <div class="fact"><span class="k">成立</span><span class="v">2025 年 · 北京</span></div>
+        <div class="fact"><span class="k">产品</span><span class="v">易德</span></div>
+        <div class="fact"><span class="k">面向</span><span class="v">专业命理师与普通大众</span></div>
+      </div>
     </div>
   </section>
 
@@ -644,6 +618,10 @@ section[id]{scroll-margin-top:80px}
       <div class="f-brand">
         <img src="assets/icon.png" alt="易德八字">
         <span><span class="name">易德八字</span><small>专业八字排盘 · 真太阳时校正</small></span>
+      </div>
+      <div class="f-contact">
+        <span>邮箱</span>
+        <a href="mailto:ydzzcc@163.com">ydzzcc@163.com</a>
       </div>
       <div class="f-links">
         <a href="../bazi_web/public/about/privacy.html">隐私政策</a>
