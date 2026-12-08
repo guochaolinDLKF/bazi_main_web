@@ -246,9 +246,10 @@ section[id]{scroll-margin-top:80px}
 .about .co-legal{margin-top:8px;font-size:13px;color:var(--ink-3);letter-spacing:1px}
 .about-copy p{color:var(--ink-2);font-size:15px;line-height:2;max-width:560px}
 .about-copy p + p{margin-top:16px}
-.about-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px;padding-top:26px;border-top:1px solid var(--rule)}
-.about-facts dt{font-size:12px;letter-spacing:2px;color:var(--ink-3);margin:0}
-.about-facts dd{margin:8px 0 0;font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:1px;color:var(--ink)}
+.about-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start;margin-top:44px;padding-top:26px;border-top:1px solid var(--rule)}
+.about-facts .fact{display:flex;flex-direction:column;gap:8px}
+.about-facts .k{font-size:12px;line-height:1;letter-spacing:2px;color:var(--ink-3)}
+.about-facts .v{font-family:var(--serif);font-weight:600;font-size:17px;line-height:1.5;letter-spacing:1px;color:var(--ink)}
 
 /* ---------- 页脚 ---------- */
 .site-foot{background:var(--pine-2);color:rgba(255,255,255,.66);padding:52px 0 40px}
@@ -310,8 +311,8 @@ section[id]{scroll-margin-top:80px}
   .about .co{font-size:24px;letter-spacing:2px}
   .about-copy p{font-size:14px}
   .about-facts{grid-template-columns:1fr;gap:0;margin-top:32px;padding-top:0;border-top:0}
-  .about-facts div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--rule)}
-  .about-facts dd{margin:0;font-size:15px}
+  .about-facts .fact{flex-direction:row;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--rule)}
+  .about-facts .v{font-size:15px}
   .tools .ledger{padding:2px 22px}
   .liuyao{padding:64px 0}
   .liuyao .coins img{width:84px;height:84px}
@@ -601,11 +602,11 @@ section[id]{scroll-margin-top:80px}
           <p>核心产品《易德》以真太阳时与系统化命理逻辑为基础。专业命理师在这里排盘、推演、沉淀命例；第一次排盘的人，也能从一张盘开始读懂自己的八字。</p>
         </div>
       </div>
-      <dl class="about-facts">
-        <div><dt>成立</dt><dd>2025 年 · 北京</dd></div>
-        <div><dt>产品</dt><dd>易德</dd></div>
-        <div><dt>面向</dt><dd>专业命理师与普通大众</dd></div>
-      </dl>
+      <div class="about-facts">
+        <div class="fact"><span class="k">成立</span><span class="v">2025 年 · 北京</span></div>
+        <div class="fact"><span class="k">产品</span><span class="v">易德</span></div>
+        <div class="fact"><span class="k">面向</span><span class="v">专业命理师与普通大众</span></div>
+      </div>
     </div>
   </section>
 
