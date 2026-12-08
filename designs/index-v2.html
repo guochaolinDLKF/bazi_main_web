@@ -83,7 +83,7 @@ section[id]{scroll-margin-top:80px}
 .hero-depth{margin-top:40px;border-top:1px solid rgba(255,255,255,.12);padding-top:36px}
 .hero-visual{grid-area:visual;display:flex;flex-direction:column;align-items:center;align-self:center;justify-self:center;padding-top:6px}
 .hero h1{font-family:var(--serif);font-weight:600;font-size:56px;line-height:1.36;letter-spacing:3px;color:#fff}
-.hero .lede{margin-top:20px;color:rgba(255,255,255,.78);font-size:16px;max-width:460px;line-height:1.95}
+.hero .lede{margin-top:20px;color:rgba(255,255,255,.78);font-size:16px;max-width:560px;line-height:1.95}
 
 /* 三种读法：同一部手机，切换三层深度 */
 .hero input[type=radio]{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
@@ -97,17 +97,25 @@ section[id]{scroll-margin-top:80px}
 #d1:focus-visible ~ .hero-copy .tabs label[for=d1],
 #d2:focus-visible ~ .hero-copy .tabs label[for=d2],
 #d3:focus-visible ~ .hero-copy .tabs label[for=d3]{outline:2px solid #7FD69B;outline-offset:2px}
-.modes{min-height:56px;margin-top:18px}
+.modes{min-height:212px;margin-top:18px}
 .mode{display:none}
 #d1:checked ~ .hero-copy .m1,
 #d2:checked ~ .hero-copy .m2,
 #d3:checked ~ .hero-copy .m3{display:block}
 .mode p{color:rgba(255,255,255,.72);font-size:14px;max-width:460px;line-height:1.9}
+.mode ul{list-style:none;margin-top:14px;border-top:1px solid rgba(255,255,255,.12);max-width:480px}
+.mode li{padding:9px 0 9px 20px;border-bottom:1px solid rgba(255,255,255,.12);font-size:13.5px;color:rgba(255,255,255,.64);position:relative;line-height:1.75}
+.mode li::before{content:'';position:absolute;left:2px;top:18px;width:5px;height:5px;border-radius:50%;background:#7FD69B}
+.mode li b{color:rgba(255,255,255,.92);font-weight:500}
 .hero-visual .caps{margin-top:16px;min-height:20px}
 .hero-visual .cap{display:none;font-size:12.5px;color:rgba(255,255,255,.62);letter-spacing:.5px}
 #d1:checked ~ .hero-visual .c1,
 #d2:checked ~ .hero-visual .c2,
 #d3:checked ~ .hero-visual .c3{display:block}
+.hero-visual .vlegend{display:flex;align-items:center;justify-content:center;gap:6px 12px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;color:rgba(255,255,255,.5)}
+.hero-visual .vlegend span{display:inline-flex;align-items:center;gap:5px;color:rgba(255,255,255,.68)}
+.hero-visual .vlegend i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.hero-visual .vlegend em{font-style:normal}
 .hero .phone{box-shadow:0 30px 80px rgba(0,0,0,.5);border-color:#0A1714;width:320px}
 .phone .crop .simg{opacity:0;transition:opacity .28s ease}
 #d1:checked ~ .hero-visual .s1,
@@ -289,8 +297,10 @@ section[id]{scroll-margin-top:80px}
   .hero .tabs{display:flex;width:100%;margin-top:18px}
   .hero .tabs label{flex:1;min-width:0;padding:8px 4px;font-size:13px}
   .depth-head h2{font-size:19px}
-  .modes{margin-top:14px}
+  .modes{margin-top:14px;min-height:0}
   .mode p{font-size:13.5px}
+  .mode li{font-size:13px}
+  .hero-visual .vlegend{gap:5px 10px;font-size:11px}
   .tools .ledger{padding:2px 22px}
   .about .contact{padding:2px 22px}
   .about .c-item{grid-template-columns:48px 1fr;gap:14px;padding:17px 0}
@@ -345,7 +355,7 @@ section[id]{scroll-margin-top:80px}
       <div class="hero-copy">
       <div class="hero-intro">
         <h1>排得准<br>才读得深</h1>
-        <p class="lede">四柱一路排到流日流时，神煞十神逐条讲透。</p>
+        <p class="lede">四柱一路排到流日流时。神煞十神逐条讲透，起运交运精确到分。</p>
       </div>
 
       <div class="hero-depth">
@@ -362,12 +372,27 @@ section[id]{scroll-margin-top:80px}
         <div class="modes">
           <div class="mode m1">
             <p>输入出生时间，该有的都在这一页。不必翻书，也不必先学会术语。</p>
+            <ul>
+              <li><b>五行旺衰</b>一眼可见：水旺、木相、金休、土囚、火死</li>
+              <li><b>神煞、空亡</b>逐柱列出，查表的事交给软件</li>
+              <li><b>神煞逐条详解</b>，含义与吉凶影响讲透；其余术语点开也有解释</li>
+            </ul>
           </div>
           <div class="mode m2">
             <p>同一张盘展开一层，岁运的走势才看得见。流日、流时免费开放，切换随时，命例不变。</p>
+            <ul>
+              <li><b>大运、流年、流月、流日、流时</b>五级联动，逐层展开</li>
+              <li><b>流年、流月</b>同屏排布，重要日子提前推演</li>
+              <li><b>起运交运</b>精确到分，逢癸、虎年小满交大运写清楚</li>
+            </ul>
           </div>
           <div class="mode m3">
             <p>排盘是一次的，经验是长期的。每条判断都记在命例里，应验与否回头可查。</p>
+            <ul>
+              <li><b>吉凶事件逐条记录</b>，标注应验与否</li>
+              <li><b>命例云端保存</b>，换设备登录同一账号即可继续</li>
+              <li>案例越积越厚，<b>变成你自己的命理库</b></li>
+            </ul>
           </div>
         </div>
       </div>
@@ -383,6 +408,14 @@ section[id]{scroll-margin-top:80px}
           <span class="cap c1">基本排盘 · 四柱藏干十神</span>
           <span class="cap c2">专业排盘 · 岁运五级联动</span>
           <span class="cap c3">断事笔记 · 应验回头可查</span>
+        </div>
+        <div class="vlegend" aria-label="盘内颜色对应五行">
+          <em>盘色对应五行</em>
+          <span><i style="background:var(--wood)"></i>木</span>
+          <span><i style="background:var(--fire)"></i>火</span>
+          <span><i style="background:var(--earth)"></i>土</span>
+          <span><i style="background:var(--metal)"></i>金</span>
+          <span><i style="background:var(--water)"></i>水</span>
         </div>
       </div>
     </div>
