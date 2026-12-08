@@ -75,61 +75,44 @@ section[id]{scroll-margin-top:80px}
 .btn.line:hover{border-color:var(--jade);color:var(--jade-2)}
 .btn .sm{font-size:12px;opacity:.72;letter-spacing:0}
 
-/* ---------- 首屏：产品介绍 · 时间校正 · 三种读法，合为一体 ---------- */
+/* ---------- 首屏：一句话介绍 + 三种读法，一部手机 ---------- */
 .hero{position:relative;overflow:hidden;background:var(--pine-2);padding:0}
 .hero .mark{position:absolute;right:3%;top:50%;transform:translateY(-52%);writing-mode:vertical-rl;font-family:var(--serif);font-weight:600;font-size:260px;line-height:1;letter-spacing:14px;color:rgba(255,255,255,.08);pointer-events:none;user-select:none}
-.hero-grid{position:relative;display:grid;grid-template-columns:1.06fr .94fr;grid-template-areas:"intro visual" "depth visual" "tail visual";column-gap:64px;row-gap:38px;padding-top:84px;padding-bottom:56px;align-items:start}
-.hero-intro{grid-area:intro}
-.hero-depth{grid-area:depth;border-top:1px solid rgba(255,255,255,.12);padding-top:38px}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.06fr .94fr;grid-template-areas:"copy visual";column-gap:64px;padding-top:76px;padding-bottom:64px;align-items:start}
+.hero-copy{grid-area:copy}
+.hero-depth{margin-top:40px;border-top:1px solid rgba(255,255,255,.12);padding-top:36px}
 .hero-visual{grid-area:visual;display:flex;flex-direction:column;align-items:center;align-self:center;justify-self:center;padding-top:6px}
-.hero-tail{grid-area:tail;display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
 .hero h1{font-family:var(--serif);font-weight:600;font-size:56px;line-height:1.36;letter-spacing:3px;color:#fff}
-.hero .lede{margin-top:22px;color:rgba(255,255,255,.78);font-size:16px;max-width:500px;line-height:1.95}
+.hero .lede{margin-top:20px;color:rgba(255,255,255,.78);font-size:16px;max-width:460px;line-height:1.95}
 
 /* 三种读法：同一部手机，切换三层深度 */
 .hero input[type=radio]{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 .depth-head h2{font-family:var(--serif);font-weight:600;font-size:23px;letter-spacing:1.5px;color:#fff;line-height:1.5}
-.depth-head p{margin-top:8px;color:rgba(255,255,255,.58);font-size:13.5px;max-width:460px}
-.hero .tabs{display:inline-flex;max-width:100%;margin-top:22px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:rgba(255,255,255,.05);padding:4px}
+.hero .tabs{display:inline-flex;max-width:100%;margin-top:20px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:rgba(255,255,255,.05);padding:4px}
 .hero .tabs label{flex:1;text-align:center;min-width:96px;padding:8px 14px;font-size:13.5px;color:rgba(255,255,255,.7);border-radius:7px;cursor:pointer;letter-spacing:.5px;user-select:none;transition:.2s;white-space:nowrap}
 .hero .tabs label:hover{color:#fff}
-#d1:checked ~ .hero-depth .tabs label[for=d1],
-#d2:checked ~ .hero-depth .tabs label[for=d2],
-#d3:checked ~ .hero-depth .tabs label[for=d3]{background:#fff;color:var(--pine);font-weight:500}
-#d1:focus-visible ~ .hero-depth .tabs label[for=d1],
-#d2:focus-visible ~ .hero-depth .tabs label[for=d2],
-#d3:focus-visible ~ .hero-depth .tabs label[for=d3]{outline:2px solid #7FD69B;outline-offset:2px}
-.modes{min-height:224px;margin-top:4px}
+#d1:checked ~ .hero-copy .tabs label[for=d1],
+#d2:checked ~ .hero-copy .tabs label[for=d2],
+#d3:checked ~ .hero-copy .tabs label[for=d3]{background:#fff;color:var(--pine);font-weight:500}
+#d1:focus-visible ~ .hero-copy .tabs label[for=d1],
+#d2:focus-visible ~ .hero-copy .tabs label[for=d2],
+#d3:focus-visible ~ .hero-copy .tabs label[for=d3]{outline:2px solid #7FD69B;outline-offset:2px}
+.modes{min-height:56px;margin-top:18px}
 .mode{display:none}
-#d1:checked ~ .hero-depth .m1,
-#d2:checked ~ .hero-depth .m2,
-#d3:checked ~ .hero-depth .m3{display:block}
-.mode .who{display:inline-block;margin-top:16px;font-size:12.5px;letter-spacing:1px;color:#7FD69B}
-.mode p{margin-top:8px;color:rgba(255,255,255,.72);font-size:14px;max-width:480px;line-height:1.9}
-.mode ul{list-style:none;margin-top:14px;border-top:1px solid rgba(255,255,255,.12);max-width:500px}
-.mode li{padding:9px 0 9px 20px;border-bottom:1px solid rgba(255,255,255,.12);font-size:13.5px;color:rgba(255,255,255,.64);position:relative;line-height:1.75}
-.mode li::before{content:'';position:absolute;left:2px;top:18px;width:5px;height:5px;border-radius:50%;background:#7FD69B}
-.mode li b{color:rgba(255,255,255,.92);font-weight:500}
-.hero-tail .free{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:12.5px;color:rgba(255,255,255,.66);border:1px solid rgba(127,214,155,.35);background:rgba(127,214,155,.08);border-radius:999px;padding:7px 16px}
-.hero-tail .free b{color:#7FD69B;font-weight:600;letter-spacing:.5px}
-.hero-tail .more{font-size:12.5px;color:rgba(255,255,255,.5);letter-spacing:.4px}
-.hero-tail .more b{font-weight:500;color:rgba(255,255,255,.78);margin-right:8px}
+#d1:checked ~ .hero-copy .m1,
+#d2:checked ~ .hero-copy .m2,
+#d3:checked ~ .hero-copy .m3{display:block}
+.mode p{color:rgba(255,255,255,.72);font-size:14px;max-width:460px;line-height:1.9}
 .hero-visual .caps{margin-top:16px;min-height:20px}
 .hero-visual .cap{display:none;font-size:12.5px;color:rgba(255,255,255,.62);letter-spacing:.5px}
 #d1:checked ~ .hero-visual .c1,
 #d2:checked ~ .hero-visual .c2,
 #d3:checked ~ .hero-visual .c3{display:block}
-.hero .phone{box-shadow:0 30px 80px rgba(0,0,0,.5);border-color:#0A1714;width:300px}
+.hero .phone{box-shadow:0 30px 80px rgba(0,0,0,.5);border-color:#0A1714;width:320px}
 .phone .crop .simg{opacity:0;transition:opacity .28s ease}
 #d1:checked ~ .hero-visual .s1,
 #d2:checked ~ .hero-visual .s2,
 #d3:checked ~ .hero-visual .s3{opacity:1}
-
-/* 五行图例：并入首屏底部 */
-.hlegend{display:flex;align-items:center;justify-content:center;gap:10px 22px;flex-wrap:wrap;padding-top:20px;padding-bottom:54px;border-top:1px solid rgba(255,255,255,.1);font-size:12.5px;color:rgba(255,255,255,.55)}
-.hlegend span{display:inline-flex;align-items:center;gap:7px;color:rgba(255,255,255,.75)}
-.hlegend i{width:9px;height:9px;border-radius:50%;display:inline-block}
-.hlegend em{font-style:normal;color:rgba(255,255,255,.5)}
 
 /* ---------- 手机框（截图裁切沿用已校准参数） ---------- */
 .phone{width:292px;border-radius:32px;overflow:hidden;background:var(--pine);border:5px solid #10231E;box-shadow:0 26px 60px rgba(4,62,56,.16)}
@@ -274,7 +257,7 @@ section[id]{scroll-margin-top:80px}
 
 /* ---------- 响应式 ---------- */
 @media (max-width:960px){
-  .hero-grid{grid-template-columns:1fr;grid-template-areas:"intro" "depth" "visual" "tail";row-gap:38px;padding-top:60px;padding-bottom:48px}
+  .hero-grid{grid-template-columns:1fr;grid-template-areas:"copy" "visual";row-gap:32px;padding-top:56px;padding-bottom:44px}
   .hero h1{font-size:44px}
   .hero .mark{right:-4%;top:auto;bottom:-4%;transform:none;font-size:190px}
   .hero-visual{justify-self:center;margin-top:4px}
@@ -306,10 +289,8 @@ section[id]{scroll-margin-top:80px}
   .hero .tabs{display:flex;width:100%;margin-top:18px}
   .hero .tabs label{flex:1;min-width:0;padding:8px 4px;font-size:13px}
   .depth-head h2{font-size:19px}
-  .modes{margin-top:2px}
+  .modes{margin-top:14px}
   .mode p{font-size:13.5px}
-  .mode li{font-size:13px}
-  .hlegend{padding-bottom:40px;gap:8px 14px;font-size:12px}
   .tools .ledger{padding:2px 22px}
   .about .contact{padding:2px 22px}
   .about .c-item{grid-template-columns:48px 1fr;gap:14px;padding:17px 0}
@@ -361,15 +342,15 @@ section[id]{scroll-margin-top:80px}
       <input type="radio" name="depth" id="d2">
       <input type="radio" name="depth" id="d3">
 
+      <div class="hero-copy">
       <div class="hero-intro">
         <h1>排得准<br>才读得深</h1>
-        <p class="lede">四柱一路排到流日流时。神煞十神逐条讲透，起运交运精确到分。</p>
+        <p class="lede">四柱一路排到流日流时，神煞十神逐条讲透。</p>
       </div>
 
       <div class="hero-depth">
         <div class="depth-head">
           <h2>一张盘，三种读法。</h2>
-          <p>同一个命例，同一套数据。读得浅还是读得深，由你决定。</p>
         </div>
 
         <div class="tabs">
@@ -380,33 +361,16 @@ section[id]{scroll-margin-top:80px}
 
         <div class="modes">
           <div class="mode m1">
-            <span class="who">第一次排盘，从这里开始</span>
             <p>输入出生时间，该有的都在这一页。不必翻书，也不必先学会术语。</p>
-            <ul>
-              <li><b>五行旺衰</b>一眼可见：水旺、木相、金休、土囚、火死</li>
-              <li><b>神煞、空亡</b>逐柱列出，查表的事交给软件</li>
-              <li><b>神煞逐条详解</b>，含义与吉凶影响讲透；其余术语点开也有解释</li>
-            </ul>
           </div>
           <div class="mode m2">
-            <span class="who">要往深里推的时候</span>
-            <p>同一张盘展开一层，岁运的走势才看得见。切换随时，命例不变。</p>
-            <ul>
-              <li><b>大运、流年、流月、流日、流时</b>五级联动，逐层展开</li>
-              <li><b>流年、流月</b>同屏排布，重要日子提前推演</li>
-              <li><b>起运交运</b>精确到分，逢癸、虎年小满交大运写清楚</li>
-            </ul>
+            <p>同一张盘展开一层，岁运的走势才看得见。流日、流时免费开放，切换随时，命例不变。</p>
           </div>
           <div class="mode m3">
-            <span class="who">把判断留下来</span>
             <p>排盘是一次的，经验是长期的。每条判断都记在命例里，应验与否回头可查。</p>
-            <ul>
-              <li><b>吉凶事件逐条记录</b>，标注应验与否</li>
-              <li><b>命例云端保存</b>，换设备登录同一账号即可继续</li>
-              <li>案例越积越厚，<b>变成你自己的命理库</b></li>
-            </ul>
           </div>
         </div>
+      </div>
       </div>
 
       <div class="hero-visual">
@@ -421,20 +385,6 @@ section[id]{scroll-margin-top:80px}
           <span class="cap c3">断事笔记 · 应验回头可查</span>
         </div>
       </div>
-
-      <div class="hero-tail">
-        <span class="free"><b>流日 · 流时免费</b>其他 App 收费的两层，这里直接开放</span>
-        <p class="more"><b>还有</b>涂鸦黑板 · 择吉黄历 · 分享与存档</p>
-      </div>
-    </div>
-
-    <div class="wrap hlegend">
-      <em>盘里的颜色对应五行</em>
-      <span><i style="background:var(--wood)"></i>木</span>
-      <span><i style="background:var(--fire)"></i>火</span>
-      <span><i style="background:var(--earth)"></i>土</span>
-      <span><i style="background:var(--metal)"></i>金</span>
-      <span><i style="background:var(--water)"></i>水</span>
     </div>
   </section>
 
