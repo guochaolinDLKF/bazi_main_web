@@ -239,26 +239,21 @@ section[id]{scroll-margin-top:80px}
 .tools .row .note{margin-top:6px;font-size:12.5px;color:var(--ink-3)}
 
 /* ---------- 关于 ---------- */
-.about .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:start}
 .about .co{font-family:var(--serif);font-weight:600;font-size:34px;letter-spacing:3px;line-height:1.4}
 .about .co-legal{margin-top:10px;font-size:13px;color:var(--ink-3);letter-spacing:1px}
 .about p{margin-top:22px;color:var(--ink-2);font-size:14.5px;max-width:520px}
-.about .contact{margin:0;background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:4px 30px}
-.about .c-item{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:baseline;padding:20px 0}
-.about .c-item + .c-item{border-top:1px solid var(--rule)}
-.about dt{font-size:12.5px;letter-spacing:2px;color:var(--ink-3)}
-.about dd{margin:0;font-size:14.5px;color:var(--ink);line-height:1.75;overflow-wrap:anywhere}
-.about dd .nb{white-space:nowrap}
-.about dd a{border-bottom:1px solid var(--rule);padding-bottom:1px;transition:color .2s,border-color .2s}
-.about dd a:hover{color:var(--jade-2);border-color:var(--jade-2)}
 
 /* ---------- 页脚 ---------- */
 .site-foot{background:var(--pine-2);color:rgba(255,255,255,.66);padding:52px 0 40px}
-.site-foot .row{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.site-foot .row{display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
 .site-foot .f-brand{display:flex;align-items:center;gap:11px;color:#fff}
 .site-foot .f-brand img{width:30px;height:30px;border-radius:8px}
 .site-foot .f-brand .name{font-family:var(--serif);font-size:16px;letter-spacing:1.5px;font-weight:600}
 .site-foot .f-brand small{display:block;font-family:var(--sans);font-weight:400;font-size:11px;color:rgba(255,255,255,.55);letter-spacing:1.5px;margin-top:3px}
+.site-foot .f-contact{display:flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.3px}
+.site-foot .f-contact span{font-size:11.5px;color:rgba(255,255,255,.45);letter-spacing:2px}
+.site-foot .f-contact a{transition:color .2s}
+.site-foot .f-contact a:hover{color:#fff}
 .site-foot .f-links{display:flex;gap:24px;font-size:12.5px;align-items:flex-start}
 .site-foot .f-links a:hover{color:#fff}
 .site-foot .f-legal{margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:11.5px;color:rgba(255,255,255,.55);letter-spacing:.3px}
@@ -280,7 +275,6 @@ section[id]{scroll-margin-top:80px}
   .peach .wrap,.doodle .wrap{grid-template-columns:1fr;gap:40px}
   .peach .shot,.doodle .shot{order:2}
   .tools .row{grid-template-columns:1fr;gap:8px;padding:20px 0}
-  .about .wrap{grid-template-columns:1fr;gap:32px}
   .about .co{font-size:29px}
 }
 @media (max-width:640px){
@@ -304,9 +298,6 @@ section[id]{scroll-margin-top:80px}
   .mode li{font-size:13px}
   .hero-visual .vlegend{gap:5px 10px;font-size:11px}
   .tools .ledger{padding:2px 22px}
-  .about .contact{padding:2px 22px}
-  .about .c-item{grid-template-columns:48px 1fr;gap:14px;padding:17px 0}
-  .about dd{font-size:14px}
   .liuyao{padding:64px 0}
   .liuyao .coins img{width:84px;height:84px}
   .liuyao .legend-line{gap:6px 14px}
@@ -587,10 +578,6 @@ section[id]{scroll-margin-top:80px}
         <div class="co-legal">易德自在（北京）文化科技有限公司</div>
         <p>2025 年注册于北京，专注传统命理与数字工具的结合。核心产品《易德八字》以真太阳时与系统化命理逻辑为基础，为专业命理师与研究者提供排盘、推演与命例管理工具。</p>
       </div>
-      <dl class="contact">
-        <div class="c-item"><dt>地址</dt><dd><span>北京市朝阳区东三环南路98号</span><span class="nb">1幢14层1707</span></dd></div>
-        <div class="c-item"><dt>邮箱</dt><dd><a href="mailto:ydzzcc@163.com">ydzzcc@163.com</a></dd></div>
-      </dl>
     </div>
   </section>
 
@@ -602,6 +589,10 @@ section[id]{scroll-margin-top:80px}
       <div class="f-brand">
         <img src="assets/icon.png" alt="易德八字">
         <span><span class="name">易德八字</span><small>专业八字排盘 · 真太阳时校正</small></span>
+      </div>
+      <div class="f-contact">
+        <span>邮箱</span>
+        <a href="mailto:ydzzcc@163.com">ydzzcc@163.com</a>
       </div>
       <div class="f-links">
         <a href="../bazi_web/public/about/privacy.html">隐私政策</a>
