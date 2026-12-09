@@ -22,6 +22,11 @@
         <img class="footer-auth-icon" src="/icons/gongan.png" alt="公安备案" />
         <span>京公网安备11010502057604号</span>
       </a>
+      <!-- 公司全称（中英对照）：同时用于官网英文名称佐证 -->
+      <p class="footer-company">
+        <span class="footer-company-cn">易德自在（北京）文化科技有限公司</span>
+        <span class="footer-company-en">Beijing Yide Zizai Culture Technology Co., Ltd.</span>
+      </p>
       <p class="footer-copyright">
         Copyright ©2025-{{ currentYear }} <a href="/" class="red">易德八字</a>. All Right Reserved.
       </p>
@@ -112,6 +117,26 @@ defineEmits<{
 
 .footer-copyright .red {
   color: #1D953F;
+}
+
+/* 公司全称：中文与英文各占一行，保证完整显示、不被截断 */
+.footer-company {
+  width: 100%;
+  margin-top: 6px;
+  line-height: 1.7;
+}
+
+.footer-company-cn {
+  display: block;
+  font-size: 11px;
+  color: #8a8a8a;
+}
+
+.footer-company-en {
+  display: block;
+  font-size: 11px;
+  color: #8a8a8a;
+  letter-spacing: 0.2px;
 }
 
 /* 窄屏：备案信息纵向排列 */
